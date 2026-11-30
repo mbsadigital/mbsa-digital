@@ -175,7 +175,7 @@ const SERVICE_CATEGORIES = [
     count: 4,
     icon: Code2,
     color: "text-blue-600 dark:text-blue-400",
-    flagship: "Wordpress , Shpify & E-Commerce",
+    flagship: "Wordpress , Shopify & E-Commerce",
     href: "/services?cat=websites-creative",
   },
   {
@@ -273,13 +273,13 @@ export default function Footer() {
                     MBSA Digital<span className="text-[#2563EB]">.</span>
                   </span>
                   <p className="text-[9.5px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mt-1">
-                    SEARCH-LED DIGITAL MARKETING &amp; DEV
+                    SEO & AI Search · UK & India
                   </p>
                 </div>
               </Link>
 
               <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mb-5">
-                We combine algorithmic technical SEO, Generative Engine Optimisation (GEO), and high-performance Custom Software engineering to build enduring digital visibility that converts into measurable revenue.
+                SEO, AI search, ads and websites for businesses in the UK and India.
               </p>
 
               {/* Dual-Market Presence Pill */}
@@ -685,6 +685,13 @@ export default function Footer() {
               className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Privacy Policy
+            </Link>
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <Link
+              href="/cookies-policy"
+              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+            >
+              Cookies Policy
             </Link>
             <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
             <Link

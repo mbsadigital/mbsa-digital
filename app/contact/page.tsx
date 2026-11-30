@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -30,9 +30,31 @@ export default function ContactPage() {
   });
 
   const [agreedToPolicy, setAgreedToPolicy] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Load remembered contact details on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("mbsa_contact_remember");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setFormData((prev) => ({
+          ...prev,
+          name: parsed.name || prev.name,
+          email: parsed.email || prev.email,
+          phone: parsed.phone || prev.phone,
+          company: parsed.company || prev.company,
+          website: parsed.website || prev.website,
+        }));
+        setRememberMe(true);
+      }
+    } catch {
+      // storage unavailable
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,6 +84,28 @@ export default function ContactPage() {
       const result = await response.json().catch(() => null);
 
       if (response.ok && (result?.success || result?.needsActivation)) {
+        if (rememberMe) {
+          try {
+            localStorage.setItem(
+              "mbsa_contact_remember",
+              JSON.stringify({
+                name: formData.name.trim(),
+                email: formData.email.trim(),
+                phone: formData.phone.trim(),
+                company: formData.company.trim(),
+                website: formData.website.trim(),
+              })
+            );
+          } catch {
+            // ignore storage error
+          }
+        } else {
+          try {
+            localStorage.removeItem("mbsa_contact_remember");
+          } catch {
+            // ignore storage error
+          }
+        }
         setSubmitted(true);
       } else {
         throw new Error(result?.error || "Could not deliver your message right now.");
@@ -389,7 +433,22 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  {/* Row 7: Consent Checkbox */}
+                  {/* Row 7: Remember My Details Checkbox */}
+                  <div className="pt-1">
+                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                      <input
+                        type="checkbox"
+                        checked={rememberMe}
+                        onChange={(e) => setRememberMe(e.target.checked)}
+                        className="w-4 h-4 rounded border-slate-300 dark:border-white/20 text-[#2563EB] focus:ring-[#2563EB] accent-[#2563EB] cursor-pointer"
+                      />
+                      <span className="text-xs text-slate-600 dark:text-slate-300 font-medium group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                        Remember my contact details on this device
+                      </span>
+                    </label>
+                  </div>
+
+                  {/* Row 8: Consent Checkbox */}
                   <div className="pt-1">
                     <label className="flex items-start gap-3 cursor-pointer select-none">
                       <input
@@ -408,7 +467,7 @@ export default function ContactPage() {
                     </label>
                   </div>
 
-                  {/* Row 8: Submit Button in Brand Style */}
+                  {/* Row 9: Submit Button in Brand Style */}
                   <div className="pt-2">
                     <button
                       type="submit"

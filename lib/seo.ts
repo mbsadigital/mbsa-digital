@@ -1077,6 +1077,52 @@ export function getTermsGraphJsonLd() {
   };
 }
 
+// Cookies Policy Schema (/cookies-policy)
+export function getCookiesPolicyGraphJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      getOrganizationReferenceJsonLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/cookies-policy#webpage`,
+        url: `${SITE_URL}/cookies-policy`,
+        name: "Cookies Policy | MBSA Digital",
+        description:
+          "Read how MBSA Digital uses cookies, web beacons and Google Consent Mode v2 to provide secure website browsing and privacy-compliant analytics.",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        inLanguage: "en-GB",
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        breadcrumb: {
+          "@id": `${SITE_URL}/cookies-policy#breadcrumb`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/cookies-policy#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Cookies Policy",
+            item: `${SITE_URL}/cookies-policy`,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 // Client Analytics & Proofs Schema (/analytics)
 export function getAnalyticsGraphJsonLd() {
   return {

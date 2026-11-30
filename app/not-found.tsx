@@ -85,7 +85,7 @@ export default function NotFound() {
         </h1>
         <p className="text-sm sm:text-base md:text-lg text-stone-600 dark:text-stone-300 max-w-xl mx-auto leading-relaxed mb-8">
           The page or URL you followed might have been moved, renamed, or is temporarily unindexed.
-          Our algorithmic discovery engine has several direct pathways to get you back on track:
+          This page doesn’t exist. Try one of these
         </p>
 
         {/* 4. Primary & Secondary CTA Buttons */}

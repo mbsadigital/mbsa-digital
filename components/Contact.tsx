@@ -101,6 +101,7 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const [formState, setFormState] = useState({
     name: "",
@@ -113,6 +114,25 @@ export default function Contact() {
   const [serviceSearchQuery, setServiceSearchQuery] = useState("");
   const [isServiceOpen, setIsServiceOpen] = useState(false);
   const serviceDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Load remembered contact details on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("mbsa_contact_remember");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        setFormState((prev) => ({
+          ...prev,
+          name: parsed.name || prev.name,
+          email: parsed.email || prev.email,
+          phone: parsed.phone || prev.phone,
+        }));
+        setRememberMe(true);
+      }
+    } catch {
+      // storage unavailable
+    }
+  }, []);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -228,11 +248,33 @@ export default function Contact() {
         }
       }
 
+      // Persist or clear remembered details based on user preference
+      if (rememberMe) {
+        try {
+          localStorage.setItem(
+            "mbsa_contact_remember",
+            JSON.stringify({
+              name: formState.name.trim(),
+              email: formState.email.trim(),
+              phone: formState.phone.trim(),
+            })
+          );
+        } catch {
+          // ignore storage error
+        }
+      } else {
+        try {
+          localStorage.removeItem("mbsa_contact_remember");
+        } catch {
+          // ignore storage error
+        }
+      }
+
       setSubmitted(true);
       setFormState({
-        name: "",
-        email: "",
-        phone: "",
+        name: rememberMe ? formState.name : "",
+        email: rememberMe ? formState.email : "",
+        phone: rememberMe ? formState.phone : "",
         service: "",
         message: "",
       });
@@ -673,6 +715,21 @@ export default function Contact() {
                               className="w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl bg-stone-50/70 dark:bg-[#0B1220]/80 border-2 border-stone-200 dark:border-white/10 hover:border-[#2563EB] dark:hover:border-[#14B8A6] focus:border-[#2563EB] dark:focus:border-[#14B8A6] focus:ring-4 focus:ring-[#2563EB]/15 dark:focus:ring-[#2563EB]/25 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm outline-none transition-all duration-300 hover:shadow-[0_0_20px_rgba(37,99,235,0.12)] focus:shadow-[0_0_25px_rgba(37,99,235,0.2)] resize-none disabled:opacity-60"
                             />
                           </div>
+                        </div>
+
+                        {/* Remember Me Checkbox */}
+                        <div className="sm:col-span-2 pt-1 pb-1">
+                          <label className="inline-flex items-center gap-2.5 cursor-pointer select-none group">
+                            <input
+                              type="checkbox"
+                              checked={rememberMe}
+                              onChange={(e) => setRememberMe(e.target.checked)}
+                              className="w-4 h-4 rounded border-stone-300 dark:border-white/20 text-[#2563EB] focus:ring-[#2563EB] accent-[#2563EB] cursor-pointer"
+                            />
+                            <span className="text-xs text-stone-600 dark:text-stone-300 font-medium group-hover:text-stone-900 dark:group-hover:text-white transition-colors">
+                              Remember my details on this device
+                            </span>
+                          </label>
                         </div>
                       </div>
 

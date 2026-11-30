@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import { SITE_CONFIG, SITE_URL } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -124,6 +125,39 @@ export default function RootLayout({
           }}
         />
 
+        {/* Google Consent Mode v2 Default Setup */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              (function() {
+                try {
+                  var consent = localStorage.getItem('mbsa_cookie_consent_v1');
+                  if (consent) {
+                    var parsed = JSON.parse(consent);
+                    gtag('consent', 'default', {
+                      'analytics_storage': parsed.analytics ? 'granted' : 'denied',
+                      'ad_storage': parsed.marketing ? 'granted' : 'denied',
+                      'ad_user_data': parsed.marketing ? 'granted' : 'denied',
+                      'ad_personalization': parsed.marketing ? 'granted' : 'denied',
+                      'wait_for_update': 500
+                    });
+                    return;
+                  }
+                } catch(e) {}
+                gtag('consent', 'default', {
+                  'analytics_storage': 'denied',
+                  'ad_storage': 'denied',
+                  'ad_user_data': 'denied',
+                  'ad_personalization': 'denied',
+                  'wait_for_update': 500
+                });
+              })();
+            `,
+          }}
+        />
+
         {/* Google Tag Manager (GTM-KH967JPZ) */}
         <Script
           id="google-tag-manager"
@@ -176,6 +210,7 @@ export default function RootLayout({
             {children}
           </div>
           <Footer />
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

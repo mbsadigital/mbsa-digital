@@ -115,6 +115,11 @@ const nextConfig: NextConfig = {
         destination: "/blog/create",
         permanent: true,
       },
+      {
+        source: "/cookie-policy",
+        destination: "/cookies-policy",
+        permanent: true,
+      },
     ];
   },
 };

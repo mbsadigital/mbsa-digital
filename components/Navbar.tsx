@@ -551,10 +551,10 @@ export default function Navbar() {
 
             <div className="flex flex-col text-left min-w-0">
               <span className="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-stone-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors leading-tight truncate">
-                Digital Marketing
+                MBSA Digital
               </span>
               <span className="text-[8px] sm:text-[9.5px] font-mono font-medium text-stone-500 dark:text-stone-400 leading-tight truncate">
-                Technical SEO Specialist
+                SEO & AI Search · UK & India
               </span>
             </div>
           </Link>

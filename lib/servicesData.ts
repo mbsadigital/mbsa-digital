@@ -135,7 +135,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     categoryId: "seo-ai-search",
     badge: "Technical, On-Page & Content Optimization",
     desc: "Technical, on-page and content SEO",
-    tagline: "Build a rock-solid algorithmic foundation that Google loves crawling, indexing, and ranking at the top.",
+    tagline: "Fix what stops Google from crawling, understanding and ranking your pages.",
     longDescription:
       "Search engines cannot rank what they cannot easily crawl, render, and understand. Our complete SEO Services tackle technical bottlenecks, on-page keyword mapping, architecture hierarchies, and content relevance. Every page is systematically optimized with semantic HTML, JSON-LD structured data, and high-intent targeting to deliver sustained organic traffic and revenue growth.",
     metaTitle: "SEO Services: Technical & On-Page SEO | MBSA Digital",
@@ -196,38 +196,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects#harris-pharmacy",
     },
     faqs: [
-          {
-                "q": "How long does SEO take to show results?",
-                "a": "Technical fixes and improvements to existing pages can show movement within a few weeks. Bigger gains from new content and authority usually take three to six months or more, depending on your competition and your site’s history. We give you a realistic timeline after the audit."
-          },
-          {
-                "q": "How much do SEO services cost?",
-                "a": "Cost depends on the size of your website, how competitive your market is and how much work is needed. We offer one-off audits, fixed-scope projects and monthly retainers, and we quote after a free consultation so you only pay for what will make a difference."
-          },
-          {
-                "q": "Do you guarantee first-page rankings on Google?",
-                "a": "No. Nobody controls Google’s rankings, and any agency that guarantees positions is overpromising. We commit to doing the right work in the right order and to reporting honestly on the results."
-          },
-          {
-                "q": "What is the difference between technical SEO and on-page SEO?",
-                "a": "Technical SEO makes sure search engines can access, render and index your site efficiently, covering speed, crawlability, redirects and structured data. On-page SEO makes each page clearly relevant to the searches it targets through its content, headings, titles and internal links. This service includes both."
-          },
-          {
-                "q": "Will SEO changes disrupt our live website?",
-                "a": "No. We test changes on a staging site where possible, roll them out in small batches and keep a log of everything we change, so nothing is broken and every change can be reversed."
-          },
-          {
-                "q": "Do you also optimise for AI search like ChatGPT and Google AI Overviews?",
-                "a": "Yes. Strong technical SEO is the foundation for AI search visibility. For deeper work on answer engines and AI assistants, see our AEO and GEO service."
-          },
-          {
-                "q": "What is included in your SEO services?",
-                "a": "The core elements most clients receive are: technical SEO audit; Core Web Vitals and speed; on-page optimisation; structured data; keyword mapping; monthly reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which website platforms do you provide SEO for?",
-                "a": "We work with WordPress, Shopify, WooCommerce, Webflow and custom-built websites. The service suits any business whose website isn’t bringing in enough qualified search traffic."
-          }
+      {
+        "q": "How long does SEO take to show results?",
+        "a": "Technical fixes and improvements to existing pages can show movement within a few weeks. Bigger gains from new content and authority usually take three to six months or more, depending on your competition and your site’s history. We give you a realistic timeline after the audit."
+      },
+      {
+        "q": "How much do SEO services cost?",
+        "a": "Cost depends on the size of your website, how competitive your market is and how much work is needed. We offer one-off audits, fixed-scope projects and monthly retainers, and we quote after a free consultation so you only pay for what will make a difference."
+      },
+      {
+        "q": "Do you guarantee first-page rankings on Google?",
+        "a": "No. Nobody controls Google’s rankings, and any agency that guarantees positions is overpromising. We commit to doing the right work in the right order and to reporting honestly on the results."
+      },
+      {
+        "q": "What is the difference between technical SEO and on-page SEO?",
+        "a": "Technical SEO makes sure search engines can access, render and index your site efficiently, covering speed, crawlability, redirects and structured data. On-page SEO makes each page clearly relevant to the searches it targets through its content, headings, titles and internal links. This service includes both."
+      },
+      {
+        "q": "Will SEO changes disrupt our live website?",
+        "a": "No. We test changes on a staging site where possible, roll them out in small batches and keep a log of everything we change, so nothing is broken and every change can be reversed."
+      },
+      {
+        "q": "Do you also optimise for AI search like ChatGPT and Google AI Overviews?",
+        "a": "Yes. Strong technical SEO is the foundation for AI search visibility. For deeper work on answer engines and AI assistants, see our AEO and GEO service."
+      },
+      {
+        "q": "What is included in your SEO services?",
+        "a": "The core elements most clients receive are: technical SEO audit; Core Web Vitals and speed; on-page optimisation; structured data; keyword mapping; monthly reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which website platforms do you provide SEO for?",
+        "a": "We work with WordPress, Shopify, WooCommerce, Webflow and custom-built websites. The service suits any business whose website isn’t bringing in enough qualified search traffic."
+      }
     ],
   },
   {
@@ -302,38 +302,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is included in an SEO audit?",
-                "a": "Our audit covers technical SEO (crawling, indexing, redirects, canonicals, sitemaps), page speed and Core Web Vitals, content quality and search intent, internal linking, a backlink summary, local SEO signals where relevant, and AI search readiness. You receive a prioritised action plan and a walkthrough call."
-          },
-          {
-                "q": "How much does an SEO audit cost?",
-                "a": "The price depends mainly on the size and complexity of your website. A small business site needs far less time than a large e-commerce store. We confirm a fixed price before starting."
-          },
-          {
-                "q": "How long does an SEO audit take?",
-                "a": "Most audits take one to three weeks from receiving access, depending on site size. Urgent pre-launch audits can be prioritised."
-          },
-          {
-                "q": "Is a free SEO audit tool enough?",
-                "a": "Free tools are useful for spotting obvious errors, but they can’t judge search intent, prioritise by business value or explain what to fix first. An expert audit interprets the data for your goals."
-          },
-          {
-                "q": "What access do you need?",
-                "a": "Ideally read access to Google Search Console and Google Analytics 4, plus your website URL. Access is granted through each platform’s user settings, so you never share passwords."
-          },
-          {
-                "q": "Will you fix the issues you find?",
-                "a": "We can. Many clients implement fixes themselves using our developer-ready tickets; others ask us to handle them as part of our ongoing SEO services."
-          },
-          {
-                "q": "What is an SEO audit?",
-                "a": "An SEO audit is a structured review of everything that affects how your website performs in search: technical health, content quality, search intent, internal links, page experience, local signals and authority. A useful audit doesn’t just list problems. It ranks them by impact so you know what to fix first."
-          },
-          {
-                "q": "When should a business get an SEO audit?",
-                "a": "An audit is most useful when you are planning an SEO budget, preparing a redesign or migration, or trying to recover lost traffic. You get a prioritised findings report plus a walkthrough call."
-          }
+      {
+        "q": "What is included in an SEO audit?",
+        "a": "Our audit covers technical SEO (crawling, indexing, redirects, canonicals, sitemaps), page speed and Core Web Vitals, content quality and search intent, internal linking, a backlink summary, local SEO signals where relevant, and AI search readiness. You receive a prioritised action plan and a walkthrough call."
+      },
+      {
+        "q": "How much does an SEO audit cost?",
+        "a": "The price depends mainly on the size and complexity of your website. A small business site needs far less time than a large e-commerce store. We confirm a fixed price before starting."
+      },
+      {
+        "q": "How long does an SEO audit take?",
+        "a": "Most audits take one to three weeks from receiving access, depending on site size. Urgent pre-launch audits can be prioritised."
+      },
+      {
+        "q": "Is a free SEO audit tool enough?",
+        "a": "Free tools are useful for spotting obvious errors, but they can’t judge search intent, prioritise by business value or explain what to fix first. An expert audit interprets the data for your goals."
+      },
+      {
+        "q": "What access do you need?",
+        "a": "Ideally read access to Google Search Console and Google Analytics 4, plus your website URL. Access is granted through each platform’s user settings, so you never share passwords."
+      },
+      {
+        "q": "Will you fix the issues you find?",
+        "a": "We can. Many clients implement fixes themselves using our developer-ready tickets; others ask us to handle them as part of our ongoing SEO services."
+      },
+      {
+        "q": "What is an SEO audit?",
+        "a": "An SEO audit is a structured review of everything that affects how your website performs in search: technical health, content quality, search intent, internal links, page experience, local signals and authority. A useful audit doesn’t just list problems. It ranks them by impact so you know what to fix first."
+      },
+      {
+        "q": "When should a business get an SEO audit?",
+        "a": "An audit is most useful when you are planning an SEO budget, preparing a redesign or migration, or trying to recover lost traffic. You get a prioritised findings report plus a walkthrough call."
+      }
     ],
   },
   {
@@ -408,38 +408,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How do I get my business into the Google Maps results?",
-                "a": "Google ranks local results on relevance, distance and prominence. You can strengthen relevance and prominence by completing your Business Profile accurately, choosing the right categories, earning genuine reviews and building strong location pages. Distance from the searcher is outside anyone’s control."
-          },
-          {
-                "q": "How long does local SEO take?",
-                "a": "Fixing incorrect details and improving a Business Profile can show results within weeks. Building prominence through reviews, content and citations typically takes three to six months in competitive areas."
-          },
-          {
-                "q": "How much do local SEO services cost?",
-                "a": "It depends on the number of locations and how competitive your area is. Single-location businesses need far less work than a 20-branch chain. We quote after reviewing your current listings."
-          },
-          {
-                "q": "Can you manage multiple locations?",
-                "a": "Yes. We set up a consistent process so every branch has accurate details, a useful location page and its own reporting."
-          },
-          {
-                "q": "Do you buy or write reviews?",
-                "a": "Never. Fake or incentivised reviews breach Google’s policies and can get your profile suspended. We help you ask real customers and respond well. See our online reputation management service for more."
-          },
-          {
-                "q": "Is local SEO different in the UK and India?",
-                "a": "The principles are the same, but directories, search behaviour and competition differ. We plan local work around the cities and platforms your customers actually use."
-          },
-          {
-                "q": "What is local SEO?",
-                "a": "Local SEO improves your visibility for searches with local intent, such as “pharmacy near me” or “dentist in Manchester”. It covers your Google Business Profile, consistent business details across the web, location pages on your website, reviews and local relevance signals that help Google trust you in your area."
-          },
-          {
-                "q": "How do you measure local SEO results?",
-                "a": "We measure the outcomes that matter locally: calls, direction requests, bookings and local rankings, plus Business Profile interactions and rank checks for your priority searches."
-          }
+      {
+        "q": "How do I get my business into the Google Maps results?",
+        "a": "Google ranks local results on relevance, distance and prominence. You can strengthen relevance and prominence by completing your Business Profile accurately, choosing the right categories, earning genuine reviews and building strong location pages. Distance from the searcher is outside anyone’s control."
+      },
+      {
+        "q": "How long does local SEO take?",
+        "a": "Fixing incorrect details and improving a Business Profile can show results within weeks. Building prominence through reviews, content and citations typically takes three to six months in competitive areas."
+      },
+      {
+        "q": "How much do local SEO services cost?",
+        "a": "It depends on the number of locations and how competitive your area is. Single-location businesses need far less work than a 20-branch chain. We quote after reviewing your current listings."
+      },
+      {
+        "q": "Can you manage multiple locations?",
+        "a": "Yes. We set up a consistent process so every branch has accurate details, a useful location page and its own reporting."
+      },
+      {
+        "q": "Do you buy or write reviews?",
+        "a": "Never. Fake or incentivised reviews breach Google’s policies and can get your profile suspended. We help you ask real customers and respond well. See our online reputation management service for more."
+      },
+      {
+        "q": "Is local SEO different in the UK and India?",
+        "a": "The principles are the same, but directories, search behaviour and competition differ. We plan local work around the cities and platforms your customers actually use."
+      },
+      {
+        "q": "What is local SEO?",
+        "a": "Local SEO improves your visibility for searches with local intent, such as “pharmacy near me” or “dentist in Manchester”. It covers your Google Business Profile, consistent business details across the web, location pages on your website, reviews and local relevance signals that help Google trust you in your area."
+      },
+      {
+        "q": "How do you measure local SEO results?",
+        "a": "We measure the outcomes that matter locally: calls, direction requests, bookings and local rankings, plus Business Profile interactions and rank checks for your priority searches."
+      }
     ],
   },
   {
@@ -514,38 +514,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is the difference between ecommerce SEO and regular SEO?",
-                "a": "E-commerce SEO deals with problems specific to online stores: thousands of product URLs, filters and variants that create duplicates, out-of-stock items, product feeds and structured data for prices and availability. The goal is ranking category and product pages for buying searches."
-          },
-          {
-                "q": "Is Shopify good for SEO?",
-                "a": "Shopify is a solid platform for SEO, but it has quirks, such as duplicate product URLs inside collections, a fixed URL structure and speed issues from too many apps. We know how to work around them."
-          },
-          {
-                "q": "How long does ecommerce SEO take to increase sales?",
-                "a": "Technical fixes can lift visibility within weeks. Meaningful growth in organic revenue usually builds over three to six months, faster for stores with existing authority."
-          },
-          {
-                "q": "Should we write unique product descriptions for every product?",
-                "a": "For your best-selling and highest-margin products, yes. Unique descriptions that answer buyers’ questions help both rankings and conversions. For very large catalogues, we prioritise by revenue and use smart templates for the rest."
-          },
-          {
-                "q": "Do you help with Google Shopping and Merchant Center?",
-                "a": "We make sure your product structured data and feed are accurate and consistent, which supports free listings. Paid Shopping campaigns are part of our Google Ads management."
-          },
-          {
-                "q": "How much does ecommerce SEO cost?",
-                "a": "Pricing depends on catalogue size, platform and competition. We quote after a store audit."
-          },
-          {
-                "q": "Which ecommerce platforms do you work with?",
-                "a": "We work with Shopify and Shopify Plus stores, WooCommerce (WordPress) stores and custom-built online stores, including growing direct-to-consumer brands."
-          },
-          {
-                "q": "How do you measure ecommerce SEO success?",
-                "a": "We measure organic revenue, transactions and non-brand visibility, so you can see the sales that search brings in rather than just traffic."
-          }
+      {
+        "q": "What is the difference between ecommerce SEO and regular SEO?",
+        "a": "E-commerce SEO deals with problems specific to online stores: thousands of product URLs, filters and variants that create duplicates, out-of-stock items, product feeds and structured data for prices and availability. The goal is ranking category and product pages for buying searches."
+      },
+      {
+        "q": "Is Shopify good for SEO?",
+        "a": "Shopify is a solid platform for SEO, but it has quirks, such as duplicate product URLs inside collections, a fixed URL structure and speed issues from too many apps. We know how to work around them."
+      },
+      {
+        "q": "How long does ecommerce SEO take to increase sales?",
+        "a": "Technical fixes can lift visibility within weeks. Meaningful growth in organic revenue usually builds over three to six months, faster for stores with existing authority."
+      },
+      {
+        "q": "Should we write unique product descriptions for every product?",
+        "a": "For your best-selling and highest-margin products, yes. Unique descriptions that answer buyers’ questions help both rankings and conversions. For very large catalogues, we prioritise by revenue and use smart templates for the rest."
+      },
+      {
+        "q": "Do you help with Google Shopping and Merchant Center?",
+        "a": "We make sure your product structured data and feed are accurate and consistent, which supports free listings. Paid Shopping campaigns are part of our Google Ads management."
+      },
+      {
+        "q": "How much does ecommerce SEO cost?",
+        "a": "Pricing depends on catalogue size, platform and competition. We quote after a store audit."
+      },
+      {
+        "q": "Which ecommerce platforms do you work with?",
+        "a": "We work with Shopify and Shopify Plus stores, WooCommerce (WordPress) stores and custom-built online stores, including growing direct-to-consumer brands."
+      },
+      {
+        "q": "How do you measure ecommerce SEO success?",
+        "a": "We measure organic revenue, transactions and non-brand visibility, so you can see the sales that search brings in rather than just traffic."
+      }
     ],
   },
   {
@@ -620,38 +620,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is hreflang and do I need it?",
-                "a": "Hreflang is an HTML attribute that tells search engines which language and region each version of a page is for. If you have similar pages for different countries or languages, such as a UK and an India version, you need it to help Google show the right one."
-          },
-          {
-                "q": "Should I use country domains, subfolders or subdomains?",
-                "a": "Each works. Country domains (.co.uk, .in) send strong local signals but split authority and cost more to maintain. Subfolders (/uk/, /in/) are easier to manage and share authority. We recommend a structure based on your markets, budget and team."
-          },
-          {
-                "q": "Is translation enough for international SEO?",
-                "a": "No. People in different markets use different words, care about different things and trust different signals. Effective international SEO localises keywords, examples, prices and proof, not just the language."
-          },
-          {
-                "q": "Can international SEO hurt my existing rankings?",
-                "a": "Done badly, yes, for example through duplicate content or incorrect redirects. Done carefully with hreflang and a clear structure, it protects and builds on existing visibility."
-          },
-          {
-                "q": "How long does it take to rank in a new country?",
-                "a": "Expect three to nine months for meaningful visibility in a new market, depending on competition and how much local content and authority you build."
-          },
-          {
-                "q": "What is international SEO?",
-                "a": "International SEO helps search engines show the right version of your website to people in each country and language. It covers site structure (country domains, subfolders or subdomains), hreflang tags, localised keyword research and content, and building relevance in each market."
-          },
-          {
-                "q": "What does your international SEO service include?",
-                "a": "The core elements most clients receive are: market and keyword research; site structure recommendation; hreflang implementation; localisation guidance; market authority plan; per-market reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which markets do you support for international SEO?",
-                "a": "We support businesses in the UK, India and other English-speaking and multilingual markets, including Indian brands entering the UK and stores that ship internationally."
-          }
+      {
+        "q": "What is hreflang and do I need it?",
+        "a": "Hreflang is an HTML attribute that tells search engines which language and region each version of a page is for. If you have similar pages for different countries or languages, such as a UK and an India version, you need it to help Google show the right one."
+      },
+      {
+        "q": "Should I use country domains, subfolders or subdomains?",
+        "a": "Each works. Country domains (.co.uk, .in) send strong local signals but split authority and cost more to maintain. Subfolders (/uk/, /in/) are easier to manage and share authority. We recommend a structure based on your markets, budget and team."
+      },
+      {
+        "q": "Is translation enough for international SEO?",
+        "a": "No. People in different markets use different words, care about different things and trust different signals. Effective international SEO localises keywords, examples, prices and proof, not just the language."
+      },
+      {
+        "q": "Can international SEO hurt my existing rankings?",
+        "a": "Done badly, yes, for example through duplicate content or incorrect redirects. Done carefully with hreflang and a clear structure, it protects and builds on existing visibility."
+      },
+      {
+        "q": "How long does it take to rank in a new country?",
+        "a": "Expect three to nine months for meaningful visibility in a new market, depending on competition and how much local content and authority you build."
+      },
+      {
+        "q": "What is international SEO?",
+        "a": "International SEO helps search engines show the right version of your website to people in each country and language. It covers site structure (country domains, subfolders or subdomains), hreflang tags, localised keyword research and content, and building relevance in each market."
+      },
+      {
+        "q": "What does your international SEO service include?",
+        "a": "The core elements most clients receive are: market and keyword research; site structure recommendation; hreflang implementation; localisation guidance; market authority plan; per-market reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which markets do you support for international SEO?",
+        "a": "We support businesses in the UK, India and other English-speaking and multilingual markets, including Indian brands entering the UK and stores that ship internationally."
+      }
     ],
   },
   {
@@ -726,38 +726,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Do you buy links?",
-                "a": "No. Buying or selling links to manipulate rankings breaches Google’s spam policies and can lead to penalties. We earn links through content, outreach and digital PR."
-          },
-          {
-                "q": "How many links will I get each month?",
-                "a": "We focus on relevance and quality rather than volume, so we don’t promise fixed numbers. One link from a respected industry publication can be worth more than dozens of weak ones. We report every link earned."
-          },
-          {
-                "q": "What is digital PR?",
-                "a": "Digital PR uses traditional PR techniques, such as data stories, expert commentary and newsworthy angles, to earn coverage and links from online publications. It builds both search authority and brand recognition."
-          },
-          {
-                "q": "Do links still matter for SEO in 2026?",
-                "a": "Yes. Links remain one of the signals search engines use to judge authority, although content quality and relevance matter more than ever. Brand mentions on trusted sites also help AI systems understand who you are."
-          },
-          {
-                "q": "How much do link building services cost?",
-                "a": "It depends on your market, goals and whether we create new assets. We quote a monthly budget after reviewing your link profile."
-          },
-          {
-                "q": "What is link building?",
-                "a": "Link building is the process of earning links to your website from other relevant, trustworthy websites. Search engines use these links as one signal of credibility. Ethical link building earns them through useful content, genuine relationships and newsworthy stories, rather than buying them."
-          },
-          {
-                "q": "What does your link building service include?",
-                "a": "The core elements most clients receive are: backlink audit; linkable assets; personalised outreach; digital PR; unlinked mention reclamation; monthly link reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which link building tactics do you never use?",
-                "a": "We never use private blog networks, paid links or automated spam. Links are earned through linkable assets, personalised outreach and digital PR."
-          }
+      {
+        "q": "Do you buy links?",
+        "a": "No. Buying or selling links to manipulate rankings breaches Google’s spam policies and can lead to penalties. We earn links through content, outreach and digital PR."
+      },
+      {
+        "q": "How many links will I get each month?",
+        "a": "We focus on relevance and quality rather than volume, so we don’t promise fixed numbers. One link from a respected industry publication can be worth more than dozens of weak ones. We report every link earned."
+      },
+      {
+        "q": "What is digital PR?",
+        "a": "Digital PR uses traditional PR techniques, such as data stories, expert commentary and newsworthy angles, to earn coverage and links from online publications. It builds both search authority and brand recognition."
+      },
+      {
+        "q": "Do links still matter for SEO in 2026?",
+        "a": "Yes. Links remain one of the signals search engines use to judge authority, although content quality and relevance matter more than ever. Brand mentions on trusted sites also help AI systems understand who you are."
+      },
+      {
+        "q": "How much do link building services cost?",
+        "a": "It depends on your market, goals and whether we create new assets. We quote a monthly budget after reviewing your link profile."
+      },
+      {
+        "q": "What is link building?",
+        "a": "Link building is the process of earning links to your website from other relevant, trustworthy websites. Search engines use these links as one signal of credibility. Ethical link building earns them through useful content, genuine relationships and newsworthy stories, rather than buying them."
+      },
+      {
+        "q": "What does your link building service include?",
+        "a": "The core elements most clients receive are: backlink audit; linkable assets; personalised outreach; digital PR; unlinked mention reclamation; monthly link reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which link building tactics do you never use?",
+        "a": "We never use private blog networks, paid links or automated spam. Links are earned through linkable assets, personalised outreach and digital PR."
+      }
     ],
   },
   {
@@ -832,38 +832,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Can you guarantee my business will appear in ChatGPT or Google AI Overviews?",
-                "a": "No. AI systems decide what to include, answers vary between users and sessions, and no provider offers a way to guarantee inclusion. We make your content clearer, more accurate and better evidenced, which improves your chances."
-          },
-          {
-                "q": "Is AEO or GEO different from SEO?",
-                "a": "They build on SEO. Crawlable, fast, well-structured pages remain the foundation. AEO and GEO put extra emphasis on direct answers, consistent business information, evidence and authorship."
-          },
-          {
-                "q": "How do I get my business mentioned in ChatGPT?",
-                "a": "Make sure your business is described consistently and clearly across your website and trusted third-party sources, publish content that directly answers customer questions with evidence, and earn mentions on reputable sites. Then monitor a fixed set of questions over time."
-          },
-          {
-                "q": "Do I need an llms.txt file or special schema for AI search?",
-                "a": "Google states that no special files or schema are needed for its AI features beyond normal SEO best practice. An llms.txt file is optional and its effect elsewhere is unproven, so we treat it as low priority."
-          },
-          {
-                "q": "How do you measure AEO and GEO?",
-                "a": "We use a documented set of 20 to 50 real customer questions, check them on a schedule across AI tools, and record whether and how your business is mentioned or cited. We also track referral traffic from AI tools in GA4."
-          },
-          {
-                "q": "How long before we see changes in AI answers?",
-                "a": "Some AI tools reflect website changes within weeks; others update more slowly. We typically review progress over three to six months and report observed patterns with dates."
-          },
-          {
-                "q": "What does your AEO and GEO service include?",
-                "a": "The core elements most clients receive are: AI visibility review; entity consistency; answer-ready content; evidence and authorship; structured data; ongoing monitoring. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Who benefits most from AEO and GEO?",
-                "a": "Businesses whose customers research before buying benefit most, such as clinics and health brands, professional services and product brands. No one can guarantee inclusion or citations in AI answers."
-          }
+      {
+        "q": "Can you guarantee my business will appear in ChatGPT or Google AI Overviews?",
+        "a": "No. AI systems decide what to include, answers vary between users and sessions, and no provider offers a way to guarantee inclusion. We make your content clearer, more accurate and better evidenced, which improves your chances."
+      },
+      {
+        "q": "Is AEO or GEO different from SEO?",
+        "a": "They build on SEO. Crawlable, fast, well-structured pages remain the foundation. AEO and GEO put extra emphasis on direct answers, consistent business information, evidence and authorship."
+      },
+      {
+        "q": "How do I get my business mentioned in ChatGPT?",
+        "a": "Make sure your business is described consistently and clearly across your website and trusted third-party sources, publish content that directly answers customer questions with evidence, and earn mentions on reputable sites. Then monitor a fixed set of questions over time."
+      },
+      {
+        "q": "Do I need an llms.txt file or special schema for AI search?",
+        "a": "Google states that no special files or schema are needed for its AI features beyond normal SEO best practice. An llms.txt file is optional and its effect elsewhere is unproven, so we treat it as low priority."
+      },
+      {
+        "q": "How do you measure AEO and GEO?",
+        "a": "We use a documented set of 20 to 50 real customer questions, check them on a schedule across AI tools, and record whether and how your business is mentioned or cited. We also track referral traffic from AI tools in GA4."
+      },
+      {
+        "q": "How long before we see changes in AI answers?",
+        "a": "Some AI tools reflect website changes within weeks; others update more slowly. We typically review progress over three to six months and report observed patterns with dates."
+      },
+      {
+        "q": "What does your AEO and GEO service include?",
+        "a": "The core elements most clients receive are: AI visibility review; entity consistency; answer-ready content; evidence and authorship; structured data; ongoing monitoring. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Who benefits most from AEO and GEO?",
+        "a": "Businesses whose customers research before buying benefit most, such as clinics and health brands, professional services and product brands. No one can guarantee inclusion or citations in AI answers."
+      }
     ],
   },
 
@@ -942,38 +942,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How much should we spend on Google Ads?",
-                "a": "It depends on how competitive your searches are, what a customer is worth to you and how many enquiries you can handle. We estimate a sensible starting budget in the audit and adjust based on real results."
-          },
-          {
-                "q": "How much does Google Ads management cost?",
-                "a": "Management fees depend on account size and complexity. Ad spend is paid directly to Google from your own account, separately from our fee."
-          },
-          {
-                "q": "What is the difference between PPC, SEM and Google Ads?",
-                "a": "PPC (pay-per-click) is any advertising where you pay per click. SEM (search engine marketing) usually means paid search ads. Google Ads is the largest platform for both. In practice, people often use the three terms interchangeably."
-          },
-          {
-                "q": "What is AI Max for Search?",
-                "a": "AI Max for Search is a set of Google Ads features that uses AI to match your ads to more relevant searches and tailor ad text automatically. Google is replacing Dynamic Search Ads with it in 2026. It works best with accurate conversion tracking and careful controls."
-          },
-          {
-                "q": "Who owns the Google Ads account?",
-                "a": "You do. Campaigns run in an account owned by your business, and you keep full access to all data and assets if we stop working together."
-          },
-          {
-                "q": "Do you manage Microsoft (Bing) Ads too?",
-                "a": "Yes. Microsoft Advertising often delivers cheaper clicks, especially for B2B and older audiences, and we can import and adapt successful Google campaigns."
-          },
-          {
-                "q": "What is Google Ads management?",
-                "a": "Google Ads management is the ongoing planning, building and optimisation of paid campaigns on Google Search, Shopping, YouTube and Performance Max. It covers keyword and audience targeting, ad copy, bidding, budgets, landing pages and conversion tracking, with the goal of producing customers at a cost that works for your business. It is also known as PPC (pay-per-click) or SEM (search engine marketing)."
-          },
-          {
-                "q": "How do you measure Google Ads performance?",
-                "a": "We measure cost per lead, cost per sale and return on ad spend. Conversion tracking is audited and set up first, so the numbers can be trusted."
-          }
+      {
+        "q": "How much should we spend on Google Ads?",
+        "a": "It depends on how competitive your searches are, what a customer is worth to you and how many enquiries you can handle. We estimate a sensible starting budget in the audit and adjust based on real results."
+      },
+      {
+        "q": "How much does Google Ads management cost?",
+        "a": "Management fees depend on account size and complexity. Ad spend is paid directly to Google from your own account, separately from our fee."
+      },
+      {
+        "q": "What is the difference between PPC, SEM and Google Ads?",
+        "a": "PPC (pay-per-click) is any advertising where you pay per click. SEM (search engine marketing) usually means paid search ads. Google Ads is the largest platform for both. In practice, people often use the three terms interchangeably."
+      },
+      {
+        "q": "What is AI Max for Search?",
+        "a": "AI Max for Search is a set of Google Ads features that uses AI to match your ads to more relevant searches and tailor ad text automatically. Google is replacing Dynamic Search Ads with it in 2026. It works best with accurate conversion tracking and careful controls."
+      },
+      {
+        "q": "Who owns the Google Ads account?",
+        "a": "You do. Campaigns run in an account owned by your business, and you keep full access to all data and assets if we stop working together."
+      },
+      {
+        "q": "Do you manage Microsoft (Bing) Ads too?",
+        "a": "Yes. Microsoft Advertising often delivers cheaper clicks, especially for B2B and older audiences, and we can import and adapt successful Google campaigns."
+      },
+      {
+        "q": "What is Google Ads management?",
+        "a": "Google Ads management is the ongoing planning, building and optimisation of paid campaigns on Google Search, Shopping, YouTube and Performance Max. It covers keyword and audience targeting, ad copy, bidding, budgets, landing pages and conversion tracking, with the goal of producing customers at a cost that works for your business. It is also known as PPC (pay-per-click) or SEM (search engine marketing)."
+      },
+      {
+        "q": "How do you measure Google Ads performance?",
+        "a": "We measure cost per lead, cost per sale and return on ad spend. Conversion tracking is audited and set up first, so the numbers can be trusted."
+      }
     ],
   },
   {
@@ -1048,38 +1048,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How much should I spend on Facebook and Instagram ads?",
-                "a": "Enough to give Meta’s algorithm sufficient conversions to learn, typically at least several times your target cost per result per week, per ad set. We recommend a starting budget after reviewing your goals and margins."
-          },
-          {
-                "q": "Why are my Facebook ads not converting?",
-                "a": "Common causes are broken or incomplete tracking, weak creative, the wrong campaign objective, a slow or unclear landing page, or an offer that doesn’t match the audience. Our audit checks all five."
-          },
-          {
-                "q": "What is the Conversions API and do I need it?",
-                "a": "The Conversions API sends conversion data from your server directly to Meta, making measurement more reliable when browsers block cookies. Most advertisers benefit from using it alongside the Meta Pixel."
-          },
-          {
-                "q": "Do you create the ad creative?",
-                "a": "Yes. We design static and carousel ads and produce or edit short-form video for Reels and Stories. We also use your own photos and footage, which often perform best."
-          },
-          {
-                "q": "Can you run click-to-WhatsApp ads?",
-                "a": "Yes. Click-to-WhatsApp ads are especially effective in India, letting customers start a chat with your business directly from an ad. See our WhatsApp marketing service."
-          },
-          {
-                "q": "What is Meta Ads management?",
-                "a": "Meta Ads management is the planning, creative production, targeting, budgeting and optimisation of paid campaigns across Facebook, Instagram, Messenger and WhatsApp. Because Meta’s AI now does much of the audience targeting, creative quality and accurate conversion data have become the biggest levers for results."
-          },
-          {
-                "q": "Which platforms do your Meta Ads campaigns run on?",
-                "a": "We run campaigns across Facebook, Instagram, Messenger and WhatsApp click-to-chat. They suit consumer brands, local businesses and ecommerce stores."
-          },
-          {
-                "q": "How do you measure Meta Ads results?",
-                "a": "We measure cost per lead, cost per purchase and return on ad spend (ROAS), using Pixel and Conversions API data for accurate tracking."
-          }
+      {
+        "q": "How much should I spend on Facebook and Instagram ads?",
+        "a": "Enough to give Meta’s algorithm sufficient conversions to learn, typically at least several times your target cost per result per week, per ad set. We recommend a starting budget after reviewing your goals and margins."
+      },
+      {
+        "q": "Why are my Facebook ads not converting?",
+        "a": "Common causes are broken or incomplete tracking, weak creative, the wrong campaign objective, a slow or unclear landing page, or an offer that doesn’t match the audience. Our audit checks all five."
+      },
+      {
+        "q": "What is the Conversions API and do I need it?",
+        "a": "The Conversions API sends conversion data from your server directly to Meta, making measurement more reliable when browsers block cookies. Most advertisers benefit from using it alongside the Meta Pixel."
+      },
+      {
+        "q": "Do you create the ad creative?",
+        "a": "Yes. We design static and carousel ads and produce or edit short-form video for Reels and Stories. We also use your own photos and footage, which often perform best."
+      },
+      {
+        "q": "Can you run click-to-WhatsApp ads?",
+        "a": "Yes. Click-to-WhatsApp ads are especially effective in India, letting customers start a chat with your business directly from an ad. See our WhatsApp marketing service."
+      },
+      {
+        "q": "What is Meta Ads management?",
+        "a": "Meta Ads management is the planning, creative production, targeting, budgeting and optimisation of paid campaigns across Facebook, Instagram, Messenger and WhatsApp. Because Meta’s AI now does much of the audience targeting, creative quality and accurate conversion data have become the biggest levers for results."
+      },
+      {
+        "q": "Which platforms do your Meta Ads campaigns run on?",
+        "a": "We run campaigns across Facebook, Instagram, Messenger and WhatsApp click-to-chat. They suit consumer brands, local businesses and ecommerce stores."
+      },
+      {
+        "q": "How do you measure Meta Ads results?",
+        "a": "We measure cost per lead, cost per purchase and return on ad spend (ROAS), using Pixel and Conversions API data for accurate tracking."
+      }
     ],
   },
   {
@@ -1154,38 +1154,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Is LinkedIn advertising worth it for small businesses?",
-                "a": "It can be, if you sell to a well-defined business audience and your deal value justifies higher click costs. LinkedIn clicks usually cost more than other platforms, but the audience precision often produces better-qualified leads."
-          },
-          {
-                "q": "What is a Thought Leader Ad?",
-                "a": "A Thought Leader Ad lets you promote a post from an individual’s profile, such as a founder or expert, as an ad. Content from a real person often earns more trust and engagement than company page posts."
-          },
-          {
-                "q": "Do you write posts for our founders?",
-                "a": "Yes. We interview your founders and experts, then write posts in their voice for approval. Nothing is published without sign-off."
-          },
-          {
-                "q": "How long does LinkedIn marketing take to work?",
-                "a": "LinkedIn Ads can generate leads within weeks. Organic thought leadership builds over three to six months of consistent posting."
-          },
-          {
-                "q": "Do you do automated LinkedIn outreach?",
-                "a": "No. Automated connection and message tools breach LinkedIn’s terms and can get accounts restricted. We focus on content, ads and genuine engagement."
-          },
-          {
-                "q": "What is LinkedIn marketing?",
-                "a": "LinkedIn marketing uses organic content and paid LinkedIn Ads to build awareness, trust and leads among professional audiences. Because you can target by job title, seniority, industry and company, it is especially effective for B2B businesses that sell to specific decision-makers."
-          },
-          {
-                "q": "What does your LinkedIn marketing service include?",
-                "a": "The core elements most clients receive are: profile and page optimisation; content strategy and writing; LinkedIn Ads; account-based campaigns; engagement guidance; pipeline reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Who is LinkedIn marketing best for?",
-                "a": "LinkedIn marketing works best for B2B services, consultancies, SaaS and professional firms that sell to specific decision-makers. Results are measured by qualified leads, pipeline and engagement from target accounts."
-          }
+      {
+        "q": "Is LinkedIn advertising worth it for small businesses?",
+        "a": "It can be, if you sell to a well-defined business audience and your deal value justifies higher click costs. LinkedIn clicks usually cost more than other platforms, but the audience precision often produces better-qualified leads."
+      },
+      {
+        "q": "What is a Thought Leader Ad?",
+        "a": "A Thought Leader Ad lets you promote a post from an individual’s profile, such as a founder or expert, as an ad. Content from a real person often earns more trust and engagement than company page posts."
+      },
+      {
+        "q": "Do you write posts for our founders?",
+        "a": "Yes. We interview your founders and experts, then write posts in their voice for approval. Nothing is published without sign-off."
+      },
+      {
+        "q": "How long does LinkedIn marketing take to work?",
+        "a": "LinkedIn Ads can generate leads within weeks. Organic thought leadership builds over three to six months of consistent posting."
+      },
+      {
+        "q": "Do you do automated LinkedIn outreach?",
+        "a": "No. Automated connection and message tools breach LinkedIn’s terms and can get accounts restricted. We focus on content, ads and genuine engagement."
+      },
+      {
+        "q": "What is LinkedIn marketing?",
+        "a": "LinkedIn marketing uses organic content and paid LinkedIn Ads to build awareness, trust and leads among professional audiences. Because you can target by job title, seniority, industry and company, it is especially effective for B2B businesses that sell to specific decision-makers."
+      },
+      {
+        "q": "What does your LinkedIn marketing service include?",
+        "a": "The core elements most clients receive are: profile and page optimisation; content strategy and writing; LinkedIn Ads; account-based campaigns; engagement guidance; pipeline reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Who is LinkedIn marketing best for?",
+        "a": "LinkedIn marketing works best for B2B services, consultancies, SaaS and professional firms that sell to specific decision-makers. Results are measured by qualified leads, pipeline and engagement from target accounts."
+      }
     ],
   },
   {
@@ -1260,38 +1260,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How do I rank my videos on YouTube?",
-                "a": "Choose topics people actually search for, use clear titles and descriptions with those terms, add chapters and captions, design a compelling thumbnail, and hold attention in the first 30 seconds. Retention and satisfaction strongly influence how YouTube recommends videos."
-          },
-          {
-                "q": "Do you film the videos?",
-                "a": "We plan, script and edit, and can coordinate filming."
-          },
-          {
-                "q": "Are YouTube ads expensive?",
-                "a": "YouTube ads can be cost-effective because you often pay only when someone watches or engages. Costs vary by audience and format; we recommend a test budget before scaling."
-          },
-          {
-                "q": "Should we focus on long videos or Shorts?",
-                "a": "Usually both. Long videos build depth and search visibility, while Shorts and Reels build reach. We often film once and edit for both."
-          },
-          {
-                "q": "Does video help SEO?",
-                "a": "Yes. Videos can appear in Google search results and video carousels, and embedding helpful videos on your pages can improve engagement. We add VideoObject structured data where it fits."
-          },
-          {
-                "q": "What is YouTube and video marketing?",
-                "a": "YouTube and video marketing uses video content and video ads to attract, educate and convert customers. It includes channel strategy, scripting and production, YouTube SEO (titles, descriptions, chapters and thumbnails), short-form video for Shorts and Reels, and paid video campaigns on YouTube and Google."
-          },
-          {
-                "q": "What does your YouTube marketing service include?",
-                "a": "The core elements most clients receive are: channel and content strategy; scripts and storyboards; production and editing; YouTube SEO; Shorts and Reels; video ads and reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which video formats do you work with?",
-                "a": "We work with YouTube videos, Shorts, Reels and video ads, for brands with expertise, products or results worth showing."
-          }
+      {
+        "q": "How do I rank my videos on YouTube?",
+        "a": "Choose topics people actually search for, use clear titles and descriptions with those terms, add chapters and captions, design a compelling thumbnail, and hold attention in the first 30 seconds. Retention and satisfaction strongly influence how YouTube recommends videos."
+      },
+      {
+        "q": "Do you film the videos?",
+        "a": "We plan, script and edit, and can coordinate filming."
+      },
+      {
+        "q": "Are YouTube ads expensive?",
+        "a": "YouTube ads can be cost-effective because you often pay only when someone watches or engages. Costs vary by audience and format; we recommend a test budget before scaling."
+      },
+      {
+        "q": "Should we focus on long videos or Shorts?",
+        "a": "Usually both. Long videos build depth and search visibility, while Shorts and Reels build reach. We often film once and edit for both."
+      },
+      {
+        "q": "Does video help SEO?",
+        "a": "Yes. Videos can appear in Google search results and video carousels, and embedding helpful videos on your pages can improve engagement. We add VideoObject structured data where it fits."
+      },
+      {
+        "q": "What is YouTube and video marketing?",
+        "a": "YouTube and video marketing uses video content and video ads to attract, educate and convert customers. It includes channel strategy, scripting and production, YouTube SEO (titles, descriptions, chapters and thumbnails), short-form video for Shorts and Reels, and paid video campaigns on YouTube and Google."
+      },
+      {
+        "q": "What does your YouTube marketing service include?",
+        "a": "The core elements most clients receive are: channel and content strategy; scripts and storyboards; production and editing; YouTube SEO; Shorts and Reels; video ads and reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which video formats do you work with?",
+        "a": "We work with YouTube videos, Shorts, Reels and video ads, for brands with expertise, products or results worth showing."
+      }
     ],
   },
 
@@ -1370,38 +1370,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Do you use AI to write content?",
-                "a": "We may use AI tools to speed up research and outlines, but every piece is planned, written or heavily edited, fact-checked and approved by people. We don’t publish unedited AI text."
-          },
-          {
-                "q": "How many articles should we publish each month?",
-                "a": "Quality beats volume. Two to four genuinely useful, well-researched pieces a month usually outperform a high volume of thin posts. We recommend a cadence after the research phase."
-          },
-          {
-                "q": "What is a topic cluster?",
-                "a": "A topic cluster is a group of related pages: one comprehensive pillar page on a broad topic, linked to several detailed articles on subtopics. It helps search engines and readers understand your depth on a subject."
-          },
-          {
-                "q": "Can you write for regulated industries like healthcare?",
-                "a": "Yes, with care. We follow your compliance requirements, avoid unsupported claims and build in review by a qualified person on your team."
-          },
-          {
-                "q": "Where do your keyword volumes come from?",
-                "a": "From established tools such as Semrush, Ahrefs and Google Search Console. Volumes are estimates, so we label each with its source and date and use them to compare opportunities, not as promises."
-          },
-          {
-                "q": "What is a content and keyword strategy?",
-                "a": "A content and keyword strategy decides which topics and searches your business should be visible for, which page should answer each one and in what order to create or improve them. It connects customer questions to commercial pages, so content supports enquiries and sales rather than just traffic."
-          },
-          {
-                "q": "What does your content marketing service include?",
-                "a": "The core elements most clients receive are: keyword and question research; intent mapping; topic clusters; content briefs; writing and editing; content refresh plan. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Who is content and keyword strategy best for?",
-                "a": "It suits businesses with expertise to share but no clear publishing plan, including service businesses, online stores and healthcare and finance brands. Content is written for people first and structured for search and AI answers."
-          }
+      {
+        "q": "Do you use AI to write content?",
+        "a": "We may use AI tools to speed up research and outlines, but every piece is planned, written or heavily edited, fact-checked and approved by people. We don’t publish unedited AI text."
+      },
+      {
+        "q": "How many articles should we publish each month?",
+        "a": "Quality beats volume. Two to four genuinely useful, well-researched pieces a month usually outperform a high volume of thin posts. We recommend a cadence after the research phase."
+      },
+      {
+        "q": "What is a topic cluster?",
+        "a": "A topic cluster is a group of related pages: one comprehensive pillar page on a broad topic, linked to several detailed articles on subtopics. It helps search engines and readers understand your depth on a subject."
+      },
+      {
+        "q": "Can you write for regulated industries like healthcare?",
+        "a": "Yes, with care. We follow your compliance requirements, avoid unsupported claims and build in review by a qualified person on your team."
+      },
+      {
+        "q": "Where do your keyword volumes come from?",
+        "a": "From established tools such as Semrush, Ahrefs and Google Search Console. Volumes are estimates, so we label each with its source and date and use them to compare opportunities, not as promises."
+      },
+      {
+        "q": "What is a content and keyword strategy?",
+        "a": "A content and keyword strategy decides which topics and searches your business should be visible for, which page should answer each one and in what order to create or improve them. It connects customer questions to commercial pages, so content supports enquiries and sales rather than just traffic."
+      },
+      {
+        "q": "What does your content marketing service include?",
+        "a": "The core elements most clients receive are: keyword and question research; intent mapping; topic clusters; content briefs; writing and editing; content refresh plan. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Who is content and keyword strategy best for?",
+        "a": "It suits businesses with expertise to share but no clear publishing plan, including service businesses, online stores and healthcare and finance brands. Content is written for people first and structured for search and AI answers."
+      }
     ],
   },
   {
@@ -1476,38 +1476,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Which social media platforms should my business be on?",
-                "a": "The ones your customers use. For most consumer and local brands that means Instagram and Facebook; for B2B it is usually LinkedIn. We recommend a focused mix rather than every platform."
-          },
-          {
-                "q": "How often should we post on social media?",
-                "a": "Consistency matters more than volume. Three to five quality posts a week on your main platform is a good starting point for most businesses."
-          },
-          {
-                "q": "Do you buy followers or engagement?",
-                "a": "No. Bought followers and engagement damage trust, harm reach and distort your data."
-          },
-          {
-                "q": "Do you need us to provide photos and videos?",
-                "a": "Your own photos of your team, premises and work usually perform best. We can plan simple shoots with you and supplement with design-led graphics."
-          },
-          {
-                "q": "How do you measure social media ROI?",
-                "a": "We track reach and engagement, but focus on website visits, enquiries and sales from social using GA4 and UTM-tagged links."
-          },
-          {
-                "q": "What is social media marketing?",
-                "a": "Social media marketing is the use of platforms like Instagram, Facebook, LinkedIn and YouTube to build awareness, trust and relationships with customers. It covers strategy, content creation, publishing, community management and measurement, and often works alongside paid social ads."
-          },
-          {
-                "q": "What is included in your social media management?",
-                "a": "The core elements most clients receive are: social media strategy; monthly content calendar; design and Reels; captions and hashtags; community management; monthly reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Who is your social media marketing service best for?",
-                "a": "It suits brands that want a consistent social presence without hiring in-house, such as clinics, salons, restaurants, product brands and professional services."
-          }
+      {
+        "q": "Which social media platforms should my business be on?",
+        "a": "The ones your customers use. For most consumer and local brands that means Instagram and Facebook; for B2B it is usually LinkedIn. We recommend a focused mix rather than every platform."
+      },
+      {
+        "q": "How often should we post on social media?",
+        "a": "Consistency matters more than volume. Three to five quality posts a week on your main platform is a good starting point for most businesses."
+      },
+      {
+        "q": "Do you buy followers or engagement?",
+        "a": "No. Bought followers and engagement damage trust, harm reach and distort your data."
+      },
+      {
+        "q": "Do you need us to provide photos and videos?",
+        "a": "Your own photos of your team, premises and work usually perform best. We can plan simple shoots with you and supplement with design-led graphics."
+      },
+      {
+        "q": "How do you measure social media ROI?",
+        "a": "We track reach and engagement, but focus on website visits, enquiries and sales from social using GA4 and UTM-tagged links."
+      },
+      {
+        "q": "What is social media marketing?",
+        "a": "Social media marketing is the use of platforms like Instagram, Facebook, LinkedIn and YouTube to build awareness, trust and relationships with customers. It covers strategy, content creation, publishing, community management and measurement, and often works alongside paid social ads."
+      },
+      {
+        "q": "What is included in your social media management?",
+        "a": "The core elements most clients receive are: social media strategy; monthly content calendar; design and Reels; captions and hashtags; community management; monthly reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Who is your social media marketing service best for?",
+        "a": "It suits brands that want a consistent social presence without hiring in-house, such as clinics, salons, restaurants, product brands and professional services."
+      }
     ],
   },
   {
@@ -1582,38 +1582,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How much does influencer marketing cost?",
-                "a": "Costs range from free product for nano creators to significant fees for larger accounts. Most small and mid-sized brands get the best value from paid micro-influencer partnerships. We build a plan around your budget."
-          },
-          {
-                "q": "What is the difference between micro and nano influencers?",
-                "a": "Definitions vary, but nano influencers typically have around 1,000 to 10,000 followers and micro influencers around 10,000 to 100,000. Smaller creators often have higher engagement and lower costs."
-          },
-          {
-                "q": "Do influencer posts need to be labelled as ads?",
-                "a": "Yes. In the UK the ASA and CMA require clear disclosure, and in India ASCI guidelines require it too. We make sure every creator labels paid content correctly."
-          },
-          {
-                "q": "How do you measure influencer marketing results?",
-                "a": "With unique discount codes, tracked links and UTM parameters, plus reach and engagement. We report cost per sale or sign-up for each creator."
-          },
-          {
-                "q": "Can we use creator content in our own ads?",
-                "a": "Yes, if usage rights are agreed in the contract. We negotiate rights for paid use so you can run top-performing creator content as ads."
-          },
-          {
-                "q": "What is influencer marketing?",
-                "a": "Influencer marketing is a partnership between a brand and content creators who promote its products or services to their audience. Smaller creators (micro and nano influencers) often have closer, more engaged communities, which can make their recommendations more persuasive and cost-effective than large celebrity accounts."
-          },
-          {
-                "q": "What does your influencer marketing service include?",
-                "a": "The core elements most clients receive are: creator discovery and vetting; outreach and negotiation; creative briefs; compliance; UGC for ads; tracking and reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which brands are best suited to influencer marketing?",
-                "a": "Consumer brands in beauty, wellness, food, fashion and lifestyle tend to benefit most, along with restaurants, clinics, gyms and brands launching new products."
-          }
+      {
+        "q": "How much does influencer marketing cost?",
+        "a": "Costs range from free product for nano creators to significant fees for larger accounts. Most small and mid-sized brands get the best value from paid micro-influencer partnerships. We build a plan around your budget."
+      },
+      {
+        "q": "What is the difference between micro and nano influencers?",
+        "a": "Definitions vary, but nano influencers typically have around 1,000 to 10,000 followers and micro influencers around 10,000 to 100,000. Smaller creators often have higher engagement and lower costs."
+      },
+      {
+        "q": "Do influencer posts need to be labelled as ads?",
+        "a": "Yes. In the UK the ASA and CMA require clear disclosure, and in India ASCI guidelines require it too. We make sure every creator labels paid content correctly."
+      },
+      {
+        "q": "How do you measure influencer marketing results?",
+        "a": "With unique discount codes, tracked links and UTM parameters, plus reach and engagement. We report cost per sale or sign-up for each creator."
+      },
+      {
+        "q": "Can we use creator content in our own ads?",
+        "a": "Yes, if usage rights are agreed in the contract. We negotiate rights for paid use so you can run top-performing creator content as ads."
+      },
+      {
+        "q": "What is influencer marketing?",
+        "a": "Influencer marketing is a partnership between a brand and content creators who promote its products or services to their audience. Smaller creators (micro and nano influencers) often have closer, more engaged communities, which can make their recommendations more persuasive and cost-effective than large celebrity accounts."
+      },
+      {
+        "q": "What does your influencer marketing service include?",
+        "a": "The core elements most clients receive are: creator discovery and vetting; outreach and negotiation; creative briefs; compliance; UGC for ads; tracking and reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which brands are best suited to influencer marketing?",
+        "a": "Consumer brands in beauty, wellness, food, fashion and lifestyle tend to benefit most, along with restaurants, clinics, gyms and brands launching new products."
+      }
     ],
   },
   {
@@ -1688,38 +1688,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How often should we send marketing emails?",
-                "a": "Most brands do well with one to four campaigns a month plus automated flows. The right frequency depends on how much useful content and offers you have; we test and adjust."
-          },
-          {
-                "q": "Which email marketing platform is best?",
-                "a": "Klaviyo is strong for e-commerce, HubSpot for B2B with a CRM, and Mailchimp or Brevo for simpler needs. We recommend one based on your platform and budget."
-          },
-          {
-                "q": "Why are my emails going to spam?",
-                "a": "Common causes are missing SPF, DKIM or DMARC records, sending to old or purchased lists, and low engagement. We fix authentication and improve list hygiene."
-          },
-          {
-                "q": "Can I buy an email list?",
-                "a": "We don’t recommend it. Bought lists usually breach data protection rules such as UK GDPR and harm deliverability. We help you grow a permission-based list instead."
-          },
-          {
-                "q": "What is a good email open rate?",
-                "a": "It varies by industry and is less reliable since privacy changes inflated open counts. We focus on clicks, conversions and revenue per email."
-          },
-          {
-                "q": "What is email marketing?",
-                "a": "Email marketing is sending relevant, permission-based emails to subscribers and customers to build relationships and drive sales. Modern email marketing relies on automated flows, such as welcome, abandoned-cart and win-back sequences, plus segmented campaigns that send the right message to the right people."
-          },
-          {
-                "q": "What does your email marketing service include?",
-                "a": "The core elements most clients receive are: email strategy; automated flows; campaign planning and copy; responsive templates; deliverability setup; testing and reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which email platforms do you work with?",
-                "a": "We work with Klaviyo, Mailchimp, HubSpot, Brevo and other email platforms, for ecommerce brands and businesses with a customer or lead list."
-          }
+      {
+        "q": "How often should we send marketing emails?",
+        "a": "Most brands do well with one to four campaigns a month plus automated flows. The right frequency depends on how much useful content and offers you have; we test and adjust."
+      },
+      {
+        "q": "Which email marketing platform is best?",
+        "a": "Klaviyo is strong for e-commerce, HubSpot for B2B with a CRM, and Mailchimp or Brevo for simpler needs. We recommend one based on your platform and budget."
+      },
+      {
+        "q": "Why are my emails going to spam?",
+        "a": "Common causes are missing SPF, DKIM or DMARC records, sending to old or purchased lists, and low engagement. We fix authentication and improve list hygiene."
+      },
+      {
+        "q": "Can I buy an email list?",
+        "a": "We don’t recommend it. Bought lists usually breach data protection rules such as UK GDPR and harm deliverability. We help you grow a permission-based list instead."
+      },
+      {
+        "q": "What is a good email open rate?",
+        "a": "It varies by industry and is less reliable since privacy changes inflated open counts. We focus on clicks, conversions and revenue per email."
+      },
+      {
+        "q": "What is email marketing?",
+        "a": "Email marketing is sending relevant, permission-based emails to subscribers and customers to build relationships and drive sales. Modern email marketing relies on automated flows, such as welcome, abandoned-cart and win-back sequences, plus segmented campaigns that send the right message to the right people."
+      },
+      {
+        "q": "What does your email marketing service include?",
+        "a": "The core elements most clients receive are: email strategy; automated flows; campaign planning and copy; responsive templates; deliverability setup; testing and reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which email platforms do you work with?",
+        "a": "We work with Klaviyo, Mailchimp, HubSpot, Brevo and other email platforms, for ecommerce brands and businesses with a customer or lead list."
+      }
     ],
   },
   {
@@ -1794,38 +1794,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is the WhatsApp Business API?",
-                "a": "The WhatsApp Business API, now called the WhatsApp Business Platform, lets medium and large businesses send messages at scale, use automation and chatbots, connect multiple team members and integrate with CRMs. It is accessed through Meta directly or approved providers."
-          },
-          {
-                "q": "Is bulk WhatsApp messaging legal?",
-                "a": "Sending marketing messages is allowed only to people who have opted in, using approved templates through the official platform. Unofficial bulk-sending tools breach WhatsApp’s policies and can get your number banned."
-          },
-          {
-                "q": "How much does WhatsApp marketing cost?",
-                "a": "Meta charges per message based on category and country, and providers charge a platform fee. We estimate costs based on your expected message volume."
-          },
-          {
-                "q": "What is the difference between WhatsApp Business app and API?",
-                "a": "The free app suits very small businesses managing chats by hand on one or two devices. The platform (API) supports automation, multiple agents, broadcasts to opted-in lists and integrations."
-          },
-          {
-                "q": "Can WhatsApp connect to our CRM?",
-                "a": "Yes. Through your provider, conversations and leads can sync with CRMs such as HubSpot, Zoho or Salesforce. See our marketing automation service."
-          },
-          {
-                "q": "What is WhatsApp marketing?",
-                "a": "WhatsApp marketing uses the WhatsApp Business app or the WhatsApp Business Platform (API) to communicate with customers who have opted in. It covers broadcast campaigns using approved message templates, automated replies and chatbots, click-to-WhatsApp ads, catalogues and one-to-one support conversations."
-          },
-          {
-                "q": "What does your WhatsApp marketing service include?",
-                "a": "The core elements most clients receive are: WhatsApp Business Platform setup; message templates; automated journeys; click-to-WhatsApp ads; opt-in list growth; CRM and reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which businesses benefit most from WhatsApp marketing?",
-                "a": "D2C brands, clinics and diagnostics, education, real estate and local services benefit most, especially for high-consideration enquiries. All campaigns are opt-in only and follow WhatsApp Business policies."
-          }
+      {
+        "q": "What is the WhatsApp Business API?",
+        "a": "The WhatsApp Business API, now called the WhatsApp Business Platform, lets medium and large businesses send messages at scale, use automation and chatbots, connect multiple team members and integrate with CRMs. It is accessed through Meta directly or approved providers."
+      },
+      {
+        "q": "Is bulk WhatsApp messaging legal?",
+        "a": "Sending marketing messages is allowed only to people who have opted in, using approved templates through the official platform. Unofficial bulk-sending tools breach WhatsApp’s policies and can get your number banned."
+      },
+      {
+        "q": "How much does WhatsApp marketing cost?",
+        "a": "Meta charges per message based on category and country, and providers charge a platform fee. We estimate costs based on your expected message volume."
+      },
+      {
+        "q": "What is the difference between WhatsApp Business app and API?",
+        "a": "The free app suits very small businesses managing chats by hand on one or two devices. The platform (API) supports automation, multiple agents, broadcasts to opted-in lists and integrations."
+      },
+      {
+        "q": "Can WhatsApp connect to our CRM?",
+        "a": "Yes. Through your provider, conversations and leads can sync with CRMs such as HubSpot, Zoho or Salesforce. See our marketing automation service."
+      },
+      {
+        "q": "What is WhatsApp marketing?",
+        "a": "WhatsApp marketing uses the WhatsApp Business app or the WhatsApp Business Platform (API) to communicate with customers who have opted in. It covers broadcast campaigns using approved message templates, automated replies and chatbots, click-to-WhatsApp ads, catalogues and one-to-one support conversations."
+      },
+      {
+        "q": "What does your WhatsApp marketing service include?",
+        "a": "The core elements most clients receive are: WhatsApp Business Platform setup; message templates; automated journeys; click-to-WhatsApp ads; opt-in list growth; CRM and reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which businesses benefit most from WhatsApp marketing?",
+        "a": "D2C brands, clinics and diagnostics, education, real estate and local services benefit most, especially for high-consideration enquiries. All campaigns are opt-in only and follow WhatsApp Business policies."
+      }
     ],
   },
   {
@@ -1900,38 +1900,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Can you remove negative reviews?",
-                "a": "We can’t remove genuine reviews, and no ethical provider should promise to. We can report reviews that breach a platform’s policies, such as fake or abusive content, and help you respond professionally to the rest."
-          },
-          {
-                "q": "How do I get more Google reviews?",
-                "a": "Ask every satisfied customer at the right moment, make it easy with a direct link or QR code, and follow up once. Don’t offer incentives or filter who you ask, as that breaches Google’s policies."
-          },
-          {
-                "q": "How should I respond to a negative review?",
-                "a": "Respond promptly and politely, acknowledge the experience, avoid sharing private details, and offer to resolve it offline. A good reply often reassures future customers more than the review worries them."
-          },
-          {
-                "q": "How much does online reputation management cost?",
-                "a": "It depends on the number of locations, platforms and review volume. We quote after an initial audit."
-          },
-          {
-                "q": "Can you fix what AI tools say about my business?",
-                "a": "We can’t edit AI answers directly, but we can correct and strengthen the sources they draw from, such as your website, profiles and directory listings, which often improves accuracy over time."
-          },
-          {
-                "q": "What is online reputation management?",
-                "a": "Online reputation management (ORM) is the ongoing work of monitoring, building and protecting how your business appears online. It covers earning genuine reviews, responding to feedback, improving what appears when people search your brand name, and correcting inaccurate information, including in AI-generated answers."
-          },
-          {
-                "q": "What does your online reputation management service include?",
-                "a": "The core elements most clients receive are: review generation; response management; brand search monitoring; AI answer checks; policy-violating review reports; reputation reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Who needs online reputation management?",
-                "a": "It suits clinics, local businesses, hospitality and service brands, chains and franchises, and businesses recovering after a difficult period. We never use fake reviews or try to hide genuine feedback."
-          }
+      {
+        "q": "Can you remove negative reviews?",
+        "a": "We can’t remove genuine reviews, and no ethical provider should promise to. We can report reviews that breach a platform’s policies, such as fake or abusive content, and help you respond professionally to the rest."
+      },
+      {
+        "q": "How do I get more Google reviews?",
+        "a": "Ask every satisfied customer at the right moment, make it easy with a direct link or QR code, and follow up once. Don’t offer incentives or filter who you ask, as that breaches Google’s policies."
+      },
+      {
+        "q": "How should I respond to a negative review?",
+        "a": "Respond promptly and politely, acknowledge the experience, avoid sharing private details, and offer to resolve it offline. A good reply often reassures future customers more than the review worries them."
+      },
+      {
+        "q": "How much does online reputation management cost?",
+        "a": "It depends on the number of locations, platforms and review volume. We quote after an initial audit."
+      },
+      {
+        "q": "Can you fix what AI tools say about my business?",
+        "a": "We can’t edit AI answers directly, but we can correct and strengthen the sources they draw from, such as your website, profiles and directory listings, which often improves accuracy over time."
+      },
+      {
+        "q": "What is online reputation management?",
+        "a": "Online reputation management (ORM) is the ongoing work of monitoring, building and protecting how your business appears online. It covers earning genuine reviews, responding to feedback, improving what appears when people search your brand name, and correcting inaccurate information, including in AI-generated answers."
+      },
+      {
+        "q": "What does your online reputation management service include?",
+        "a": "The core elements most clients receive are: review generation; response management; brand search monitoring; AI answer checks; policy-violating review reports; reputation reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Who needs online reputation management?",
+        "a": "It suits clinics, local businesses, hospitality and service brands, chains and franchises, and businesses recovering after a difficult period. We never use fake reviews or try to hide genuine feedback."
+      }
     ],
   },
 
@@ -2009,38 +2009,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How much does a business website cost?",
-                "a": "It depends on the number of pages, features, integrations and content needed. A focused brochure site costs much less than a large custom build. We provide a fixed quote after a discovery call."
-          },
-          {
-                "q": "How long does it take to build a website?",
-                "a": "A focused business website typically takes four to eight weeks from kick-off to launch, depending on content readiness and feedback rounds. Larger builds take longer; we agree milestones up front."
-          },
-          {
-                "q": "Will a redesign hurt our Google rankings?",
-                "a": "It can if URLs, content and internal links change without a plan. We map every important old URL to a new one, set up 301 redirects, keep valuable content and monitor indexing after launch."
-          },
-          {
-                "q": "Can we edit the website ourselves?",
-                "a": "Yes. We build with editable blocks or sections and provide a short training session and written guide."
-          },
-          {
-                "q": "Do you provide hosting and maintenance?",
-                "a": "We can recommend reliable hosting and offer maintenance plans for updates, backups, security and small changes."
-          },
-          {
-                "q": "What makes a website SEO-friendly?",
-                "a": "An SEO-friendly website is fast, mobile-friendly, accessible and easy for search engines to crawl. It has a logical page structure, one clear purpose per page, descriptive headings, accurate metadata and structured data, and it preserves existing rankings when it replaces an older site."
-          },
-          {
-                "q": "What is included in your website design and development service?",
-                "a": "The core elements most clients receive are: sitemap and UX planning; visual design; development; speed and Core Web Vitals; migration protection; tracking from launch. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which platforms do you build websites on?",
-                "a": "We build on WordPress, Webflow and custom HTML/JS, with SEO structure, speed, accessibility and GA4 tracking built in."
-          }
+      {
+        "q": "How much does a business website cost?",
+        "a": "It depends on the number of pages, features, integrations and content needed. A focused brochure site costs much less than a large custom build. We provide a fixed quote after a discovery call."
+      },
+      {
+        "q": "How long does it take to build a website?",
+        "a": "A focused business website typically takes four to eight weeks from kick-off to launch, depending on content readiness and feedback rounds. Larger builds take longer; we agree milestones up front."
+      },
+      {
+        "q": "Will a redesign hurt our Google rankings?",
+        "a": "It can if URLs, content and internal links change without a plan. We map every important old URL to a new one, set up 301 redirects, keep valuable content and monitor indexing after launch."
+      },
+      {
+        "q": "Can we edit the website ourselves?",
+        "a": "Yes. We build with editable blocks or sections and provide a short training session and written guide."
+      },
+      {
+        "q": "Do you provide hosting and maintenance?",
+        "a": "We can recommend reliable hosting and offer maintenance plans for updates, backups, security and small changes."
+      },
+      {
+        "q": "What makes a website SEO-friendly?",
+        "a": "An SEO-friendly website is fast, mobile-friendly, accessible and easy for search engines to crawl. It has a logical page structure, one clear purpose per page, descriptive headings, accurate metadata and structured data, and it preserves existing rankings when it replaces an older site."
+      },
+      {
+        "q": "What is included in your website design and development service?",
+        "a": "The core elements most clients receive are: sitemap and UX planning; visual design; development; speed and Core Web Vitals; migration protection; tracking from launch. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which platforms do you build websites on?",
+        "a": "We build on WordPress, Webflow and custom HTML/JS, with SEO structure, speed, accessibility and GA4 tracking built in."
+      }
     ],
   },
   {
@@ -2115,38 +2115,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Is Shopify or WooCommerce better for SEO?",
-                "a": "Both can perform well. Shopify handles hosting and security for you but has a fixed URL structure. WooCommerce offers more control but needs good hosting and maintenance. The quality of the build matters more than the platform."
-          },
-          {
-                "q": "How much does an ecommerce website cost?",
-                "a": "It depends on catalogue size, design, integrations and migration needs. We provide a fixed quote after discovery."
-          },
-          {
-                "q": "Can you migrate our store without losing rankings?",
-                "a": "Yes. We map old URLs to new ones, set up 301 redirects, migrate product content and metadata, and monitor indexing closely after launch."
-          },
-          {
-                "q": "Which payment gateways do you set up?",
-                "a": "We work with major gateways including Shopify Payments, Razorpay, Stripe and PayPal, depending on your country and needs."
-          },
-          {
-                "q": "Do you offer ongoing store support?",
-                "a": "Yes. We offer maintenance, app reviews, speed checks and conversion improvements after launch."
-          },
-          {
-                "q": "What is included in your ecommerce website development?",
-                "a": "The core elements most clients receive are: store design; theme development; products and collections; payments and shipping; migration and replatforming; tracking and feeds. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which ecommerce platforms do you build stores on?",
-                "a": "We build on Shopify, Shopify Plus and WooCommerce, for new online stores, replatforming projects and store redesigns."
-          },
-          {
-                "q": "What is built into every store you develop?",
-                "a": "Every store is built with product SEO, Core Web Vitals performance and GA4 ecommerce tracking from day one, with payments, shipping and product data set up properly."
-          }
+      {
+        "q": "Is Shopify or WooCommerce better for SEO?",
+        "a": "Both can perform well. Shopify handles hosting and security for you but has a fixed URL structure. WooCommerce offers more control but needs good hosting and maintenance. The quality of the build matters more than the platform."
+      },
+      {
+        "q": "How much does an ecommerce website cost?",
+        "a": "It depends on catalogue size, design, integrations and migration needs. We provide a fixed quote after discovery."
+      },
+      {
+        "q": "Can you migrate our store without losing rankings?",
+        "a": "Yes. We map old URLs to new ones, set up 301 redirects, migrate product content and metadata, and monitor indexing closely after launch."
+      },
+      {
+        "q": "Which payment gateways do you set up?",
+        "a": "We work with major gateways including Shopify Payments, Razorpay, Stripe and PayPal, depending on your country and needs."
+      },
+      {
+        "q": "Do you offer ongoing store support?",
+        "a": "Yes. We offer maintenance, app reviews, speed checks and conversion improvements after launch."
+      },
+      {
+        "q": "What is included in your ecommerce website development?",
+        "a": "The core elements most clients receive are: store design; theme development; products and collections; payments and shipping; migration and replatforming; tracking and feeds. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which ecommerce platforms do you build stores on?",
+        "a": "We build on Shopify, Shopify Plus and WooCommerce, for new online stores, replatforming projects and store redesigns."
+      },
+      {
+        "q": "What is built into every store you develop?",
+        "a": "Every store is built with product SEO, Core Web Vitals performance and GA4 ecommerce tracking from day one, with payments, shipping and product data set up properly."
+      }
     ],
   },
   {
@@ -2221,38 +2221,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "How much does branding cost?",
-                "a": "It depends on scope. A logo and basic identity costs less than full strategy, guidelines and asset design. We quote after a discovery call."
-          },
-          {
-                "q": "What is the difference between a logo and a brand?",
-                "a": "A logo is one symbol. A brand is the whole perception of your business: positioning, personality, visuals, tone of voice and customer experience. A logo is part of your brand identity."
-          },
-          {
-                "q": "How long does a branding project take?",
-                "a": "A logo and visual identity usually takes three to six weeks, depending on feedback rounds. Full brand strategy and guidelines take longer."
-          },
-          {
-                "q": "Will I own the logo files?",
-                "a": "Yes. On final payment you receive full ownership and all source files in formats suitable for web, social and print."
-          },
-          {
-                "q": "Can you design social media templates and ads?",
-                "a": "Yes. We create on-brand templates and creatives your team can reuse, plus campaign assets for our social media and Meta Ads services."
-          },
-          {
-                "q": "What does a branding agency do?",
-                "a": "A branding agency helps a business define how it wants to be seen and expresses that consistently. Work usually includes brand strategy (positioning, audience, personality and tone of voice), logo design, a visual identity system of colours, typography and imagery, brand guidelines, and templates for marketing materials."
-          },
-          {
-                "q": "What do you deliver in a branding project?",
-                "a": "Brand strategy, a logo, a visual identity system, brand guidelines and marketing graphics, delivered as ready-to-use files for web, social and print."
-          },
-          {
-                "q": "Who is branding and design best for?",
-                "a": "It suits new businesses, rebrands and brands that look inconsistent, including growing companies and D2C and retail brands."
-          }
+      {
+        "q": "How much does branding cost?",
+        "a": "It depends on scope. A logo and basic identity costs less than full strategy, guidelines and asset design. We quote after a discovery call."
+      },
+      {
+        "q": "What is the difference between a logo and a brand?",
+        "a": "A logo is one symbol. A brand is the whole perception of your business: positioning, personality, visuals, tone of voice and customer experience. A logo is part of your brand identity."
+      },
+      {
+        "q": "How long does a branding project take?",
+        "a": "A logo and visual identity usually takes three to six weeks, depending on feedback rounds. Full brand strategy and guidelines take longer."
+      },
+      {
+        "q": "Will I own the logo files?",
+        "a": "Yes. On final payment you receive full ownership and all source files in formats suitable for web, social and print."
+      },
+      {
+        "q": "Can you design social media templates and ads?",
+        "a": "Yes. We create on-brand templates and creatives your team can reuse, plus campaign assets for our social media and Meta Ads services."
+      },
+      {
+        "q": "What does a branding agency do?",
+        "a": "A branding agency helps a business define how it wants to be seen and expresses that consistently. Work usually includes brand strategy (positioning, audience, personality and tone of voice), logo design, a visual identity system of colours, typography and imagery, brand guidelines, and templates for marketing materials."
+      },
+      {
+        "q": "What do you deliver in a branding project?",
+        "a": "Brand strategy, a logo, a visual identity system, brand guidelines and marketing graphics, delivered as ready-to-use files for web, social and print."
+      },
+      {
+        "q": "Who is branding and design best for?",
+        "a": "It suits new businesses, rebrands and brands that look inconsistent, including growing companies and D2C and retail brands."
+      }
     ],
   },
   {
@@ -2327,34 +2327,34 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Do you use AI to write copy?",
-                "a": "We may use AI for research or first-draft ideas, but every piece is written and edited by people who understand your brand and customers. Unedited AI copy tends to sound generic and rarely converts well."
-          },
-          {
-                "q": "What is SEO copywriting?",
-                "a": "SEO copywriting is writing pages that read naturally for people while matching what they search for, using clear headings, relevant terms and direct answers, without keyword stuffing."
-          },
-          {
-                "q": "How much do copywriting services cost?",
-                "a": "Costs depend on the number of pages and the research involved. We quote per project or per page."
-          },
-          {
-                "q": "How many revisions are included?",
-                "a": "Our projects normally include two rounds of revisions per piece, so you can shape the copy until it feels right."
-          },
-          {
-                "q": "Can you write in our brand voice?",
-                "a": "Yes. We start by understanding your tone of voice, or help you define one, and write consistently to it."
-          },
-          {
-                "q": "What is copywriting?",
-                "a": "Copywriting is writing words that persuade people to take an action, such as making an enquiry, buying or signing up. It includes website copy, landing pages, ads, emails and product descriptions. SEO copywriting also makes sure pages match what people search for, without sacrificing readability."
-          },
-          {
-                "q": "What does your copywriting service include?",
-                "a": "The core elements most clients receive are: messaging framework; website copy; sEO copywriting; ad copy; email copy; editing and proofreading. The exact scope is agreed after a short discovery call."
-          }
+      {
+        "q": "Do you use AI to write copy?",
+        "a": "We may use AI for research or first-draft ideas, but every piece is written and edited by people who understand your brand and customers. Unedited AI copy tends to sound generic and rarely converts well."
+      },
+      {
+        "q": "What is SEO copywriting?",
+        "a": "SEO copywriting is writing pages that read naturally for people while matching what they search for, using clear headings, relevant terms and direct answers, without keyword stuffing."
+      },
+      {
+        "q": "How much do copywriting services cost?",
+        "a": "Costs depend on the number of pages and the research involved. We quote per project or per page."
+      },
+      {
+        "q": "How many revisions are included?",
+        "a": "Our projects normally include two rounds of revisions per piece, so you can shape the copy until it feels right."
+      },
+      {
+        "q": "Can you write in our brand voice?",
+        "a": "Yes. We start by understanding your tone of voice, or help you define one, and write consistently to it."
+      },
+      {
+        "q": "What is copywriting?",
+        "a": "Copywriting is writing words that persuade people to take an action, such as making an enquiry, buying or signing up. It includes website copy, landing pages, ads, emails and product descriptions. SEO copywriting also makes sure pages match what people search for, without sacrificing readability."
+      },
+      {
+        "q": "What does your copywriting service include?",
+        "a": "The core elements most clients receive are: messaging framework; website copy; sEO copywriting; ad copy; email copy; editing and proofreading. The exact scope is agreed after a short discovery call."
+      }
     ],
   },
 
@@ -2433,38 +2433,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "Why don’t GA4 numbers match our ad platform or CRM?",
-                "a": "Each tool counts differently: attribution models, time zones, consent choices and ad blockers all affect totals. We explain the differences and set up reporting so you compare like with like."
-          },
-          {
-                "q": "What is a key event in GA4?",
-                "a": "A key event (previously called a conversion) is an action you mark as important, such as a form submission, phone call click or purchase. Key events can be imported into Google Ads to guide bidding."
-          },
-          {
-                "q": "Do we need Google Tag Manager?",
-                "a": "For most businesses, yes. It makes tracking easier to manage, test and change without editing website code each time."
-          },
-          {
-                "q": "What is Consent Mode v2?",
-                "a": "Consent Mode v2 tells Google tags whether a visitor has agreed to cookies and adjusts tracking accordingly. It is important for advertisers reaching users in the UK and EU."
-          },
-          {
-                "q": "Can you track phone calls and WhatsApp clicks?",
-                "a": "We can track clicks on phone numbers and WhatsApp links as events. Tracking completed calls usually needs a call-tracking tool, which we can recommend."
-          },
-          {
-                "q": "What is marketing analytics and reporting?",
-                "a": "Marketing analytics is the setup and analysis of data that shows how people find and use your website and which channels lead to enquiries or sales. Reporting turns that data into a regular, plain-English summary of what changed and what to do next."
-          },
-          {
-                "q": "What does your analytics and reporting service include?",
-                "a": "The core elements most clients receive are: GA4 audit; measurement plan; Google Tag Manager setup; consent-aware tracking; Looker Studio dashboards; insight reports. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which analytics tools do you use?",
-                "a": "We work with GA4, Google Tag Manager, Search Console and Looker Studio, and deliver clean tracking, a measurement plan and a live dashboard."
-          }
+      {
+        "q": "Why don’t GA4 numbers match our ad platform or CRM?",
+        "a": "Each tool counts differently: attribution models, time zones, consent choices and ad blockers all affect totals. We explain the differences and set up reporting so you compare like with like."
+      },
+      {
+        "q": "What is a key event in GA4?",
+        "a": "A key event (previously called a conversion) is an action you mark as important, such as a form submission, phone call click or purchase. Key events can be imported into Google Ads to guide bidding."
+      },
+      {
+        "q": "Do we need Google Tag Manager?",
+        "a": "For most businesses, yes. It makes tracking easier to manage, test and change without editing website code each time."
+      },
+      {
+        "q": "What is Consent Mode v2?",
+        "a": "Consent Mode v2 tells Google tags whether a visitor has agreed to cookies and adjusts tracking accordingly. It is important for advertisers reaching users in the UK and EU."
+      },
+      {
+        "q": "Can you track phone calls and WhatsApp clicks?",
+        "a": "We can track clicks on phone numbers and WhatsApp links as events. Tracking completed calls usually needs a call-tracking tool, which we can recommend."
+      },
+      {
+        "q": "What is marketing analytics and reporting?",
+        "a": "Marketing analytics is the setup and analysis of data that shows how people find and use your website and which channels lead to enquiries or sales. Reporting turns that data into a regular, plain-English summary of what changed and what to do next."
+      },
+      {
+        "q": "What does your analytics and reporting service include?",
+        "a": "The core elements most clients receive are: GA4 audit; measurement plan; Google Tag Manager setup; consent-aware tracking; Looker Studio dashboards; insight reports. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which analytics tools do you use?",
+        "a": "We work with GA4, Google Tag Manager, Search Console and Looker Studio, and deliver clean tracking, a measurement plan and a live dashboard."
+      }
     ],
   },
   {
@@ -2539,38 +2539,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is a good website conversion rate?",
-                "a": "It varies widely by industry, traffic source and what counts as a conversion. Rather than chase a benchmark, we measure your own baseline and aim to improve it steadily."
-          },
-          {
-                "q": "How long does an A/B test take?",
-                "a": "Usually two to six weeks, depending on traffic and the size of the change being tested. Low-traffic sites may rely more on research-led fixes than formal tests."
-          },
-          {
-                "q": "Do I need lots of traffic for CRO?",
-                "a": "Formal A/B testing needs enough traffic for reliable results, but every site benefits from conversion research and best-practice fixes."
-          },
-          {
-                "q": "Will CRO hurt our SEO?",
-                "a": "No, when done properly. We follow Google’s guidance on testing, avoid cloaking and keep tests temporary."
-          },
-          {
-                "q": "What tools do you use for CRO?",
-                "a": "Typically GA4, Microsoft Clarity or Hotjar for behaviour analysis, and VWO or Optimizely for testing, depending on your platform and budget."
-          },
-          {
-                "q": "What is conversion rate optimisation?",
-                "a": "Conversion rate optimisation is the process of increasing the percentage of website visitors who take a desired action, such as making an enquiry or a purchase. It uses analytics, user research and controlled experiments to find and remove what stops people converting."
-          },
-          {
-                "q": "What does your CRO service include?",
-                "a": "The core elements most clients receive are: conversion audit; user research; hypothesis backlog; A/B and multivariate testing; landing page optimisation; form and checkout optimisation. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "How do you measure CRO success?",
-                "a": "We measure conversion rate, revenue per visitor and cost per lead, so improvements are tied to enquiries and sales rather than opinions."
-          }
+      {
+        "q": "What is a good website conversion rate?",
+        "a": "It varies widely by industry, traffic source and what counts as a conversion. Rather than chase a benchmark, we measure your own baseline and aim to improve it steadily."
+      },
+      {
+        "q": "How long does an A/B test take?",
+        "a": "Usually two to six weeks, depending on traffic and the size of the change being tested. Low-traffic sites may rely more on research-led fixes than formal tests."
+      },
+      {
+        "q": "Do I need lots of traffic for CRO?",
+        "a": "Formal A/B testing needs enough traffic for reliable results, but every site benefits from conversion research and best-practice fixes."
+      },
+      {
+        "q": "Will CRO hurt our SEO?",
+        "a": "No, when done properly. We follow Google’s guidance on testing, avoid cloaking and keep tests temporary."
+      },
+      {
+        "q": "What tools do you use for CRO?",
+        "a": "Typically GA4, Microsoft Clarity or Hotjar for behaviour analysis, and VWO or Optimizely for testing, depending on your platform and budget."
+      },
+      {
+        "q": "What is conversion rate optimisation?",
+        "a": "Conversion rate optimisation is the process of increasing the percentage of website visitors who take a desired action, such as making an enquiry or a purchase. It uses analytics, user research and controlled experiments to find and remove what stops people converting."
+      },
+      {
+        "q": "What does your CRO service include?",
+        "a": "The core elements most clients receive are: conversion audit; user research; hypothesis backlog; A/B and multivariate testing; landing page optimisation; form and checkout optimisation. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "How do you measure CRO success?",
+        "a": "We measure conversion rate, revenue per visitor and cost per lead, so improvements are tied to enquiries and sales rather than opinions."
+      }
     ],
   },
   {
@@ -2645,38 +2645,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is the best marketing automation software for small businesses?",
-                "a": "HubSpot, Zoho and Brevo are popular choices. The best one depends on your budget, existing tools and how sales and marketing work together. We recommend after mapping your process."
-          },
-          {
-                "q": "How is AI used in marketing automation?",
-                "a": "AI can summarise enquiries, suggest replies, personalise messages and help create content. We keep people in control of anything customer-facing and avoid using AI where accuracy is critical without review."
-          },
-          {
-                "q": "Is marketing automation the same as spam?",
-                "a": "No. Good automation sends relevant, permission-based messages at the right time. We follow data protection rules such as UK GDPR and India’s DPDP Act."
-          },
-          {
-                "q": "Can you connect our website forms to our CRM?",
-                "a": "Yes. We connect forms, ads, WhatsApp and calendars to your CRM so every lead is captured with its source."
-          },
-          {
-                "q": "How long does automation setup take?",
-                "a": "A focused setup with core workflows typically takes two to six weeks, depending on your tools and data quality."
-          },
-          {
-                "q": "What is marketing automation?",
-                "a": "Marketing automation uses software to run repetitive marketing and sales tasks automatically, such as capturing leads into a CRM, sending follow-up emails or WhatsApp messages, scoring leads and alerting your team. AI can add smarter steps, like summarising enquiries or drafting first replies, under human control."
-          },
-          {
-                "q": "What does your marketing automation service include?",
-                "a": "The core elements most clients receive are: CRM setup and clean-up; automated workflows; lead scoring; aI-assisted processes; integrations; pipeline reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "Which CRM and automation platforms do you work with?",
-                "a": "We work with HubSpot, Zoho, Brevo, Zapier, Make and other platforms, for growing businesses with more leads than time."
-          }
+      {
+        "q": "What is the best marketing automation software for small businesses?",
+        "a": "HubSpot, Zoho and Brevo are popular choices. The best one depends on your budget, existing tools and how sales and marketing work together. We recommend after mapping your process."
+      },
+      {
+        "q": "How is AI used in marketing automation?",
+        "a": "AI can summarise enquiries, suggest replies, personalise messages and help create content. We keep people in control of anything customer-facing and avoid using AI where accuracy is critical without review."
+      },
+      {
+        "q": "Is marketing automation the same as spam?",
+        "a": "No. Good automation sends relevant, permission-based messages at the right time. We follow data protection rules such as UK GDPR and India’s DPDP Act."
+      },
+      {
+        "q": "Can you connect our website forms to our CRM?",
+        "a": "Yes. We connect forms, ads, WhatsApp and calendars to your CRM so every lead is captured with its source."
+      },
+      {
+        "q": "How long does automation setup take?",
+        "a": "A focused setup with core workflows typically takes two to six weeks, depending on your tools and data quality."
+      },
+      {
+        "q": "What is marketing automation?",
+        "a": "Marketing automation uses software to run repetitive marketing and sales tasks automatically, such as capturing leads into a CRM, sending follow-up emails or WhatsApp messages, scoring leads and alerting your team. AI can add smarter steps, like summarising enquiries or drafting first replies, under human control."
+      },
+      {
+        "q": "What does your marketing automation service include?",
+        "a": "The core elements most clients receive are: CRM setup and clean-up; automated workflows; lead scoring; aI-assisted processes; integrations; pipeline reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "Which CRM and automation platforms do you work with?",
+        "a": "We work with HubSpot, Zoho, Brevo, Zapier, Make and other platforms, for growing businesses with more leads than time."
+      }
     ],
   },
 
@@ -2755,38 +2755,38 @@ export const SERVICES_DATA: ServiceDetail[] = [
       link: "/projects",
     },
     faqs: [
-          {
-                "q": "What is the best lead generation channel?",
-                "a": "It depends on your audience. Search (SEO and Google Ads) captures people actively looking, LinkedIn suits B2B decision-makers, and Meta works well for consumer services. Most businesses benefit from a mix."
-          },
-          {
-                "q": "How much does a lead cost?",
-                "a": "Cost per lead varies widely by industry, location and channel. We establish your baseline and work to reduce it while keeping quality high."
-          },
-          {
-                "q": "Do you guarantee a number of leads?",
-                "a": "We don’t guarantee lead numbers because results depend on market, offer and budget. We do commit to clear targets, transparent reporting and continuous improvement."
-          },
-          {
-                "q": "Do you sell or share lead lists?",
-                "a": "No. All leads are generated for your business from your own campaigns, and the data belongs to you."
-          },
-          {
-                "q": "How quickly will we see leads?",
-                "a": "Paid campaigns can generate leads within days of launch. SEO and content build over months. A combined programme gives you both quick wins and long-term growth."
-          },
-          {
-                "q": "What is lead generation?",
-                "a": "Lead generation is the process of attracting potential customers and capturing their details or enquiries so your team can follow up. In digital marketing it combines channels such as SEO, paid ads and social media with landing pages, lead magnets and automated follow-up, measured by the quality and cost of leads."
-          },
-          {
-                "q": "What does your lead generation service include?",
-                "a": "The core elements most clients receive are: channel strategy; landing pages; offers and lead magnets; CRO; follow-up automation; lead reporting. The exact scope is agreed after a short discovery call."
-          },
-          {
-                "q": "How do you measure lead generation success?",
-                "a": "We measure qualified leads, cost per lead and pipeline value, so the programme is judged on enquiries that turn into business, not clicks."
-          }
+      {
+        "q": "What is the best lead generation channel?",
+        "a": "It depends on your audience. Search (SEO and Google Ads) captures people actively looking, LinkedIn suits B2B decision-makers, and Meta works well for consumer services. Most businesses benefit from a mix."
+      },
+      {
+        "q": "How much does a lead cost?",
+        "a": "Cost per lead varies widely by industry, location and channel. We establish your baseline and work to reduce it while keeping quality high."
+      },
+      {
+        "q": "Do you guarantee a number of leads?",
+        "a": "We don’t guarantee lead numbers because results depend on market, offer and budget. We do commit to clear targets, transparent reporting and continuous improvement."
+      },
+      {
+        "q": "Do you sell or share lead lists?",
+        "a": "No. All leads are generated for your business from your own campaigns, and the data belongs to you."
+      },
+      {
+        "q": "How quickly will we see leads?",
+        "a": "Paid campaigns can generate leads within days of launch. SEO and content build over months. A combined programme gives you both quick wins and long-term growth."
+      },
+      {
+        "q": "What is lead generation?",
+        "a": "Lead generation is the process of attracting potential customers and capturing their details or enquiries so your team can follow up. In digital marketing it combines channels such as SEO, paid ads and social media with landing pages, lead magnets and automated follow-up, measured by the quality and cost of leads."
+      },
+      {
+        "q": "What does your lead generation service include?",
+        "a": "The core elements most clients receive are: channel strategy; landing pages; offers and lead magnets; CRO; follow-up automation; lead reporting. The exact scope is agreed after a short discovery call."
+      },
+      {
+        "q": "How do you measure lead generation success?",
+        "a": "We measure qualified leads, cost per lead and pipeline value, so the programme is judged on enquiries that turn into business, not clicks."
+      }
     ],
   },
 ];

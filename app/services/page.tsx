@@ -1652,7 +1652,7 @@ function ServicesContent() {
               </h1>
 
               <p className="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl font-normal">
-                We build modern, scalable and high-performance digital solutions that help your business grow in the digital world.
+                SEO, AI search, ads and websites, planned together and measured by enquiries. Start with an audit, or choose the service you need.
               </p>
             </div>
 

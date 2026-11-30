@@ -92,34 +92,34 @@ const SIMPLE_FOUR_STEPS = [
   {
     step: "01",
     title: "Discover & Analyse",
-    description:
-      "We review your website, search visibility, analytics, ad accounts and competitors, and learn which customers matter most to you.",
-    icon: Search,
-    color: "from-blue-600 to-sky-500",
+    desc: "We review your website, search visibility, analytics, ad accounts and competitors, and learn which customers matter most to you.",
+    accent: "from-[#2563EB] to-[#38BDF8]",
+    tagColor: "text-[#2563EB] dark:text-[#38BDF8]",
+    indicatorColor: "bg-[#2563EB]",
   },
   {
     step: "02",
     title: "Plan & Optimise",
-    description:
-      "You get a written roadmap ranking every recommendation by impact and effort. Then we fix the highest-value issues first.",
-    icon: Target,
-    color: "from-sky-500 to-teal-500",
+    desc: "You get a written roadmap ranking every recommendation by impact and effort. Then we fix the highest-value issues first.",
+    accent: "from-[#38BDF8] to-blue-500",
+    tagColor: "text-sky-600 dark:text-sky-300",
+    indicatorColor: "bg-[#38BDF8]",
   },
   {
     step: "03",
     title: "Track & Improve",
-    description:
-      "We measure what changes in visibility, traffic, leads and sales, and report monthly with clear next steps.",
-    icon: BarChart3,
-    color: "from-teal-500 to-emerald-500",
+    desc: "We measure what changes in visibility, traffic, leads and sales, and report monthly with clear next steps.",
+    accent: "from-[#F59E0B] to-[#FCD34D]",
+    tagColor: "text-amber-600 dark:text-amber-400",
+    indicatorColor: "bg-[#F59E0B]",
   },
   {
     step: "04",
     title: "Grow & Scale",
-    description:
-      "As results build, we expand what works: more content, new channels, new locations or bigger budgets.",
-    icon: Rocket,
-    color: "from-emerald-500 to-blue-600",
+    desc: "As results build, we expand what works: more content, new channels, new locations or bigger budgets.",
+    accent: "from-[#EC4899] to-[#8B5CF6]",
+    tagColor: "text-pink-600 dark:text-pink-400",
+    indicatorColor: "bg-[#EC4899]",
   },
 ];
 
@@ -394,63 +394,81 @@ export default function HowWeWorkClient() {
         </section>
 
         {/* =========================================================
-            SIMPLE 4-STEP PROCESS (HORIZONAL OVERVIEW - IMAGE 2)
+            HOW WE WORK - 4 STEP PROCESS (MATCHING SERVICES.TSX)
         ========================================================= */}
         <section id="the-process" className="mb-24 sm:mb-32 scroll-mt-28">
-          <div className="rounded-[32px] sm:rounded-[36px] bg-[#0F172A] text-white p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden border border-white/10">
-            <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl pointer-events-none" />
-            <div className="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl pointer-events-none" />
+          <div className="rounded-3xl p-6 sm:p-10 lg:p-12 bg-white dark:bg-gradient-to-b dark:from-[#0B1324] dark:via-[#070D1A] dark:to-[#040810] text-stone-900 dark:text-white border border-stone-200/90 dark:border-blue-900/40 shadow-xl dark:shadow-2xl overflow-hidden relative transition-colors duration-300">
+            {/* Subtle Royal Blue ambient corner glow */}
+            <div className="absolute top-0 right-0 w-[350px] sm:w-[480px] h-[250px] sm:h-[350px] bg-[#2563EB]/[0.06] dark:bg-[#2563EB]/15 rounded-full blur-[110px] pointer-events-none" />
 
-            <div className="relative z-10 mb-10">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-3 h-1 bg-[#2563EB] rounded-full" />
-                <span className="text-xs font-black uppercase tracking-widest text-[#38BDF8]">
-                  THE MBSA PROCESS
-                </span>
+            {/* Top Row: Eyebrow + Headline + Right CTA Link */}
+            <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-stone-200/90 dark:border-white/10 mb-8 sm:mb-10">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#38BDF8] mb-3 sm:mb-4">
+                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB]" />
+                  <span>THE MBSA PROCESS</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-[1.18] text-stone-900 dark:text-white max-w-2xl">
+                  Simple 4-Step Process
+                </h2>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
-                Simple 4-Step Process
-              </h2>
+
+              <div className="shrink-0">
+                <a
+                  href="#detailed-methodology"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-600 dark:text-stone-200 hover:text-[#2563EB] dark:hover:text-white transition-colors group"
+                >
+                  <span>See detailed methodology</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-[#2563EB] dark:text-[#3B82F6]" />
+                </a>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
-              {SIMPLE_FOUR_STEPS.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <motion.div
-                    key={item.step}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: idx * 0.1 }}
-                    className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-blue-400/40 transition-all flex flex-col justify-between group"
-                  >
+            {/* 4 Cards Grid with Live Moving Conic-Gradient Border matching Services.tsx */}
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5 items-stretch">
+              {SIMPLE_FOUR_STEPS.map((step, idx) => (
+                <motion.div
+                  key={step.step}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="relative p-[1.5px] rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full"
+                >
+                  {/* Live Moving Border (Continuous spin, Gemini spectrum) */}
+                  <div className="absolute inset-[-100%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_55%,#2563EB_68%,#38BDF8_76%,#FFFFFF_84%,#F59E0B_92%,#EC4899_98%,transparent_100%)] pointer-events-none" />
+
+                  {/* Card Interior */}
+                  <div className="relative z-10 flex flex-col justify-between h-full rounded-[calc(1rem-1.5px)] p-5 sm:p-5.5 bg-[#F8FAFC] dark:bg-[#0A1020] border border-stone-200/60 dark:border-white/5 transition-colors duration-300">
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-mono font-black px-2.5 py-1 rounded-md bg-white/10 text-[#38BDF8]">
-                          {item.step}
+                      {/* Step Number & Stage */}
+                      <div className="flex items-center justify-between mb-2">
+                        <span className={`text-xs font-mono font-bold ${step.tagColor} tracking-wider`}>
+                          {step.step}
                         </span>
-                        <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-[#38BDF8] group-hover:scale-110 transition-transform">
-                          <Icon className="w-4 h-4" />
-                        </div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                          Step {step.step}
+                        </span>
                       </div>
 
-                      <h3 className="text-base font-black text-white mb-2 group-hover:text-[#38BDF8] transition-colors">
-                        {item.title}
+                      {/* Step Title */}
+                      <h3 className="text-base font-bold text-stone-900 dark:text-white tracking-tight mb-2 group-hover:text-[#2563EB] dark:group-hover:text-blue-300 transition-colors">
+                        {step.title}
                       </h3>
 
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        {item.description}
+                      {/* Step Description */}
+                      <p className="text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+                        {step.desc}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-slate-400 group-hover:text-white transition-colors">
-                      <span>Phase {item.step} Delivery</span>
-                      <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                    <div className="mt-5 pt-3 border-t border-stone-200/70 dark:border-white/10 flex items-center justify-between text-[11px] font-bold text-stone-500 dark:text-stone-400 group-hover:text-[#2563EB] dark:group-hover:text-blue-300 transition-colors">
+                      <span>Phase {step.step} Delivery</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
@@ -458,7 +476,7 @@ export default function HowWeWorkClient() {
         {/* =========================================================
             DETAILED STEP-BY-STEP BREAKDOWN (IMAGE 2)
         ========================================================= */}
-        <section className="mb-24 sm:mb-32">
+        <section id="detailed-methodology" className="mb-24 sm:mb-32 scroll-mt-28">
           <div className="flex items-center gap-3 mb-8">
             <span className="w-8 h-1 rounded-full bg-[#2563EB] dark:bg-[#14B8A6]" />
             <span className="text-xs font-black uppercase tracking-[0.25em] text-[#2563EB] dark:text-[#14B8A6]">
