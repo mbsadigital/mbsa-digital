@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -14,9 +14,10 @@ import {
 import { PROJECTS_DATA_FULL } from "@/lib/projectsData";
 
 export default function Projects() {
+  const visibleProjects = useMemo(() => PROJECTS_DATA_FULL.filter((p) => !p.hidden), []);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const total = PROJECTS_DATA_FULL.length;
+  const total = visibleProjects.length;
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % total);
@@ -182,7 +183,7 @@ export default function Projects() {
 
               {/* Dots Progress Bar */}
               <div className="flex items-center gap-1.5">
-                {PROJECTS_DATA_FULL.map((_, i) => (
+                {visibleProjects.map((_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -214,7 +215,7 @@ export default function Projects() {
           >
             {/* Stacked Cards Deck Viewport (Responsive Height & Sizing) */}
             <div className="relative w-full min-h-[640px] min-[390px]:min-h-[580px] sm:min-h-[470px] md:min-h-[460px]">
-              {PROJECTS_DATA_FULL.map((project, idx) => {
+              {visibleProjects.map((project, idx) => {
                 // Calculate position in the stack relative to activeIndex (0 = front, 1 = behind, 2 = further behind, etc.)
                 const relIndex = (idx - activeIndex + total) % total;
 

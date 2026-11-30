@@ -40,7 +40,7 @@ export default function ProjectDetailPage() {
   }, [id]);
 
   const otherProjects = useMemo(() => {
-    return PROJECTS_DATA_FULL.filter((p) => p.id !== project?.id);
+    return PROJECTS_DATA_FULL.filter((p) => p.id !== project?.id && !p.hidden);
   }, [project]);
 
   const filteredProofs = useMemo(() => {
@@ -122,7 +122,7 @@ export default function ProjectDetailPage() {
               href="/#contact"
               className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#14B8A6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-xs font-bold shadow-md shadow-[#2563EB]/25 hover:shadow-[#2563EB]/45 border border-blue-400/30 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
-              <span>Work With Me</span>
+              <span>Work With Us</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
@@ -226,7 +226,6 @@ export default function ProjectDetailPage() {
                   <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
                   <span>Primary Client Goals:</span>
                 </div>
-                <p>• Maximize organic patient / shopper acquisition without escalating ad burn rate.</p>
                 <p>• Fix technical barriers, eliminate crawl errors, and optimize mobile Core Web Vitals.</p>
                 <p>• Capture top 3 local and organic search rankings for revenue-driving search intent.</p>
               </div>
@@ -525,7 +524,7 @@ export default function ProjectDetailPage() {
               href="/#projects"
               className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1"
             >
-              <span>View All 4 Projects</span>
+              <span>View All {PROJECTS_DATA_FULL.filter(p => !p.hidden).length} Projects</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

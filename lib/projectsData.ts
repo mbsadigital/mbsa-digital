@@ -7,6 +7,7 @@ export interface SeoProofItem {
 
 export interface ProjectDetail {
   id: string;
+  hidden?: boolean;
   metaTitle?: string;
   metaDescription?: string;
   title: string;
@@ -37,7 +38,7 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
     metaDescription: "How MBSA Digital improved local search visibility, high-intent paid search and prescription transfers for Harris Pharmacy's London branches over four months.",
     title: "Harris Pharmacy",
     category: "PHARMACY & HEALTHCARE",
-    client: "Harris Healthcare UK",
+    client: "Harris Pharmacy",
     duration: "4 Months",
     siteUrl: "https://harrispharmacy.co.uk",
     image: "/harrispharmacy.jpeg",
@@ -276,7 +277,7 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
       "Designed and developed a responsive, ultra-fast Next.js portfolio website.",
       "Optimized service landing pages for commercial art commissions and workshop bookings.",
       "Integrated automated inquiry calendar scheduling and CRM tracking.",
-      "Optimized Google My Business profile for regional studio discovery.",
+      "Optimized Google Business Profile for regional studio discovery.",
     ],
     results: [
       { label: "Inquiry Volume", value: "4.2x", detail: "Qualified commercial bookings" },
@@ -284,11 +285,11 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
       { label: "Bounce Rate", value: "-35%", detail: "Engagement significantly improved" },
       { label: "Portfolio Session Time", value: "+95%", detail: "Deeper collector immersion" },
     ],
-    tools: ["Next.js", "UX & CRO", "Google My Business", "Local SEO", "GA4", "Vercel"],
+    tools: ["Next.js", "UX & CRO", "Google Business Profile", "Local SEO", "GA4", "Vercel"],
     deliverables: [
       "Custom Modern Portfolio Design & Build",
       "Interactive Artwork Showcase & Filtering",
-      "Google My Business Profile Domination",
+      "Google Business Profile Domination",
       "Image Compression & Next-Gen CDN Setup",
       "Commission Inquiry Lead Capture Funnel",
     ],
@@ -300,7 +301,7 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
         image: "/Analytics/Aristbrush/ga4-analytics-live.jpg",
       },
       {
-        title: "Google My Business • Profile Discovery & Calls",
+        title: "Google Business Profile • Profile Discovery & Calls",
         category: "Local SEO / GMB",
         caption: "Direct telephone inquiries and studio direction requests via Google Maps.",
         image: "/Analytics/Aristbrush/gmb-profile-live.jpg",
@@ -321,11 +322,12 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
   },
   {
     id: "whispersinthewind",
+    hidden: true,
     metaTitle: "Whispers in the Wind Case Study | MBSA Digital",
     metaDescription: "Case study for Whispers in the Wind: website redesign, UX and conversion improvements and local search positioning, delivered by MBSA Digital in three months.",
-    title: "WhisperSinthWind",
-    category: "ART & DESIGN",
-    client: "WhisperSinthWind",
+    title: "Whispers in the Wind",
+    category: "PODCAST & MEDIA",
+    client: "Whispers in the Wind",
     duration: "3 Months",
     siteUrl: "https://whispersinthewind.uk/",
     image: "/whispersinth.jpg",
@@ -339,7 +341,7 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
       "Designed and developed a responsive, ultra-fast Next.js portfolio website.",
       "Optimized service landing pages for commercial art commissions and workshop bookings.",
       "Integrated automated inquiry calendar scheduling and CRM tracking.",
-      "Optimized Google My Business profile for regional studio discovery.",
+      "Optimized Google Business Profile for regional studio discovery.",
     ],
     results: [
       { label: "Inquiry Volume", value: "4.2x", detail: "Qualified commercial bookings" },
@@ -347,11 +349,11 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
       { label: "Bounce Rate", value: "-35%", detail: "Engagement significantly improved" },
       { label: "Portfolio Session Time", value: "+95%", detail: "Deeper collector immersion" },
     ],
-    tools: ["Next.js", "UX & CRO", "Google My Business", "Local SEO", "GA4", "Vercel"],
+    tools: ["Next.js", "UX & CRO", "Google Business Profile", "Local SEO", "GA4", "Vercel"],
     deliverables: [
       "Custom Modern Portfolio Design & Build",
       "Interactive Artwork Showcase & Filtering",
-      "Google My Business Profile Domination",
+      "Google Business Profile Domination",
       "Image Compression & Next-Gen CDN Setup",
       "Commission Inquiry Lead Capture Funnel",
     ],
@@ -363,7 +365,7 @@ export const PROJECTS_DATA_FULL: ProjectDetail[] = [
         image: "/Analytics/Aristbrush/ga4-analytics-live.jpg",
       },
       {
-        title: "Google My Business • Profile Discovery & Calls",
+        title: "Google Business Profile • Profile Discovery & Calls",
         category: "Local SEO / GMB",
         caption: "Direct telephone inquiries and studio direction requests via Google Maps.",
         image: "/Analytics/Aristbrush/gmb-profile-live.jpg",

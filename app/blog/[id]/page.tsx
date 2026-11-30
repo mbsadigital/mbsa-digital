@@ -334,9 +334,7 @@ export default function BlogDetailPage() {
           <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB]">
             {blog.category}
           </span>
-          <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
-            Case Study & Strategic Growth Blueprint
-          </span>
+          <span className="text-xs font-medium text-stone-500 dark:text-stone-400">{blog.category || "Technical SEO"}</span>
         </div>
 
         {/* 1. FIRST: LARGE TITLE */}

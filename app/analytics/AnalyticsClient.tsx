@@ -51,7 +51,7 @@ export default function AnalyticsClient() {
                 </span>
                 <span className="text-sm font-extrabold text-[#22C55E] flex items-center justify-end gap-1">
                   <TrendingUp className="w-3.5 h-3.5" />
-                  <span>69 Real Audits</span>
+                  <span>69 screenshots</span>
                 </span>
               </div>
             </div>

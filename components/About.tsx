@@ -19,7 +19,7 @@ import {
 const SEARCH_PROOFS = [
   {
     id: "artish-1",
-    client: "Artish Brush",
+    client: "Artist's Brush",
     market: "UK & International D2C",
     query: "artish brush oral care uk",
     highlight: "#1 Google Search Rank",
@@ -46,7 +46,7 @@ const SEARCH_PROOFS = [
   },
   {
     id: "maiahb-1",
-    client: "Maiah B Clinic",
+    client: "Maia Health & Beauty",
     market: "London Medical Aesthetics",
     query: "skin aesthetics clinic london",
     highlight: "First Page Leadership",
@@ -55,7 +55,7 @@ const SEARCH_PROOFS = [
   },
   {
     id: "artish-2",
-    client: "Artish Brush",
+    client: "Artist's Brush",
     market: "E-Commerce Search Growth",
     query: "best ionic toothbrush reviews",
     highlight: "Featured Rich Snippet",
@@ -82,7 +82,7 @@ const SEARCH_PROOFS = [
   },
   {
     id: "maiahb-2",
-    client: "Maiah B Clinic",
+    client: "Maia Health & Beauty",
     market: "Aesthetic Dermatology",
     query: "dermatology treatments london reviews",
     highlight: "Top Tier SERP Takeover",
@@ -91,7 +91,7 @@ const SEARCH_PROOFS = [
   },
   {
     id: "maiahb-3",
-    client: "Maiah B Clinic",
+    client: "Maia Health & Beauty",
     market: "Category Dominance",
     query: "aesthetic skincare treatments uk",
     highlight: "Multiple Page 1 Placements",
@@ -181,30 +181,7 @@ export default function About() {
               We combine rigorous technical SEO, GA4 revenue attribution, and clean engineering architecture to help ambitious brands transform organic search into high-margin commercial velocity.
             </p>
 
-            {/* Strategic Value Pillars Strip */}
-            <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 py-3 border-y border-slate-200/80 dark:border-white/10">
-              <div className="flex flex-col">
-                <span className="text-xs sm:text-sm font-extrabold text-[#2563EB] dark:text-[#3B82F6] flex items-center gap-1">
-                  <TrendingUp className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>+340%</span>
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Organic Surge</span>
-              </div>
-              <div className="flex flex-col border-x border-slate-200/80 dark:border-white/10 px-2 sm:px-3">
-                <span className="text-xs sm:text-sm font-extrabold text-[#2563EB] dark:text-[#3B82F6] flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>100/100</span>
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">Core Web Vitals</span>
-              </div>
-              <div className="flex flex-col pl-1">
-                <span className="text-xs sm:text-sm font-extrabold text-[#2563EB] dark:text-[#3B82F6] flex items-center gap-1">
-                  <Globe2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                  <span>Transatlantic</span>
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium">UK ↔ India Reach</span>
-              </div>
-            </div>
+            
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link

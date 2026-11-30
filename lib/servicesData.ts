@@ -175,7 +175,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       {
         step: "03",
         title: "On-Page Semantic Alignment",
-        description: "Injecting primary and LSI search intent terms across meta tags, headers, and body content.",
+        description: "Injecting primary keywords and related terms and topics across meta tags, headers, and body content.",
       },
       {
         step: "04",

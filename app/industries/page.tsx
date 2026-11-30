@@ -63,7 +63,7 @@ export const INDUSTRIES_DIRECTORY: IndustryVertical[] = [
     title: "Healthcare & Pharmacy",
     tagline: "YMYL Authority, Compliance & Patient Booking Velocity",
     description:
-      "Strict Google YMYL quality thresholds, MHRA/HIPAA medical advertising regulations, and patient booking friction demand specialist handling. We build compliant, authoritative medical search presences that win organic trust.",
+      "Strict Google YMYL quality thresholds, MHRA medical advertising regulations, and patient booking friction demand specialist handling. We build compliant, authoritative medical search presences that win organic trust.",
     color: "#0D9488",
     bgLight: "bg-teal-50 dark:bg-teal-950/40",
     bgDark: "text-teal-600 dark:text-teal-400",
@@ -72,7 +72,7 @@ export const INDUSTRIES_DIRECTORY: IndustryVertical[] = [
     stats: { value: "+210%", label: "Local Clinic Queries" },
     challenges: [
       "Strict Google YMYL (Your Money Your Life) algorithmic quality score hurdles",
-      "Navigating medical advertising compliance (MHRA, HIPAA, Google Ads certification)",
+      "Navigating medical advertising compliance (MHRA, UK health regulations, Google Ads certification)",
       "High patient booking friction and fragmented multi-location Google Business Profiles",
       "Zero-click searches absorbing high-intent clinical symptom queries",
     ],
@@ -81,7 +81,7 @@ export const INDUSTRIES_DIRECTORY: IndustryVertical[] = [
     deliverables: [
       "MedicalBusiness, Physician & Pharmacy JSON-LD schema architecture",
       "Multi-location Google Business Profile optimization & geo-grid tracking",
-      "MHRA / HIPAA compliant patient review capture workflows",
+      "MHRA compliant patient review capture workflows",
       "Zero-click Knowledge Panel optimization & clinical symptom hubs",
       "Core Web Vitals acceleration for fast mobile patient booking (<1.4s LCP)",
     ],
@@ -367,7 +367,7 @@ export default function IndustriesPage() {
                 Strict Regulatory &amp; YMYL Compliance
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                We navigate strict advertising codes (HIPAA, MHRA, financial disclosures, and Google anti-gating policies) to safeguard your domain reputation while winning organic authority.
+                We navigate strict advertising codes (MHRA, healthcare advertising standards, financial disclosures, and Google anti-gating policies) to safeguard your domain reputation while winning organic authority.
               </p>
             </div>
           </div>

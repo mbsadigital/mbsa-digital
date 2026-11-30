@@ -55,7 +55,7 @@ const TESTIMONIALS: TestimonialCard[] = [
     id: "harris-pharmacy",
     name: "Dr. James Thornton",
     role: "Operations Director",
-    company: "Harris Healthcare UK",
+    company: "Harris Pharmacy",
     location: "London, UK",
     avatar: "/clients/dr-james.jpg",
     metric: "+190%",

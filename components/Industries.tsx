@@ -51,11 +51,11 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     borderDark: "hover:border-teal-500/60 dark:hover:border-teal-500/60",
     badge: "YMYL & Compliance",
     stats: { value: "+210%", label: "Local Clinic Queries" },
-    challenges: "Strict Google YMYL (Your Money Your Life) quality thresholds, medical compliance (MHRA/HIPAA), and managing patient booking friction.",
+    challenges: "Strict Google YMYL (Your Money Your Life) quality thresholds, medical compliance (MHRA and health advertising codes), and managing patient booking friction.",
     solution: "Medical author schema, structured doctor profiles, hyper-local pharmacy listings, and verified medical review syndication.",
     deliverables: [
       "MedicalBusiness & Physician Schema Markup",
-      "NHS & MHRA / HIPAA compliant review systems",
+      "NHS & MHRA compliant review systems",
       "Multi-clinic Google Business Profile sync",
       "Zero-click Knowledge Panel optimization",
     ],
@@ -150,9 +150,9 @@ export default function Industries() {
             {/* Headline matching screenshot */}
 
             <h2 className="text-3xl sm:text-5xl lg:text-5xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.12]">
-              Experience where trust and <br />
+              Industries where trust <br />
               <span className="text-[#2563EB] dark:text-[#2f97ee]">
-                visibility more
+                matters most
               </span>
             </h2>
           </div>
@@ -201,9 +201,7 @@ export default function Industries() {
                         <Icon className="w-5 h-5" />
                       </div>
 
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-100 dark:bg-white/5 text-stone-500 dark:text-stone-400 border border-stone-200/60 dark:border-white/5">
-                        {industry.badge}
-                      </span>
+                      
                     </div>
 
                     {/* Title (Clean constant color, no hover color change) */}
@@ -224,9 +222,7 @@ export default function Industries() {
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
 
-                    <span className="text-[11px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">
-                      {industry.stats.value}
-                    </span>
+                    
                   </div>
                 </div>
               </motion.div>

@@ -274,7 +274,7 @@ export const ALL_ANALYTICS_PROOFS: AnalyticsProof[] = [
     ctr: "100% Mobile",
     tags: ["Technical SEO", "Core Web Vitals", "Sitemap Clean", "0 Index Errors"],
     description:
-      "Flawless technical index status with zero crawl errors, lightning-fast Next.js server-side rendering, and 100% passing Core Web Vitals.",
+      "Flawless technical index status with zero crawl errors, optimized WordPress architecture, and 100% passing Core Web Vitals.",
     highlights: [
       { label: "Crawl Errors", value: "0 Valid Errors" },
       { label: "Indexed Coverage", value: "99.8% Healthy" },

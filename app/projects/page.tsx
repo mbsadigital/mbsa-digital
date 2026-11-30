@@ -22,25 +22,27 @@ export default function AllProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  const visibleProjects = useMemo(() => PROJECTS_DATA_FULL.filter((p) => !p.hidden), []);
+
   // Categories list with counts
   const categories = useMemo(() => {
     const map = new Map<string, number>();
-    PROJECTS_DATA_FULL.forEach((p) => {
+    visibleProjects.forEach((p) => {
       map.set(p.category, (map.get(p.category) || 0) + 1);
     });
     return [
-      { id: "ALL", label: "All Projects", count: PROJECTS_DATA_FULL.length },
+      { id: "ALL", label: "All Projects", count: visibleProjects.length },
       ...Array.from(map.entries()).map(([cat, count]) => ({
         id: cat,
         label: cat,
         count,
       })),
     ];
-  }, []);
+  }, [visibleProjects]);
 
   // Filtered projects based on category and search query
   const filteredProjects = useMemo(() => {
-    return PROJECTS_DATA_FULL.filter((project) => {
+    return visibleProjects.filter((project) => {
       const matchesCategory =
         selectedCategory === "ALL" || project.category === selectedCategory;
       const q = searchQuery.trim().toLowerCase();
@@ -54,9 +56,9 @@ export default function AllProjectsPage() {
 
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [visibleProjects, selectedCategory, searchQuery]);
 
-  const collectionJsonLd = getProjectsCollectionJsonLd(PROJECTS_DATA_FULL);
+  const collectionJsonLd = getProjectsCollectionJsonLd(visibleProjects);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-stone-900 dark:text-white selection:bg-[#2563EB]/20 selection:text-stone-900 dark:selection:text-white transition-colors duration-500">
@@ -169,7 +171,7 @@ export default function AllProjectsPage() {
 
             <span className="text-xs font-mono font-bold text-stone-500 dark:text-stone-400 self-end sm:self-auto shrink-0 flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Showing {filteredProjects.length} of {PROJECTS_DATA_FULL.length} Projects
+              Showing {filteredProjects.length} of {visibleProjects.length} Projects
             </span>
           </div>
         </div>

@@ -175,7 +175,7 @@ const SERVICE_CATEGORIES = [
     count: 4,
     icon: Code2,
     color: "text-blue-600 dark:text-blue-400",
-    flagship: "Wordpress , Shopify & E-Commerce",
+    flagship: "WordPress, Shopify & E-Commerce",
     href: "/services?cat=websites-creative",
   },
   {
@@ -270,7 +270,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <span className="text-lg font-black tracking-tight text-slate-950 dark:text-white block leading-none">
-                    MBSA Digital<span className="text-[#2563EB]">.</span>
+                    MBSA Digital
                   </span>
                   <p className="text-[9.5px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mt-1">
                     SEO & AI Search · UK & India
@@ -439,7 +439,7 @@ export default function Footer() {
                   href="/blog"
                   className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors block"
                 >
-                  Insights &amp; Blog
+                  Articles &amp; Blog
                 </Link>
               </li>
               <li>
@@ -543,7 +543,7 @@ export default function Footer() {
                   <div className="flex items-center gap-2">
                     <UKFlag className="w-4 h-3 shrink-0" />
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      UK HQT (GMT)
+                      UK (GMT)
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -657,7 +657,7 @@ export default function Footer() {
 
           {/* Left: Copyright & Agency Ownership */}
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>© {currentYear} MBSA Digital Marketing Solutions. All rights reserved.</p>
+            <p>© {currentYear} MBSA Digital Solutions. All rights reserved.</p>
             <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
             <p className="font-semibold text-slate-700 dark:text-slate-300">
               Aadil Pathan

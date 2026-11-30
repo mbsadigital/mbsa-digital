@@ -1397,7 +1397,7 @@ export const SERVICE_PROOFS: Record<string, ProofSlide[]> = {
       description: "Search Console evidence showing informational FAQ copy written to directly answer patients' medical questions ranking in top positions.",
       highlights: [
         { label: "Approach", value: "Question-Answer Direct Copy" },
-        { label: "Keyword Stuffing", value: "Zero (Semantic LSI Only)" },
+        { label: "Keyword Stuffing", value: "Zero (Natural Semantics Only)" },
         { label: "Authority", value: "Clinically Verified Text" },
         { label: "Source", value: "GSC Keyword Match Data" },
       ],

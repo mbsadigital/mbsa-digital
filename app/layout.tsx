@@ -158,10 +158,10 @@ export default function RootLayout({
           }}
         />
 
-        {/* Google Tag Manager (GTM-KH967JPZ) */}
+        {/* Google Tag Manager (GTM-KH967JPZ) - Defer to idle time so initial FCP/LCP renders instantly */}
         <Script
           id="google-tag-manager"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -176,11 +176,11 @@ export default function RootLayout({
         {/* Google Analytics 4 (gtag.js) - G-69X8H55WJ6 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-69X8H55WJ6"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           id="google-analytics-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];

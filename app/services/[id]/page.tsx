@@ -126,13 +126,12 @@ export default function ServiceDetailPage() {
       client: service.caseStudy?.client || "Harris Pharmacy UK",
       metric: service.stats.highlight,
       metricLabel: service.stats.label,
-      description: `Production-ready 3D architectural deliverable and performance deployment for ${service.title}, engineered for top-tier search visibility, technical stability, and sustained compounding growth.`,
+      description: `Verified deliverables and performance deployment for ${service.title}, engineered for top-tier search visibility, technical stability, and sustained compounding growth.`,
       highlights: [
         { label: "Core Impact", value: service.stats.highlight },
         { label: "Benchmark", value: service.stats.label },
         { label: "Client Validation", value: service.caseStudy?.client || "Harris Pharmacy UK" },
-        { label: "Standard", value: "100% Core Web Vitals" },
-      ],
+              ],
       isArchitecture: true,
     };
     return [deliverableSlide, ...rawProofs];
@@ -238,19 +237,7 @@ export default function ServiceDetailPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-lg font-black text-stone-900 dark:text-white leading-tight">
-                    100%
-                  </p>
-                  <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
-                    Live Verified Proof
-                  </p>
-                </div>
-              </div>
+              
             </div>
 
             {/* Direct Action Buttons */}
@@ -284,8 +271,8 @@ export default function ServiceDetailPage() {
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-200/70 dark:border-white/10">
-                <span className="text-xs font-mono font-bold text-stone-500 dark:text-stone-400">
-                  {service.lightImage ? "3D ARCHITECTURAL SHOWCASE" : "INTERACTIVE VECTOR VISUAL"}
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  Example result
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
