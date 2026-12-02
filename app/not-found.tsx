@@ -66,16 +66,13 @@ export default function NotFound() {
         {/* 1. Status Eyebrow Tag */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-500/20 border border-blue-500/20 text-[#2563EB] dark:text-[#60A5FA] text-xs font-bold uppercase tracking-widest mb-4 backdrop-blur-md">
           <Compass className="w-3.5 h-3.5 animate-spin [animation-duration:12s]" />
-          <span>404 — URL Crawl Anomaly</span>
+          <span>Page Not Found</span>
         </div>
 
         {/* 2. Hero 404 Numerical Display */}
         <div className="relative my-2 select-none">
           <div className="text-7xl min-[400px]:text-8xl sm:text-9xl font-black tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#14B8A6] drop-shadow-sm">
             404
-          </div>
-          <div className="text-xs sm:text-sm font-mono font-bold tracking-widest uppercase text-stone-500 dark:text-stone-400 mt-2">
-            HTTP_STATUS_CODE: 404_NOT_FOUND
           </div>
         </div>
 

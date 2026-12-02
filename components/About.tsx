@@ -181,7 +181,7 @@ export default function About() {
               We combine rigorous technical SEO, GA4 revenue attribution, and clean engineering architecture to help ambitious brands transform organic search into high-margin commercial velocity.
             </p>
 
-            
+
 
             <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <Link
@@ -392,8 +392,8 @@ export default function About() {
                   onClick={() => goToSlide(dotIdx)}
                   aria-label={`Go to proof ${dotIdx + 1}`}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${dotIdx === activeIndex
-                      ? "w-6 bg-[#2563EB]"
-                      : "w-1.5 bg-stone-300 dark:bg-white/20 hover:bg-stone-400"
+                    ? "w-6 bg-[#2563EB]"
+                    : "w-1.5 bg-stone-300 dark:bg-white/20 hover:bg-stone-400"
                     }`}
                 />
               ))}

@@ -163,8 +163,8 @@ export default function ContactPage() {
         ========================================================= */}
         <div className="mb-10 sm:mb-12">
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-3.5 h-1 bg-orange-500 rounded-full" />
-            <span className="text-xs font-black uppercase tracking-widest text-slate-600 dark:text-slate-400">
+            <span className="w-3.5 h-1 bg-[#2563EB] dark:bg-[#14B8A6] rounded-full" />
+            <span className="text-xs font-black uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6]">
               CONTACT
             </span>
           </div>

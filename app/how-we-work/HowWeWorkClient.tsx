@@ -378,8 +378,8 @@ export default function HowWeWorkClient() {
             className="p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#070D1A]/90 border border-stone-200/80 dark:border-white/10 shadow-xs relative"
           >
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-3 h-3 rounded-xs bg-[#2563EB]" />
-              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#2563EB] dark:text-[#60A5FA]">
+              <span className="w-3 h-3 rounded-xs bg-[#2563EB] dark:bg-[#14B8A6]" />
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#2563EB] dark:text-[#14B8A6]">
                 IN SHORT
               </span>
             </div>
@@ -404,8 +404,8 @@ export default function HowWeWorkClient() {
             {/* Top Row: Eyebrow + Headline + Right CTA Link */}
             <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-stone-200/90 dark:border-white/10 mb-8 sm:mb-10">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#38BDF8] mb-3 sm:mb-4">
-                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB]" />
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6] mb-3 sm:mb-4">
+                  <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB] dark:bg-[#14B8A6]" />
                   <span>THE MBSA PROCESS</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-[1.18] text-stone-900 dark:text-white max-w-2xl">

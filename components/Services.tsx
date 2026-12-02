@@ -475,8 +475,8 @@ export default function Services() {
             {/* Left Column: Eyebrow + Findability Headline + Narrative */}
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               {/* Eyebrow matching the website standard */}
-              <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400 mb-4 sm:mb-5">
-                <span className="w-6 h-[2px] bg-[#2563EB] dark:bg-blue-500 rounded-full" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6] mb-4 sm:mb-5">
+                <span className="w-6 h-[2px] bg-[#2563EB] dark:bg-[#14B8A6] rounded-full" />
                 <span>THE PROBLEMS WE SOLVE</span>
               </div>
 
@@ -513,8 +513,8 @@ export default function Services() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
           {/* Left Column: Heading & Summary with Enhanced Text Sizes */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 xl:top-32 flex flex-col justify-between pt-1">
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">
-              <span className="w-6 h-[2px] bg-[#2563EB] dark:bg-blue-500 rounded-full" />
+            <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6]">
+              <span className="w-6 h-[2px] bg-[#2563EB] dark:bg-[#14B8A6] rounded-full" />
               <span>WHAT WE DO</span>
             </div>
             <div>
@@ -906,8 +906,8 @@ export default function Services() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-start">
             {/* Left Column: Eyebrow + Headline + Narrative + CTA */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400 mb-4 sm:mb-5">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6] mb-4 sm:mb-5">
+                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB] dark:bg-[#14B8A6]" />
                 <span>WHY MBSA DIGITAL</span>
               </div>
 
@@ -1035,8 +1035,8 @@ export default function Services() {
           {/* Top Row: Eyebrow + Headline + Right CTA Link */}
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-stone-200/90 dark:border-white/10">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400 mb-3 sm:mb-4">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-[#14B8A6] mb-3 sm:mb-4">
+                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2563EB] dark:bg-[#14B8A6]" />
                 <span>HOW WE WORK</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-[1.18] text-stone-900 dark:text-white max-w-2xl">

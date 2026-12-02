@@ -353,8 +353,8 @@ export default function AboutClient() {
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 inline-block" />
                     </div>
-                    <span className="ml-1 text-[10px] font-mono font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">
-                      mbsa.facts.telemetry
+                    <span className="ml-1 text-[10px] font-bold tracking-wider uppercase text-slate-500 dark:text-slate-400">
+                      Agency Profile
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-400">
@@ -717,7 +717,7 @@ export default function AboutClient() {
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-8 h-px bg-[#2563EB] dark:bg-[#14B8A6]" />
-                <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#14B8A6]">
                   JOURNEY
                 </span>
               </div>

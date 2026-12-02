@@ -39,7 +39,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "01 SEO",
     domain: "FIND, FIX AND PROVE ORGANIC GROWTH",
     overview:
-    "We crawl your site, fix what blocks rankings, and track how Google sees every page.",
+      "We crawl your site, fix what blocks rankings, and track how Google sees every page.",
     image: "/banner/googlesearchconsole.png",
     accentColor: "#14B8A6",
     frequency: "98.4 kHz",
@@ -60,7 +60,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "02 Analytics",
     domain: "MEASURE WHAT ACTUALLY BRINGS REVENUE",
     overview:
-    "We set up tracking you can trust and build dashboards that show which channels bring leads and sales.",
+      "We set up tracking you can trust and build dashboards that show which channels bring leads and sales.",
     image: "/banner/googleanalytics.png",
     accentColor: "#FB923C",
     frequency: "102.1 kHz",
@@ -81,7 +81,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "03 Web Dev",
     domain: "FAST, CLEAN, SEO-READY WEBSITES",
     overview:
-    "We build and fix websites that load quickly, work well on mobile, and are ready to rank from day one.",
+      "We build and fix websites that load quickly, work well on mobile, and are ready to rank from day one.",
     image: "/banner/webdevelopement.png",
     accentColor: "#2563EB",
     frequency: "144.0 kHz",
@@ -102,7 +102,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "04 Paid Ads",
     domain: "ADS THAT REACH BUYERS, NOT JUST CLICKS",
     overview:
-    "We run Google Ads that target high-intent searches, cut wasted spend, and track real return.",
+      "We run Google Ads that target high-intent searches, cut wasted spend, and track real return.",
     image: "/banner/googleads.png",
     accentColor: "#14B8A6",
     frequency: "86.2 kHz",
@@ -123,7 +123,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "05 Business",
     domain: "GET FOUND IN YOUR AREA",
     overview:
-    "We help local and multi-location businesses show up in the Map Pack with strong profiles and reviews.",
+      "We help local and multi-location businesses show up in the Map Pack with strong profiles and reviews.",
     image: "/banner/googlebussiness.png",
     accentColor: "#FB923C",
     frequency: "112.5 kHz",
@@ -144,7 +144,7 @@ const SKILLS_MATRIX: SkillItem[] = [
     shortName: "06 AI Tools",
     domain: "FASTER RESEARCH, SMARTER VISIBILITY",
     overview:
-    "We use AI to speed up research and test how your brand appears in ChatGPT, Gemini, and Perplexity answers.",
+      "We use AI to speed up research and test how your brand appears in ChatGPT, Gemini, and Perplexity answers.",
     image: "/banner/aitools.png",
     accentColor: "#2563EB",
     frequency: "128.8 kHz",
@@ -502,9 +502,7 @@ export default function Skills() {
                   </motion.div>
 
                   <div className="flex-1 min-w-0">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider bg-[#2563EB]/10 text-[#2563EB] dark:bg-blue-500/20 dark:text-blue-400 border border-[#2563EB]/20">
-                      Tag: {activeSkill.code}
-                    </span>
+
                     <h3 className="mt-1.5 text-2xl font-black text-stone-900 dark:text-white sm:text-3xl leading-tight">
                       {activeSkill.name}
                     </h3>
@@ -579,6 +577,7 @@ function HexCell({
 }) {
   const hexClip =
     "polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%)";
+  const stepTitle = skill.shortName.replace(/^\d+\s+/, "");
 
   return (
     <motion.button
@@ -591,92 +590,63 @@ function HexCell({
       whileTap={{ scale: 0.97 }}
       aria-label={`View ${skill.name} skills`}
       aria-pressed={isSelected}
-      className={`group relative h-24 w-24 min-[380px]:h-28 min-[380px]:w-28 sm:h-36 sm:w-36 cursor-pointer select-none outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 rounded-2xl ${isSelected ? "z-20" : "z-10"
+      className={`group relative h-24 w-24 min-[380px]:h-28 min-[380px]:w-28 sm:h-36 sm:w-36 cursor-pointer select-none outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 rounded-2xl transition-all duration-300 ${isSelected
+        ? "z-20 drop-shadow-md"
+        : "z-10 drop-shadow-sm hover:drop-shadow-lg"
         }`}
     >
-      {/* Hexagon chamber: background changes on selection, never a hover border */}
+      {/* Outer Hexagon Shell with Live Moving Conic-Gradient Border */}
       <div
-        className={`absolute inset-0 isolate overflow-hidden backdrop-blur-xl transition-all duration-500 ${isSelected
-          ? "bg-[#2563EB]/[0.13] dark:bg-[#2563EB]/[0.18] shadow-[0_0_32px_rgba(37,99,235,0.12)]"
-          : "bg-[#f5f3ef] dark:bg-[#0b0b0d]"
-          }`}
+        className="absolute inset-0 overflow-hidden bg-stone-200/80 dark:bg-white/10"
         style={{ clipPath: hexClip }}
       >
-        {/* Fine technical line pattern contained inside the hexagon */}
+        {/* Live Moving Border (Continuous spin, Gemini spectrum) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${isSelected ? "opacity-100" : "opacity-45"
-            }`}
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(37,99,235,0.14) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(37,99,235,0.14) 1px, transparent 1px),
-              radial-gradient(circle at 50% 42%, rgba(37,99,235,${isSelected ? "0.22" : "0.07"
-              }), transparent 62%)
-            `,
-            backgroundSize: "14px 14px, 14px 14px, 100% 100%",
-          }}
+          className="absolute inset-[-100%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_55%,#2563EB_68%,#38BDF8_76%,#FFFFFF_84%,#F59E0B_92%,#EC4899_98%,transparent_100%)] pointer-events-none"
         />
 
-        {/* Subtle animated scan line stays inside the shape */}
-        {isSelected && (
-          <motion.div
-            aria-hidden="true"
-            initial={{ y: "-100%", opacity: 0 }}
-            animate={{ y: ["-100%", "180%"], opacity: [0, 0.65, 0] }}
-            transition={{
-              duration: 2.8,
-              repeat: Infinity,
-              repeatDelay: 1.8,
-              ease: "easeInOut",
-            }}
-            className="pointer-events-none absolute left-[12%] right-[12%] h-8 bg-gradient-to-b from-transparent via-[#2563EB]/20 to-transparent"
-          />
-        )}
-
-        {/* Soft center illumination — no outline or border on hover */}
+        {/* Hexagon Interior */}
         <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-[18%] rounded-full blur-2xl transition-all duration-500 ${isSelected
-            ? "bg-[#2563EB]/25 opacity-100"
-            : "bg-[#2563EB]/[0.06] opacity-60 group-hover:bg-[#2563EB]/[0.10]"
-            }`}
-        />
+          className="absolute inset-[1.5px] sm:inset-[2px] isolate overflow-hidden bg-[#F8FAFC] dark:bg-[#0A1020] transition-colors duration-300"
+          style={{ clipPath: hexClip }}
+        >
+          <div className="relative z-10 flex h-full flex-col items-center justify-center px-2">
+            <div
+              className={`relative flex h-9 w-9 min-[380px]:h-10 min-[380px]:w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm transition-transform duration-300 sm:h-14 sm:w-14 sm:rounded-2xl ${isSelected
+                ? "scale-105 shadow-md"
+                : "group-hover:scale-105"
+                }`}
+            >
+              <Image
+                src={skill.image}
+                alt={skill.name}
+                width={48}
+                height={48}
+                loading="eager"
+                className="h-full w-full object-contain"
+              />
+            </div>
 
-        <div className="relative z-10 flex h-full flex-col items-center justify-center">
-          <div
-            className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 transition-transform duration-300 sm:h-14 sm:w-14 sm:rounded-2xl ${isSelected
-              ? "scale-105 shadow-[0_6px_22px_rgba(37,99,235,0.18)]"
-              : "shadow-sm group-hover:scale-105"
-              }`}
-          >
-            <Image
-              src={skill.image}
-              alt={skill.name}
-              width={48}
-              height={48}
-              loading="eager"
-              className="h-full w-full object-contain"
+            {/* Step & Title */}
+            <div className="mt-1.5 flex items-center justify-center gap-1 font-mono text-[8.5px] min-[380px]:text-[9px] font-black uppercase tracking-wider sm:text-[10px]">
+              <span className="text-stone-500 dark:text-stone-400">
+                {skill.num}
+              </span>
+              <span className="text-stone-900 dark:text-white">
+                {stepTitle}
+              </span>
+            </div>
+
+            {/* Small neutral indicator */}
+            <span
+              aria-hidden="true"
+              className={`mt-1 h-1 rounded-full transition-all duration-300 ${isSelected
+                ? "w-5 bg-stone-900 dark:bg-white"
+                : "w-1 bg-stone-300 dark:bg-white/20 group-hover:w-3 group-hover:bg-stone-500 dark:group-hover:bg-white/50"
+                }`}
             />
           </div>
-
-          <span
-            className={`mt-1.5 font-mono text-[9px] font-black uppercase tracking-wider transition-colors duration-300 sm:text-[10px] ${isSelected
-              ? "text-[#2563EB] dark:text-[#FB923C]"
-              : "text-stone-500 dark:text-stone-400 group-hover:text-[#2563EB] dark:group-hover:text-[#FB923C]"
-              }`}
-          >
-            {skill.shortName}
-          </span>
-
-          {/* Small center indicator instead of an outer border */}
-          <span
-            aria-hidden="true"
-            className={`mt-1 h-1 rounded-full transition-all duration-300 ${isSelected
-              ? "w-5 bg-[#2563EB]"
-              : "w-1 bg-stone-300 dark:bg-white/20 group-hover:w-3 group-hover:bg-[#2563EB]/70"
-              }`}
-          />
         </div>
       </div>
     </motion.button>

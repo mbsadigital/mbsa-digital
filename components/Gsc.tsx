@@ -234,8 +234,8 @@ export default function Gsc() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#2563EB]" />
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#60A5FA]">
+              <span className="w-8 h-px bg-[#2563EB] dark:bg-[#14B8A6]" />
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#14B8A6]">
                 Verified Search, GA4 &amp; Social Media Proofs
               </span>
             </div>
@@ -281,8 +281,8 @@ export default function Gsc() {
                   onClick={() => handleSelectCategory(cat.id)}
                   whileTap={{ scale: 0.96 }}
                   className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-200 cursor-pointer border select-none touch-manipulation ${isCatActive
-                      ? "bg-[#2563EB] text-white border-[#2563EB] shadow-lg shadow-blue-500/30"
-                      : "bg-stone-100/90 dark:bg-white/10 text-stone-700 dark:text-stone-200 border-stone-200/90 dark:border-white/20 hover:bg-stone-200/80 dark:hover:bg-white/20 hover:border-blue-400 hover:text-stone-950 dark:hover:text-white"
+                    ? "bg-[#2563EB] text-white border-[#2563EB] shadow-lg shadow-blue-500/30"
+                    : "bg-stone-100/90 dark:bg-white/10 text-stone-700 dark:text-stone-200 border-stone-200/90 dark:border-white/20 hover:bg-stone-200/80 dark:hover:bg-white/20 hover:border-blue-400 hover:text-stone-950 dark:hover:text-white"
                     }`}
                 >
                   <Icon
@@ -330,8 +330,8 @@ export default function Gsc() {
         ==================================================== */}
         <div
           className={`relative w-full ${selectedCategory === "social"
-              ? "h-[450px] sm:h-[490px] md:h-[530px]"
-              : "h-[320px] sm:h-[380px] md:h-[440px] lg:h-[470px]"
+            ? "h-[450px] sm:h-[490px] md:h-[530px]"
+            : "h-[320px] sm:h-[380px] md:h-[440px] lg:h-[470px]"
             } flex items-center justify-center overflow-hidden rounded-3xl select-none transition-all duration-300`}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -377,8 +377,8 @@ export default function Gsc() {
                   damping: 24,
                 }}
                 className={`absolute ${isSocial
-                    ? "w-[280px] sm:w-[320px] md:w-[360px] aspect-[4/5] rounded-2xl sm:rounded-3xl"
-                    : "w-[88%] sm:w-[74%] md:w-[68%] aspect-[16/9] rounded-2xl sm:rounded-3xl"
+                  ? "w-[280px] sm:w-[320px] md:w-[360px] aspect-[4/5] rounded-2xl sm:rounded-3xl"
+                  : "w-[88%] sm:w-[74%] md:w-[68%] aspect-[16/9] rounded-2xl sm:rounded-3xl"
                   } overflow-hidden cursor-pointer ${isCenter
                     ? isSocial
                       ? "border-2 border-[#2563EB] shadow-[0_16px_50px_rgba(37,99,235,0.35)] ring-1 ring-[#2563EB]/50 bg-stone-950"
@@ -579,8 +579,8 @@ export default function Gsc() {
               {/* CARD CONTAINER IN LIGHTBOX */}
               <div
                 className={`relative w-full ${isCurrentSocial
-                    ? "max-w-lg aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-black"
-                    : "max-w-5xl aspect-[16/9] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black"
+                  ? "max-w-lg aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-black"
+                  : "max-w-5xl aspect-[16/9] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black"
                   }`}
               >
                 <Image

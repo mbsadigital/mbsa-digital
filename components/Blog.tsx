@@ -124,8 +124,8 @@ export default function Blog() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-[#2563EB]" />
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB]">
+              <span className="w-8 h-px bg-[#2563EB] dark:bg-[#14B8A6]" />
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#14B8A6]">
                 Blog Article
               </span>
             </div>

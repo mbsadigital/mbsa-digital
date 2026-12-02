@@ -319,22 +319,16 @@ export default function Projects() {
                           </div>
 
                           {/* Project Title */}
-                          <h3 className="text-xl sm:text-2xl md:text-[26px] font-extrabold text-stone-900 dark:text-white tracking-tight leading-snug">
+                          <h3 className="text-xl sm:text-2xl md:text-[36px] font-extrabold text-stone-900 dark:text-white tracking-tight leading-snug">
                             {project.title}
                           </h3>
 
                           {/* Project Overview */}
-                          <p className="mt-2 text-xs sm:text-[13px] text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                          <p className="mt-2 text-xs sm:text-[15px] text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-2 sm:line-clamp-3">
                             {project.overview}
                           </p>
 
-                          {/* Metric Highlight Tag */}
-                          <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#2563EB]/10 text-[#2563EB] dark:text-[#FB923C] border border-[#2563EB]/20">
-                              <TrendingUp className="w-3.5 h-3.5" />
-                              <span>{project.heroMetric} {project.heroMetricLabel}</span>
-                            </span>
-                          </div>
+
                         </div>
 
                         {/* BOTTOM ACTION BUTTON: "VIEW CASE STUDY →" (matching user reference image) */}
@@ -382,7 +376,7 @@ export default function Projects() {
                       </div>
 
                       {/* CARD IMAGE (RIGHT HALF OF CARD - FULL 3D SCENE UNPROPORTIONED CUTS ELIMINATED) */}
-                      <div className="md:col-span-5 h-[220px] sm:h-[260px] md:h-[300px] order-1 md:order-2">
+                      <div className="md:col-span-5 h-[420px] sm:h-[460px] md:h-[300px] order-1 md:order-2">
                         <Link
                           href={`/projects/${project.id}`}
                           className="block relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-stone-200/80 dark:border-white/10 shadow-xs group/img cursor-pointer bg-stone-100/80 dark:bg-black/50 p-2 sm:p-2.5"
@@ -398,12 +392,7 @@ export default function Projects() {
                             />
                           </div>
 
-                          {/* Floating metric tag on image */}
-                          <div className="absolute bottom-3 right-3 z-10">
-                            <span className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/95 dark:bg-black/85 backdrop-blur-md text-stone-900 dark:text-white border border-stone-200/80 dark:border-white/20 shadow-xs">
-                              {project.heroMetric}
-                            </span>
-                          </div>
+
                         </Link>
                       </div>
 

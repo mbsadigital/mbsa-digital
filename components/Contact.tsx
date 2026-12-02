@@ -307,8 +307,8 @@ export default function Contact() {
           <div className="lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <span className="w-8 h-px bg-[#2564EB]" />
-                <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#2564EB]">
+                <span className="w-8 h-px bg-[#2564EB] dark:bg-[#14B8A6]" />
+                <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#2564EB] dark:text-[#14B8A6]">
                   CONTACT
                 </span>
               </div>

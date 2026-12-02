@@ -131,7 +131,7 @@ export default function ServiceDetailPage() {
         { label: "Core Impact", value: service.stats.highlight },
         { label: "Benchmark", value: service.stats.label },
         { label: "Client Validation", value: service.caseStudy?.client || "Harris Pharmacy UK" },
-              ],
+      ],
       isArchitecture: true,
     };
     return [deliverableSlide, ...rawProofs];
@@ -207,38 +207,7 @@ export default function ServiceDetailPage() {
               {service.longDescription}
             </p>
 
-            {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3">
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 dark:bg-blue-500/20 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center font-bold">
-                  <TrendingUp className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-lg font-black text-stone-900 dark:text-white leading-tight">
-                    {service.stats.highlight}
-                  </p>
-                  <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
-                    {service.stats.label}
-                  </p>
-                </div>
-              </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 shadow-sm flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-                  <Award className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-lg font-black text-stone-900 dark:text-white leading-tight">
-                    {service.caseStudy.metric}
-                  </p>
-                  <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-tight">
-                    {service.caseStudy.client} Lift
-                  </p>
-                </div>
-              </div>
-
-              
-            </div>
 
             {/* Direct Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-4">
@@ -361,8 +330,8 @@ export default function ServiceDetailPage() {
                     type="button"
                     onClick={() => setActiveInclusionTab(idx)}
                     className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${activeInclusionTab === idx
-                        ? "bg-[#2563EB] text-white shadow-md shadow-blue-500/25"
-                        : "bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-white/10"
+                      ? "bg-[#2563EB] text-white shadow-md shadow-blue-500/25"
+                      : "bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-white/10"
                       }`}
                   >
                     {cat.title}
@@ -500,11 +469,10 @@ export default function ServiceDetailPage() {
                     key={pIdx}
                     type="button"
                     onClick={() => setCurrentSlide(pIdx)}
-                    className={`relative aspect-[16/10] rounded-xl overflow-hidden border transition-all cursor-pointer bg-stone-100 dark:bg-stone-900 ${
-                      currentSlide === pIdx
-                        ? "border-[#2563EB] ring-2 ring-[#2563EB]/40 scale-[1.02]"
-                        : "border-stone-200 dark:border-white/10 opacity-70 hover:opacity-100 hover:border-stone-400 dark:hover:border-white/30"
-                    }`}
+                    className={`relative aspect-[16/10] rounded-xl overflow-hidden border transition-all cursor-pointer bg-stone-100 dark:bg-stone-900 ${currentSlide === pIdx
+                      ? "border-[#2563EB] ring-2 ring-[#2563EB]/40 scale-[1.02]"
+                      : "border-stone-200 dark:border-white/10 opacity-70 hover:opacity-100 hover:border-stone-400 dark:hover:border-white/30"
+                      }`}
                     aria-label={`View proof slide ${pIdx + 1}: ${slide.title}`}
                   >
                     {slide.isArchitecture && slide.lightUrl ? (
@@ -549,11 +517,10 @@ export default function ServiceDetailPage() {
                       key={pIdx}
                       type="button"
                       onClick={() => setCurrentSlide(pIdx)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        currentSlide === pIdx
-                          ? "w-8 bg-[#2563EB]"
-                          : "w-2 bg-stone-300 dark:bg-white/20 hover:bg-stone-400 dark:hover:bg-white/40"
-                      }`}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${currentSlide === pIdx
+                        ? "w-8 bg-[#2563EB]"
+                        : "w-2 bg-stone-300 dark:bg-white/20 hover:bg-stone-400 dark:hover:bg-white/40"
+                        }`}
                       aria-label={`Go to proof slide ${pIdx + 1}`}
                     />
                   ))}
