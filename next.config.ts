@@ -2,10 +2,14 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
+  // Generate minimal standalone server bundle for lightweight production hosting
+  output: "standalone",
+
   // Explicitly set Turbopack workspace root to this project
   turbopack: {
     root: path.resolve(__dirname),
   },
+
 
   // Enable server-side compression for faster data transfer
   compress: true,
