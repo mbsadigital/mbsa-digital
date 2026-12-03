@@ -1,22 +1,19 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Lock,
-  Unlock,
-  ShieldCheck,
-  ShieldAlert,
   Plus,
   Edit3,
   Trash2,
   Eye,
-  Clock,
+  EyeOff,
   Calendar,
   ArrowLeft,
+  ArrowRight,
   ExternalLink,
   RefreshCw,
   Sparkles,
@@ -24,6 +21,7 @@ import {
   CheckCircle2,
   Search,
   Filter,
+  LogIn,
   LogOut,
   Layers,
   BookOpen,
@@ -32,17 +30,24 @@ import {
   PlusCircle,
   Menu,
   X,
-  KeyRound,
-  Terminal,
-  Cpu,
   Globe,
   TrendingUp,
-  Compass,
-  Check,
-  FolderKanban
+  FolderKanban,
+  Home,
+  Share2,
+  BarChart3,
+  PieChart,
+  Rocket,
+  Bell,
+  ChevronDown,
+  Mail,
+  Target,
+  Users,
+  ShoppingCart,
+  DollarSign,
+  Zap
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
-import DigitalEarth from "@/components/DigitalEarth";
 import { BlogPost, FALLBACK_BLOGS, CATEGORIES, PRESET_COVERS } from "@/lib/fallbackBlogs";
 import {
   fetchBlogs,
@@ -51,9 +56,76 @@ import {
   getStoredAdminToken,
   removeAdminToken
 } from "@/lib/blogApi";
+import { SERVICES_DATA } from "@/lib/servicesData";
+import { ALL_ANALYTICS_PROOFS } from "@/lib/analyticsData";
+import { PROJECTS_DATA_FULL } from "@/lib/projectsData";
+
+type TrafficRange = "7D" | "30D" | "90D" | "1Y";
+
+const TRAFFIC_CHART_DATA: Record<
+  TrafficRange,
+  { label: string; points: { date: string; value: number; display: string }[] }
+> = {
+  "7D": {
+    label: "Last 7 Days",
+    points: [
+      { date: "Mon", value: 38, display: "38.2K" },
+      { date: "Tue", value: 46, display: "46.0K" },
+      { date: "Wed", value: 41, display: "41.4K" },
+      { date: "Thu", value: 58, display: "58.1K" },
+      { date: "Fri", value: 64, display: "64.8K" },
+      { date: "Sat", value: 52, display: "52.3K" },
+      { date: "Sun", value: 71, display: "71.5K" },
+    ],
+  },
+  "30D": {
+    label: "Last 30 Days",
+    points: [
+      { date: "Nov 1", value: 34, display: "34.2K" },
+      { date: "Nov 7", value: 55, display: "55.0K" },
+      { date: "Nov 11", value: 40, display: "40.5K" },
+      { date: "Nov 14", value: 57, display: "57.2K" },
+      { date: "Nov 17", value: 46, display: "46.1K" },
+      { date: "Nov 21", value: 78.5, display: "78.5K" },
+      { date: "Nov 25", value: 56, display: "56.4K" },
+      { date: "Nov 30", value: 72, display: "72.0K" },
+    ],
+  },
+  "90D": {
+    label: "Last 90 Days",
+    points: [
+      { date: "Sep 1", value: 29, display: "29.0K" },
+      { date: "Sep 18", value: 44, display: "44.2K" },
+      { date: "Oct 4", value: 51, display: "51.6K" },
+      { date: "Oct 20", value: 63, display: "63.8K" },
+      { date: "Nov 5", value: 71, display: "71.1K" },
+      { date: "Nov 20", value: 86, display: "86.4K" },
+      { date: "Nov 30", value: 92, display: "92.3K" },
+    ],
+  },
+  "1Y": {
+    label: "Last 1 Year",
+    points: [
+      { date: "Jan", value: 22, display: "22.4K" },
+      { date: "Mar", value: 35, display: "35.1K" },
+      { date: "May", value: 49, display: "49.7K" },
+      { date: "Jul", value: 58, display: "58.3K" },
+      { date: "Sep", value: 74, display: "74.9K" },
+      { date: "Nov", value: 89, display: "89.2K" },
+      { date: "Dec", value: 96, display: "96.5K" },
+    ],
+  },
+};
+
+const CHANNEL_BREAKDOWN = [
+  { name: "Organic Search", pct: 68, color: "#2563EB", dotClass: "bg-[#2563EB]" },
+  { name: "Social Media", pct: 18, color: "#8B5CF6", dotClass: "bg-[#8B5CF6]" },
+  { name: "Direct", pct: 9, color: "#10B981", dotClass: "bg-[#10B981]" },
+  { name: "Referral", pct: 5, color: "#F59E0B", dotClass: "bg-[#F59E0B]" },
+];
 
 export default function AdminPage() {
-  const router = useRouter();
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -63,19 +135,21 @@ export default function AdminPage() {
   const [loginError, setLoginError] = useState<string>("");
   const [loginLoading, setLoginLoading] = useState<boolean>(false);
 
-  // Active Sidebar Navigation Tab: "overview" | "blogs" | "create"
-  const [activeTab, setActiveTab] = useState<"overview" | "blogs" | "create">("overview");
+  // Active Sidebar Navigation Tab
+  const [activeTab, setActiveTab] = useState<
+    "overview" | "blogs" | "seo" | "analytics" | "projects" | "create"
+  >("overview");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
-
-  // Quick Draft Creator state (for Create Tab)
-  const [quickTitle, setQuickTitle] = useState<string>("");
-  const [quickCategory, setQuickCategory] = useState<string>("Technical SEO");
+  const [trafficRange, setTrafficRange] = useState<TrafficRange>("30D");
+  const [hoveredChartIdx, setHoveredChartIdx] = useState<number>(5);
+  const [rangeMenuOpen, setRangeMenuOpen] = useState<boolean>(false);
 
   // Blogs Data State
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [loadingBlogs, setLoadingBlogs] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [serviceSearch, setServiceSearch] = useState<string>("");
 
   // Delete Confirmation State
   const [deleteConfirmBlog, setDeleteConfirmBlog] = useState<BlogPost | null>(null);
@@ -120,6 +194,30 @@ export default function AdminPage() {
       loadBlogs();
     }
   }, [isAuthenticated, loadBlogs]);
+
+  // Ctrl+K shortcut for dashboard global search
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isAuthenticated]);
+
+  const visibleProjects = useMemo(
+    () => PROJECTS_DATA_FULL.filter((p) => !p.hidden),
+    []
+  );
+
+  const activeTraffic = TRAFFIC_CHART_DATA[trafficRange];
+  const safeHoveredIdx =
+    hoveredChartIdx < activeTraffic.points.length
+      ? hoveredChartIdx
+      : Math.floor(activeTraffic.points.length / 2);
 
   // Handle Admin Passcode Login
   const handlePasscodeSubmit = async (e: React.FormEvent) => {
@@ -209,14 +307,14 @@ export default function AdminPage() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-[#070605] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] flex items-center justify-center transition-colors duration-500">
         <div className="flex flex-col items-center gap-4">
           <div className="relative">
-            <div className="w-12 h-12 border-2 border-[#2563EB]/40 border-t-[#2563EB] rounded-full animate-spin" />
-            <div className="absolute inset-0 rounded-full bg-[#2563EB]/20 blur-md animate-pulse" />
+            <div className="w-12 h-12 border-2 border-[#2563EB]/30 border-t-[#2563EB] rounded-full animate-spin" />
+            <div className="absolute inset-0 rounded-full bg-[#2563EB]/15 blur-md animate-pulse" />
           </div>
-          <p className="text-xs font-mono text-stone-400 uppercase tracking-widest">
-            Initializing Secure Gateway...
+          <p className="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-widest">
+            Loading Admin Console...
           </p>
         </div>
       </div>
@@ -224,192 +322,224 @@ export default function AdminPage() {
   }
 
   /* ============================================================
-     VIEW 1: PASSCODE LOGIN SCREEN WITH DIGITAL CYBER MATRIX EFFECT
+     VIEW 1: DIGITAL MARKETING ADMIN LOGIN SCREEN
   ============================================================ */
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-stone-900 dark:text-white flex flex-col justify-between relative overflow-hidden select-none font-sans transition-colors duration-500">
-        {/* 3D HOLOGRAPHIC DIGITAL EARTH BACKGROUND CANVAS */}
+      <div className="min-h-screen bg-gradient-to-br from-[#EEF5FF] via-[#F8FAFC] to-[#DCEAFF] dark:from-[#060D1C] dark:via-[#0B1220] dark:to-[#0F1E3A] text-stone-900 dark:text-white flex flex-col justify-between relative overflow-hidden font-sans transition-colors duration-500">
+        {/* Smooth Left-Side Curved Blue Wave & Soft Ambient Highlights */}
         <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          {/* Animated 3D Digital Earth Canvas */}
-          <DigitalEarth />
-
-          {/* Ambient Cyber Grid Overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.05] dark:opacity-[0.08] transition-opacity duration-500"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, rgba(37, 99, 235, 0.3) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.3) 1px, transparent 1px)
-              `,
-              backgroundSize: "48px 48px"
-            }}
-          />
-
-          {/* Subtle Atmospheric Vignette - Allows Colorful Digital Earth to Shine Brightly */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC]/40 via-transparent to-[#F8FAFC]/30 dark:from-[#0B1220]/50 dark:via-transparent dark:to-[#0B1220]/40 transition-colors duration-500 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC]/30 via-transparent to-[#F8FAFC]/30 dark:from-[#0B1220]/40 dark:via-transparent dark:to-[#0B1220]/40 transition-colors duration-500 pointer-events-none" />
-
-          {/* Radar Scanning Line */}
-          <motion.div
-            animate={{ y: ["0vh", "100vh"] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#2563EB] to-transparent opacity-25 dark:opacity-30 shadow-[0_0_12px_#2563EB]"
-          />
-
-          {/* Global Node Telemetry Ticker (Top & Bottom) */}
-          <div className="absolute bottom-3 inset-x-0 flex items-center justify-between px-6 text-[10px] font-mono text-stone-500 dark:text-orange-400/40 pointer-events-none transition-colors duration-500">
-            <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-ping" />
-              <span>DIGITAL EARTH GLOBAL NODES: SF • NY • LON • FRA • TYO • SIN • BOM • DXB</span>
-            </span>
-            <span className="hidden sm:inline">AES-256 ENCRYPTED SESSION GATEWAY</span>
-          </div>
+          <svg
+            viewBox="0 0 600 900"
+            preserveAspectRatio="none"
+            className="absolute left-0 top-0 h-full w-[38%] sm:w-[22%] md:w-[16%] opacity-85 dark:opacity-45"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="adminWaveMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.45" />
+                <stop offset="50%" stopColor="#2563EB" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.95" />
+              </linearGradient>
+              <linearGradient id="adminWaveSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.25" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,0 L210,0 C110,190 290,380 230,610 C190,760 285,845 360,900 L0,900 Z"
+              fill="url(#adminWaveSoft)"
+            />
+            <path
+              d="M0,0 L110,0 C35,210 190,410 155,650 C130,785 215,855 270,900 L0,900 Z"
+              fill="url(#adminWaveMain)"
+            />
+          </svg>
+          <div className="absolute -top-20 right-[-5%] w-[360px] h-[360px] rounded-full bg-[#38BDF8]/15 dark:bg-[#2563EB]/15 blur-[110px]" />
+          <div className="absolute -bottom-24 right-[10%] w-[320px] h-[320px] rounded-full bg-[#2563EB]/10 dark:bg-[#3B82F6]/12 blur-[120px]" />
         </div>
 
         {/* TOP BAR */}
-        <header className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 flex items-center justify-between">
+        <header className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 flex items-center justify-between">
           <Link
             href="/"
-            className="group flex items-center gap-2 text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-400 hover:text-[#2563EB] dark:hover:text-[#2563EB] transition-colors"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 dark:bg-[#111B2E]/90 border border-stone-200/80 dark:border-white/10 backdrop-blur-md text-xs sm:text-sm font-semibold text-stone-700 dark:text-stone-300 hover:text-[#2563EB] dark:hover:text-[#60A5FA] hover:border-[#2563EB]/40 transition-all shadow-xs"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Return to Portfolio</span>
+            <span>Back to Home</span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 dark:bg-orange-950/40 border border-orange-500/25 text-[11px] font-mono text-[#2563EB] dark:text-orange-400 shadow-sm transition-colors duration-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-ping" />
-              <span>SECURE ACCESS GATEWAY</span>
-            </div>
-            <ThemeToggle />
-          </div>
+          <ThemeToggle />
         </header>
 
-        {/* CENTERED PASSCODE CARD */}
-        <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-md rounded-3xl border border-stone-200/80 dark:border-orange-500/35 bg-white/75 dark:bg-[#0c0a09]/75 backdrop-blur-xl p-7 sm:p-9 shadow-[0_20px_60px_rgba(37,99,235,0.15)] dark:shadow-[0_25px_80px_rgba(0,0,0,0.95)] relative transition-all duration-500"
-          >
-            {/* Glowing Corner Accents for Cyber Aesthetics */}
-            <div className="absolute -top-[1px] -left-[1px] w-6 h-6 border-t-2 border-l-2 border-[#2563EB] rounded-tl-2xl pointer-events-none" />
-            <div className="absolute -bottom-[1px] -right-[1px] w-6 h-6 border-b-2 border-r-2 border-[#2563EB] rounded-br-2xl pointer-events-none" />
-
-            {/* Header / Security Badge */}
-            <div className="flex flex-col items-center text-center mb-7">
-              <div className="relative mb-5">
-                <div className="absolute inset-0 rounded-2xl bg-[#2563EB] blur-xl opacity-40 dark:opacity-50 animate-pulse" />
-                <div className="relative p-4 rounded-2xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#9A3412] text-white shadow-2xl shadow-orange-600/40 border border-orange-400/30">
-                  <ShieldCheck className="w-8 h-8" />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-8 h-px bg-[#2563EB]" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.28em] text-[#2563EB]">
-                  Administrative Terminal
-                </span>
-                <span className="w-8 h-px bg-[#2563EB]" />
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white transition-colors">
-                Admin Passcode
-              </h1>
-              <p className="mt-2 text-xs text-stone-600 dark:text-stone-400 max-w-xs leading-relaxed transition-colors">
-                Provide your administrative authorization passcode to unlock the management dashboard.
-              </p>
-            </div>
-
-            {/* Passcode Form */}
-            <form onSubmit={handlePasscodeSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-2 transition-colors">
-                  Admin Master Passcode
-                </label>
-                <div className="relative">
-                  <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 dark:text-stone-500">
-                    <KeyRound className="w-4 h-4 text-[#2563EB]" />
-                  </div>
-                  <input
-                    type={showPasscode ? "text" : "password"}
-                    value={passcodeInput}
-                    onChange={(e) => setPasscodeInput(e.target.value)}
-                    placeholder="Enter admin passcode"
-                    required
-                    autoFocus
-                    className="w-full pl-10 pr-14 py-3 rounded-2xl text-sm bg-stone-100/90 dark:bg-black/60 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 transition-all font-mono shadow-inner"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPasscode(!showPasscode)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition px-1.5 py-0.5 rounded cursor-pointer"
-                  >
-                    {showPasscode ? "Hide" : "Show"}
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between mt-2.5 text-[11px] text-stone-500 dark:text-stone-400 transition-colors">
-                  <span className="flex items-center gap-1">
-                    <Terminal className="w-3 h-3 text-[#2563EB]" />
-                    <span>Default key:</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setPasscodeInput("admin123")}
-                    className="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 hover:border-orange-500/50 font-mono text-[#2563EB] hover:text-orange-600 dark:hover:text-orange-400 text-[11px] transition cursor-pointer shadow-sm"
-                    title="Click to auto-fill passcode"
-                  >
-                    admin123 (Auto-fill)
-                  </button>
-                </div>
-              </div>
-
-              {loginError && (
-                <motion.div
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/40 text-red-600 dark:text-red-300 text-xs flex items-center gap-2 transition-colors"
+        {/* 2-COLUMN SPLIT: LEFT CONTENT | RIGHT FORM CARD */}
+        <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+            {/* LEFT SIDE: Brand Logo + Headline Content */}
+            <motion.div
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start"
+            >
+              {/* Brand Logo Row */}
+              <div className="inline-flex items-center gap-3.5 mb-6">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 drop-shadow-sm"
+                  aria-hidden="true"
                 >
-                  <AlertCircle className="w-4 h-4 text-red-500 dark:text-red-400 shrink-0" />
-                  <span>{loginError}</span>
-                </motion.div>
-              )}
+                  <defs>
+                    <linearGradient id="mbsaBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                      <stop offset="0%" stopColor="#1D4ED8" />
+                      <stop offset="100%" stopColor="#3B82F6" />
+                    </linearGradient>
+                  </defs>
+                  {/* Rising Chart Arrow */}
+                  <path
+                    d="M6 27 L17 17 L24 22 L38 8 M38 8 H29 M38 8 V17"
+                    fill="none"
+                    stroke="#2563EB"
+                    strokeWidth="4.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {/* Ascending Bars */}
+                  <rect x="8" y="31" width="6.5" height="11" rx="2" fill="url(#mbsaBarGrad)" opacity="0.7" />
+                  <rect x="17.5" y="26" width="6.5" height="16" rx="2" fill="url(#mbsaBarGrad)" opacity="0.85" />
+                  <rect x="27" y="21" width="6.5" height="21" rx="2" fill="url(#mbsaBarGrad)" />
+                  <rect x="36.5" y="16" width="6.5" height="26" rx="2" fill="#1D4ED8" />
+                </svg>
 
-              <button
-                type="submit"
-                disabled={loginLoading}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#14B8A6] to-[#2563EB] bg-[length:200%_auto] hover:bg-right text-white text-sm font-bold shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2 mt-2"
+                <div className="text-left">
+                  <div className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white leading-none">
+                    MBSA Digital
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mt-1">
+                    Grow Your Business
+                  </div>
+                </div>
+              </div>
+
+              {/* Hero Title */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.08]">
+                Digital Marketing
+                <span className="block mt-1 text-[#2563EB] dark:text-[#3B82F6]">
+                  Admin Panel
+                </span>
+              </h1>
+              <p className="mt-4 text-sm sm:text-base lg:text-lg font-medium text-stone-600 dark:text-stone-300 max-w-md leading-relaxed">
+                Manage, Analyze &amp; Grow Your Digital Presence
+              </p>
+            </motion.div>
+
+            {/* RIGHT SIDE: Larger White Login Form Card */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <motion.div
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+                className="w-full max-w-[480px] lg:max-w-[520px] rounded-[32px] bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 shadow-[0_24px_70px_rgba(37,99,235,0.14)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] p-8 sm:p-11"
               >
-                {loginLoading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    <span>Authenticating Node...</span>
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Access Admin Dashboard</span>
-                  </>
-                )}
-              </button>
-            </form>
+                {/* Card Header */}
+                <div className="text-center mb-8">
+                  <div className="inline-flex items-center justify-center gap-3 mb-2">
+                    <svg
+                      viewBox="0 0 36 36"
+                      className="w-8 h-8 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 21 L12 13 L18 17 L29 6 M29 6 H22 M29 6 V13"
+                        fill="none"
+                        stroke="#2563EB"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <rect x="6" y="24" width="5" height="8" rx="1.5" fill="#3B82F6" opacity="0.75" />
+                      <rect x="13" y="20" width="5" height="12" rx="1.5" fill="#2563EB" />
+                      <rect x="20" y="16" width="5" height="16" rx="1.5" fill="#1D4ED8" />
+                      <rect x="27" y="12" width="5" height="20" rx="1.5" fill="#1E40AF" />
+                    </svg>
+                    <h2 className="text-2xl sm:text-[28px] font-black tracking-tight text-stone-900 dark:text-white">
+                      Login
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                    Sign in to access your dashboard
+                  </p>
+                </div>
 
-            <div className="mt-6 pt-4 border-t border-stone-200 dark:border-stone-800/80 flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 transition-colors">
-              <span className="flex items-center gap-1">
-                <Cpu className="w-3 h-3 text-stone-400 dark:text-stone-500" />
-                <span>Next.js App Router</span>
-              </span>
-              <span>Encrypted Session</span>
+                {/* Login Form (Passcode Only, Password Suggestions Disabled) */}
+                <form onSubmit={handlePasscodeSubmit} autoComplete="off" className="space-y-5">
+                  {/* Passcode Input */}
+                  <div className="relative">
+                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-stone-500 dark:text-stone-400 pointer-events-none">
+                      <Lock className="w-[18px] h-[18px]" />
+                    </div>
+                    <input
+                      id="admin-passcode-input"
+                      name="admin-access-key"
+                      type={showPasscode ? "text" : "password"}
+                      value={passcodeInput}
+                      onChange={(e) => setPasscodeInput(e.target.value)}
+                      placeholder="Enter passcode"
+                      autoComplete="new-password"
+                      data-lpignore="true"
+                      data-form-type="other"
+                      spellCheck={false}
+                      autoFocus
+                      required
+                      className="w-full pl-11 pr-12 py-3.5 sm:py-4 rounded-2xl bg-stone-50/70 dark:bg-[#0B1220]/80 border border-stone-200 dark:border-white/15 hover:border-[#2563EB]/60 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500 text-sm sm:text-[15px] outline-none transition-all duration-200"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPasscode(!showPasscode)}
+                      aria-label={showPasscode ? "Hide passcode" : "Show passcode"}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-500 hover:text-[#2563EB] dark:text-stone-400 dark:hover:text-[#60A5FA] transition p-1 rounded cursor-pointer"
+                    >
+                      {showPasscode ? <Eye className="w-[18px] h-[18px]" /> : <EyeOff className="w-[18px] h-[18px]" />}
+                    </button>
+                  </div>
+
+                  {loginError && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/40 text-red-700 dark:text-red-300 text-xs sm:text-sm flex items-center gap-2 font-medium"
+                    >
+                      <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+                      <span>{loginError}</span>
+                    </motion.div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={loginLoading}
+                    className="w-full py-4 px-6 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm sm:text-[15px] font-bold shadow-md shadow-[#2563EB]/25 hover:shadow-lg hover:shadow-[#2563EB]/35 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 transition-all duration-200 cursor-pointer touch-manipulation"
+                  >
+                    {loginLoading ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>Signing In...</span>
+                      </>
+                    ) : (
+                      <>
+                        <LogIn className="w-4 h-4" />
+                        <span>Login</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              </motion.div>
             </div>
-          </motion.div>
+          </div>
         </main>
 
         {/* FOOTER */}
-        <footer className="relative z-10 py-5 text-center text-xs text-stone-500 dark:text-stone-500 font-mono transition-colors">
-          <span>PORTFOLIO ADMIN COMMAND CONSOLE • 2026</span>
+        <footer className="relative z-10 py-4 text-center text-xs text-stone-500 dark:text-stone-400 transition-colors">
+          <span>MBSA Digital Solutions • Admin Portal</span>
         </footer>
       </div>
     );
@@ -419,444 +549,801 @@ export default function AdminPage() {
      VIEW 2: ADMIN DASHBOARD WITH LEFT-SIDE PANEL (SIDEBAR)
   ============================================================ */
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-stone-900 dark:text-white transition-colors duration-500 flex flex-col md:flex-row">
-      {/* Background Ambience */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute top-0 right-1/4 h-[550px] w-[550px] rounded-full bg-[#2563EB]/[0.05] blur-[160px]" />
-        <div className="absolute bottom-10 left-10 h-[450px] w-[450px] rounded-full bg-[#FB923C]/[0.03] blur-[150px]" />
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: "radial-gradient(rgba(37, 99, 235, 0.4) 1px, transparent 1px)",
-            backgroundSize: "28px 28px"
-          }}
-        />
-      </div>
-
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#0B1220] text-stone-900 dark:text-white transition-colors duration-500 flex flex-col lg:flex-row">
       {/* =========================================================
-          LEFT-SIDE PANEL / SIDEBAR (DESKTOP + RESPONSIVE MOBILE DRAWER)
+          LEFT-SIDE PANEL / DARK NAVY SIDEBAR (MATCHING MOCKUP)
       ========================================================= */}
-      {/* Mobile Drawer Backdrop */}
       {mobileSidebarOpen && (
         <div
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed md:sticky top-0 left-0 z-50 md:z-30 h-screen w-72 shrink-0 border-r border-stone-200/80 dark:border-stone-800/80 bg-white/95 dark:bg-[#0c0a09]/95 backdrop-blur-2xl p-5 flex flex-col justify-between transition-transform duration-300 ease-in-out ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-          }`}
+        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-[#0F1B33] text-white border-r border-white/10 p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+          mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        }`}
       >
-        <div>
-          {/* Sidebar Top: Brand & Close (mobile) */}
-          <div className="flex items-center justify-between pb-5 mb-5 border-b border-stone-200/80 dark:border-stone-800/80">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-md shadow-orange-600/30">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 className="text-sm font-black tracking-tight text-stone-900 dark:text-white">
-                  Admin Panel
-                </h2>
-                <span className="flex items-center gap-1.5 text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Authenticated
-                </span>
-              </div>
-            </div>
+        <div className="overflow-y-auto pr-0.5 space-y-5">
+          {/* Sidebar Brand Logo */}
+          <div className="flex items-center justify-between px-2 pt-1 pb-3 border-b border-white/10">
+            <Link href="/" className="flex items-center gap-2.5">
+              <svg viewBox="0 0 48 48" className="w-8 h-8 shrink-0" aria-hidden="true">
+                <path
+                  d="M6 27 L17 17 L24 22 L38 8 M38 8 H29 M38 8 V17"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeWidth="4.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <rect x="8" y="31" width="6.5" height="11" rx="2" fill="#60A5FA" opacity="0.75" />
+                <rect x="17.5" y="26" width="6.5" height="16" rx="2" fill="#3B82F6" />
+                <rect x="27" y="21" width="6.5" height="21" rx="2" fill="#2563EB" />
+                <rect x="36.5" y="16" width="6.5" height="26" rx="2" fill="#38BDF8" />
+              </svg>
+              <span className="text-base font-black tracking-tight text-white">
+                MBSA Digital
+              </span>
+            </Link>
 
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 md:hidden"
+              className="p-1.5 rounded-xl hover:bg-white/10 text-slate-300 lg:hidden"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Navigation Items (Overview, Blog View, Create, Live Site) */}
-          <nav className="space-y-1.5">
-            {/* 1. Overview Tab */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("overview");
-                setMobileSidebarOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === "overview"
-                  ? "bg-[#2563EB] text-white shadow-md shadow-orange-500/25"
-                  : "text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:text-stone-900 dark:hover:text-white"
-                }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>Overview</span>
-            </button>
-
-            {/* 2. Blog View Tab */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab("blogs");
-                setMobileSidebarOpen(false);
-              }}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${activeTab === "blogs"
-                  ? "bg-[#2563EB] text-white shadow-md shadow-orange-500/25"
-                  : "text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:text-stone-900 dark:hover:text-white"
-                }`}
-            >
-              <div className="flex items-center gap-3">
-                <FileText className="w-4 h-4" />
-                <span>Blog View &amp; Catalog</span>
-              </div>
-              <span
-                className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${activeTab === "blogs"
-                    ? "bg-white/20 text-white"
-                    : "bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400"
+          {/* Navigation Items */}
+          <nav className="space-y-1">
+            {[
+              { id: "overview" as const, label: "Dashboard", icon: Home },
+              { id: "seo" as const, label: "SEO Tools", icon: Search, badge: `${SERVICES_DATA.length}` },
+              { id: "analytics" as const, label: "Analytics", icon: BarChart3, badge: `${ALL_ANALYTICS_PROOFS.length}` },
+              { id: "blogs" as const, label: "Content", icon: FileText, badge: `${blogs.length}` },
+              { id: "projects" as const, label: "Case Studies", icon: FolderKanban, badge: `${visibleProjects.length}` },
+            ].map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    setMobileSidebarOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30"
+                      : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
                   }`}
-              >
-                {blogs.length}
-              </span>
-            </button>
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </span>
+                  {item.badge && (
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        isActive ? "bg-white/20 text-white" : "bg-white/10 text-slate-300"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
 
-            {/* 3. Create Blog Tab / Direct Editor Navigation */}
             <Link
               href="/blog/create"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:text-[#2563EB] dark:hover:text-[#14B8A6] transition-all cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-300 hover:bg-white/[0.07] hover:text-white transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-3">
-                <PlusCircle className="w-4 h-4 text-[#2563EB]" />
-                <span>Create New Blog</span>
-              </div>
-              <span className="text-[10px] font-mono uppercase bg-orange-500/10 text-[#2563EB] px-2 py-0.5 rounded-md">
-                Studio
+              <span className="flex items-center gap-3">
+                <PlusCircle className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <span>Create Article</span>
+              </span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2563EB]/30 text-[#60A5FA]">
+                New
               </span>
             </Link>
 
-            {/* 4. Live Public Blog */}
             <Link
-              href="/showblog"
+              href="/"
               target="_blank"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-900 hover:text-stone-900 dark:hover:text-white transition-all cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-300 hover:bg-white/[0.07] hover:text-white transition-all cursor-pointer"
             >
-              <div className="flex items-center gap-3">
-                <Globe className="w-4 h-4" />
-                <span>Live Public Site</span>
-              </div>
+              <span className="flex items-center gap-3">
+                <Globe className="w-4 h-4 shrink-0" />
+                <span>Live Website</span>
+              </span>
               <ExternalLink className="w-3.5 h-3.5 opacity-60" />
             </Link>
           </nav>
         </div>
 
-        {/* Sidebar Bottom: User Session & LOGOUT OPTION */}
-        <div className="pt-4 border-t border-stone-200/80 dark:border-stone-800/80 space-y-3">
-          {/* User Profile Info */}
-          <div className="p-3 rounded-2xl bg-stone-100/70 dark:bg-stone-900/70 border border-stone-200/70 dark:border-stone-800/70 flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-xs shadow-sm">
-              AD
+        {/* Bottom Sidebar Card + Theme/Sign Out */}
+        <div className="space-y-3 pt-3 border-t border-white/10">
+          <div className="rounded-2xl bg-[#162646] border border-white/10 p-4 text-center">
+            <div className="w-10 h-10 rounded-xl bg-[#2563EB]/25 text-[#38BDF8] flex items-center justify-center mx-auto mb-2.5">
+              <Rocket className="w-5 h-5" />
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-stone-900 dark:text-white truncate">
-                Super Administrator
-              </p>
-              <p className="text-[10px] text-stone-500 font-mono truncate">
-                admin@portfolio.local
-              </p>
-            </div>
+            <p className="text-xs font-bold text-white">Editorial Studio</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 mb-3">
+              Publish SEO &amp; AI Search blogs
+            </p>
+            <Link
+              href="/blog/create"
+              className="block w-full py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-[#2563EB]/30 transition-all"
+            >
+              Write Article
+            </Link>
           </div>
 
-          {/* Prominent Sidebar Logout Button */}
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full py-2.5 px-3.5 rounded-2xl bg-red-500/10 hover:bg-red-600 border border-red-500/20 hover:border-red-600 text-red-600 dark:text-red-400 hover:text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-            title="Log out of the admin panel"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Sign Out &amp; Lock</span>
-          </button>
+          <div className="flex items-center justify-between gap-2 px-1">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex-1 py-2 px-3 rounded-xl bg-red-500/15 hover:bg-red-600 border border-red-500/25 hover:border-red-600 text-red-300 hover:text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              title="Log out of admin dashboard"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
         </div>
       </aside>
 
       {/* =========================================================
-          MAIN DASHBOARD CONTENT AREA
+          MAIN DASHBOARD WORKSPACE
       ========================================================= */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* TOP SUB-HEADER BAR */}
-        <header className="sticky top-0 z-20 border-b border-stone-200/80 dark:border-stone-800/80 bg-white/80 dark:bg-[#0B1220]/85 backdrop-blur-xl">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              {/* Mobile Sidebar Hamburger Toggle */}
+        {/* TOP HEADER BAR (SEARCH + NOTIFICATIONS + PROFILE) */}
+        <header className="sticky top-0 z-20 border-b border-stone-200/80 dark:border-white/10 bg-white/95 dark:bg-[#0A1020]/95 backdrop-blur-xl">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 flex-1 max-w-xl">
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="p-2 rounded-xl bg-stone-100 dark:bg-stone-900 text-stone-700 dark:text-stone-300 md:hidden"
+                className="p-2 rounded-xl bg-stone-100 dark:bg-white/10 text-stone-700 dark:text-stone-300 lg:hidden"
+                aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
-              <div>
-                <h1 className="text-base sm:text-lg font-black tracking-tight text-stone-900 dark:text-white capitalize">
-                  {activeTab === "overview" && "Dashboard Overview"}
-                  {activeTab === "blogs" && "Article Inventory & Management"}
-                  {activeTab === "create" && "Create New Publication"}
-                </h1>
-                <p className="text-[11px] text-stone-500 hidden sm:block">
-                  Digital Portfolio Management Console
-                </p>
+              {/* Global Search Input */}
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (e.target.value.trim() && activeTab === "overview") {
+                      setActiveTab("blogs");
+                    }
+                  }}
+                  placeholder="Search anything... (Ctrl + K)"
+                  className="w-full pl-10 pr-20 py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 text-xs sm:text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
+                />
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-[10px] font-semibold text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2">
+                  Ctrl + K
+                </span>
               </div>
             </div>
 
-            {/* Top Right Controls: Quick Create, Theme Toggle, Top Logout */}
-            <div className="flex items-center gap-2.5">
-              <ThemeToggle />
+            {/* Right Controls */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={loadBlogs}
+                disabled={loadingBlogs}
+                className="relative p-2 rounded-xl bg-[#F1F5F9] dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 text-stone-600 dark:text-stone-300 hover:text-[#2563EB] transition cursor-pointer"
+                title="Refresh articles"
+              >
+                <Bell className="w-4 h-4" />
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
+                  {blogs.length > 9 ? "9+" : blogs.length}
+                </span>
+              </button>
 
               <Link
                 href="/blog/create"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#14B8A6] text-white text-xs font-bold shadow-md shadow-orange-500/20 hover:shadow-orange-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-[#2563EB]/25 transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 stroke-[3]" />
-                <span>Write Article</span>
+                <span>New Post</span>
               </Link>
 
-              {/* Header Logout Icon Button */}
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="p-2 sm:px-3 sm:py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-100/80 dark:bg-stone-900/80 text-stone-600 dark:text-stone-400 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-500 transition text-xs font-semibold cursor-pointer flex items-center gap-1.5"
-                title="Logout of admin session"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden lg:inline">Logout</span>
-              </button>
+              {/* Profile Chip */}
+              <div className="flex items-center gap-2.5 pl-2 border-l border-stone-200 dark:border-white/10">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
+                  MB
+                </div>
+                <div className="hidden sm:block text-left leading-tight">
+                  <div className="text-xs font-bold text-stone-900 dark:text-white">
+                    MBSA Admin
+                  </div>
+                  <div className="text-[11px] text-stone-500 dark:text-stone-400">
+                    Administrator
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </header>
 
-        {/* MAIN BODY CONTENT ACCORDING TO ACTIVE TAB */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {/* MAIN BODY CONTENT */}
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           {/* =========================================================
-              TAB 1: OVERVIEW TAB
+              TAB 1: DASHBOARD OVERVIEW (MOCKUP LAYOUT)
           ========================================================= */}
           {activeTab === "overview" && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="space-y-8"
+              className="space-y-6"
             >
-              {/* Stat Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                {/* Total Articles */}
-                <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-5 sm:p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-stone-500">Total Publications</span>
-                    <div className="p-2.5 rounded-2xl bg-orange-500/10 text-[#2563EB]">
-                      <BookOpen className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <div className="text-3xl font-black tracking-tight text-stone-900 dark:text-white">
-                    {stats.total}
-                  </div>
-                  <p className="mt-1 text-xs text-stone-500">Live articles in catalog</p>
+              {/* Greeting Row */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white">
+                    Welcome Back, Admin!
+                  </h1>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+                    Here&apos;s what&apos;s happening with your digital marketing &amp; content today.
+                  </p>
                 </div>
 
-                {/* Categories Count */}
-                <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-5 sm:p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-stone-500">Categories</span>
-                    <div className="p-2.5 rounded-2xl bg-blue-500/10 text-blue-500">
-                      <Layers className="w-5 h-5" />
-                    </div>
-                  </div>
-                  <div className="text-3xl font-black tracking-tight text-stone-900 dark:text-white">
-                    {stats.totalCategories}
-                  </div>
-                  <p className="mt-1 text-xs text-stone-500">Active editorial topics</p>
-                </div>
+                {/* Date Range Dropdown */}
+                <div className="relative self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => setRangeMenuOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-stone-200/90 dark:border-white/10 text-xs font-semibold text-stone-700 dark:text-stone-200 shadow-xs hover:border-[#2563EB]/50 transition cursor-pointer"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <span>{activeTraffic.label}</span>
+                    <ChevronDown className="w-3.5 h-3.5 text-stone-400" />
+                  </button>
 
-                {/* Featured Articles */}
-                <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-5 sm:p-6 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-stone-500">Featured Insights</span>
-                    <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-500">
-                      <Sparkles className="w-5 h-5" />
+                  {rangeMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-40 rounded-xl bg-white dark:bg-[#111B2E] border border-stone-200 dark:border-white/10 shadow-xl py-1 z-30">
+                      {(["7D", "30D", "90D", "1Y"] as TrafficRange[]).map((rangeKey) => (
+                        <button
+                          key={rangeKey}
+                          type="button"
+                          onClick={() => {
+                            setTrafficRange(rangeKey);
+                            setRangeMenuOpen(false);
+                          }}
+                          className={`w-full text-left px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                            trafficRange === rangeKey
+                              ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]"
+                              : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/5"
+                          }`}
+                        >
+                          {TRAFFIC_CHART_DATA[rangeKey].label}
+                        </button>
+                      ))}
                     </div>
-                  </div>
-                  <div className="text-3xl font-black tracking-tight text-stone-900 dark:text-white">
-                    {stats.featured}
-                  </div>
-                  <p className="mt-1 text-xs text-stone-500">Hero banner publications</p>
+                  )}
                 </div>
               </div>
 
-              {/* Quick Launchpad & Category Distribution */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                {/* Left Column: Quick Launch Actions */}
-                <div className="lg:col-span-7 rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-6 shadow-sm">
-                  <h3 className="text-sm font-bold text-stone-900 dark:text-white mb-2">
-                    Quick Editorial Actions
-                  </h3>
-                  <p className="text-xs text-stone-500 mb-5 leading-relaxed">
-                    Instantly draft new content or manage published items directly from this portal.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <Link
-                      href="/blog/create"
-                      className="p-4 rounded-2xl border border-orange-500/30 bg-orange-500/5 hover:bg-orange-500/10 transition-all flex flex-col justify-between group cursor-pointer"
+              {/* ROW 1: 4 SPARKLINE KPI CARDS */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                {[
+                  {
+                    label: "Published Articles",
+                    value: `${stats.total}`,
+                    trend: `${stats.featured} Featured`,
+                    color: "#2563EB",
+                    bgIcon: "bg-blue-500/10 text-[#2563EB]",
+                    gradId: "sparkBlue",
+                    path: "M0,30 C25,22 45,28 70,18 C95,8 120,20 145,12 C165,6 180,10 200,4",
+                    icon: BookOpen,
+                  },
+                  {
+                    label: "Active Services",
+                    value: `${SERVICES_DATA.length}`,
+                    trend: "4 Core Pillars",
+                    color: "#8B5CF6",
+                    bgIcon: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+                    gradId: "sparkPurple",
+                    path: "M0,32 C28,28 52,18 78,24 C105,28 125,10 155,14 C178,16 190,6 200,8",
+                    icon: Target,
+                  },
+                  {
+                    label: "Analytics Proofs",
+                    value: `${ALL_ANALYTICS_PROOFS.length}`,
+                    trend: "4 Client Portals",
+                    color: "#10B981",
+                    bgIcon: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                    gradId: "sparkEmerald",
+                    path: "M0,28 C25,30 50,15 80,20 C110,25 135,12 160,8 C180,5 190,14 200,6",
+                    icon: ShoppingCart,
+                  },
+                  {
+                    label: "Case Studies",
+                    value: `${visibleProjects.length}`,
+                    trend: `${stats.totalCategories} Blog Topics`,
+                    color: "#F59E0B",
+                    bgIcon: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+                    gradId: "sparkAmber",
+                    path: "M0,32 C30,24 55,30 82,19 C110,8 135,22 162,14 C180,9 190,4 200,7",
+                    icon: DollarSign,
+                  },
+                ].map((card) => {
+                  const CardIcon = card.icon;
+                  return (
+                    <div
+                      key={card.label}
+                      className="rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="p-2 rounded-xl bg-[#2563EB] text-white">
-                          <Plus className="w-4 h-4 stroke-[3]" />
-                        </div>
-                        <span className="text-[10px] font-mono font-bold text-[#2563EB]">FULL STUDIO</span>
-                      </div>
                       <div>
-                        <h4 className="text-xs font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
-                          Write New Article
-                        </h4>
-                        <p className="text-[11px] text-stone-500 mt-1">
-                          Rich text, markdown, presets &amp; SEO tags
-                        </p>
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.bgIcon}`}>
+                            <CardIcon className="w-5 h-5" />
+                          </div>
+                          <span className="text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-300">
+                            {card.label}
+                          </span>
+                        </div>
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white">
+                            {card.value}
+                          </span>
+                          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            ↑ {card.trend}
+                          </span>
+                        </div>
                       </div>
-                    </Link>
 
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("blogs")}
-                      className="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 hover:border-orange-500/40 bg-stone-50 dark:bg-stone-900/50 hover:bg-stone-100 dark:hover:bg-stone-900 transition-all flex flex-col justify-between group cursor-pointer text-left"
-                    >
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="p-2 rounded-xl bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
-                          <FileText className="w-4 h-4" />
-                        </div>
-                        <span className="text-[10px] font-mono text-stone-400">MANAGEMENT</span>
+                      {/* Mini Sparkline Wave */}
+                      <div className="mt-3 -mx-5 -mb-5 h-10">
+                        <svg viewBox="0 0 200 38" preserveAspectRatio="none" className="w-full h-full">
+                          <defs>
+                            <linearGradient id={card.gradId} x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stopColor={card.color} stopOpacity="0.25" />
+                              <stop offset="100%" stopColor={card.color} stopOpacity="0.01" />
+                            </linearGradient>
+                          </defs>
+                          <path
+                            d={`${card.path} L200,38 L0,38 Z`}
+                            fill={`url(#${card.gradId})`}
+                          />
+                          <path
+                            d={card.path}
+                            fill="none"
+                            stroke={card.color}
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
                       </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
-                          Browse &amp; Edit Articles
-                        </h4>
-                        <p className="text-[11px] text-stone-500 mt-1">
-                          Inspect all {blogs.length} articles with full CRUD
-                        </p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* ROW 2: TRAFFIC OVERVIEW CHART (LEFT 8) + TOP CHANNELS DONUT (RIGHT 4) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                {/* Traffic Overview Line Chart */}
+                <div className="lg:col-span-8 rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-[#2563EB] flex items-center justify-center">
+                        <TrendingUp className="w-4 h-4" />
                       </div>
-                    </button>
+                      <h2 className="text-base sm:text-lg font-extrabold text-stone-900 dark:text-white">
+                        Traffic Overview
+                      </h2>
+                    </div>
+
+                    <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#0B1220] border border-stone-200/70 dark:border-white/10 self-start sm:self-auto">
+                      {(["7D", "30D", "90D", "1Y"] as TrafficRange[]).map((tab) => (
+                        <button
+                          key={tab}
+                          type="button"
+                          onClick={() => setTrafficRange(tab)}
+                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                            trafficRange === tab
+                              ? "bg-[#2563EB] text-white shadow-xs"
+                              : "text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white"
+                          }`}
+                        >
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+
+                  {/* Interactive Smooth SVG Chart */}
+                  {(() => {
+                    const pts = activeTraffic.points;
+                    const W = 680;
+                    const H = 220;
+                    const padL = 42;
+                    const padR = 16;
+                    const padT = 26;
+                    const padB = 34;
+                    const innerW = W - padL - padR;
+                    const innerH = H - padT - padB;
+                    const coords = pts.map((p, idx) => ({
+                      x: padL + (idx / (pts.length - 1)) * innerW,
+                      y: padT + innerH - (p.value / 100) * innerH,
+                      ...p,
+                    }));
+
+                    let smoothD = `M ${coords[0].x} ${coords[0].y}`;
+                    for (let i = 0; i < coords.length - 1; i++) {
+                      const c = coords[i];
+                      const n = coords[i + 1];
+                      const mx = (c.x + n.x) / 2;
+                      smoothD += ` C ${mx} ${c.y}, ${mx} ${n.y}, ${n.x} ${n.y}`;
+                    }
+                    const areaD = `${smoothD} L ${coords[coords.length - 1].x} ${padT + innerH} L ${coords[0].x} ${padT + innerH} Z`;
+                    const activePt = coords[safeHoveredIdx] || coords[0];
+
+                    return (
+                      <div className="relative w-full overflow-x-auto">
+                        <div className="min-w-[460px] relative">
+                          {/* Hover Floating Tooltip */}
+                          <div
+                            className="pointer-events-none absolute -top-1 z-10 -translate-x-1/2 rounded-xl bg-white dark:bg-[#0B1220] border border-stone-200 dark:border-white/15 px-3 py-1.5 shadow-lg transition-all duration-200"
+                            style={{ left: `${(activePt.x / W) * 100}%` }}
+                          >
+                            <div className="text-[11px] font-bold text-stone-800 dark:text-white">
+                              {activePt.date}
+                            </div>
+                            <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#2563EB] dark:text-[#60A5FA] whitespace-nowrap">
+                              <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                              <span>{activePt.display} Visitors</span>
+                            </div>
+                          </div>
+
+                          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-56 sm:h-64 overflow-visible">
+                            <defs>
+                              <linearGradient id="trafficAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stopColor="#2563EB" stopOpacity="0.24" />
+                                <stop offset="100%" stopColor="#2563EB" stopOpacity="0.01" />
+                              </linearGradient>
+                            </defs>
+
+                            {[0, 25, 50, 75, 100].map((val) => {
+                              const y = padT + innerH - (val / 100) * innerH;
+                              return (
+                                <g key={val}>
+                                  <line
+                                    x1={padL}
+                                    y1={y}
+                                    x2={W - padR}
+                                    y2={y}
+                                    stroke="currentColor"
+                                    className="text-stone-200 dark:text-white/10"
+                                    strokeDasharray={val === 0 ? undefined : "4 4"}
+                                  />
+                                  <text
+                                    x={padL - 10}
+                                    y={y + 4}
+                                    textAnchor="end"
+                                    className="fill-stone-400 text-[11px] font-medium"
+                                  >
+                                    {val === 0 ? "0" : `${val}k`}
+                                  </text>
+                                </g>
+                              );
+                            })}
+
+                            {/* Vertical guide on active point */}
+                            <line
+                              x1={activePt.x}
+                              y1={activePt.y}
+                              x2={activePt.x}
+                              y2={padT + innerH}
+                              stroke="#2563EB"
+                              strokeDasharray="3 3"
+                              opacity="0.55"
+                            />
+
+                            {/* Area & Curve */}
+                            <path d={areaD} fill="url(#trafficAreaGrad)" />
+                            <path
+                              d={smoothD}
+                              fill="none"
+                              stroke="#2563EB"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                            />
+
+                            {/* Interactive Points & X Labels */}
+                            {coords.map((pt, idx) => {
+                              const isCurrent = idx === safeHoveredIdx;
+                              return (
+                                <g
+                                  key={pt.date}
+                                  className="cursor-pointer"
+                                  onMouseEnter={() => setHoveredChartIdx(idx)}
+                                  onClick={() => setHoveredChartIdx(idx)}
+                                >
+                                  <circle cx={pt.x} cy={pt.y} r="14" fill="transparent" />
+                                  <circle
+                                    cx={pt.x}
+                                    cy={pt.y}
+                                    r={isCurrent ? 6 : 4}
+                                    fill={isCurrent ? "#2563EB" : "#3B82F6"}
+                                    stroke="#FFFFFF"
+                                    strokeWidth="2.5"
+                                  />
+                                  <text
+                                    x={pt.x}
+                                    y={H - 8}
+                                    textAnchor="middle"
+                                    className={`text-[11px] font-semibold ${
+                                      isCurrent ? "fill-[#2563EB]" : "fill-stone-400"
+                                    }`}
+                                  >
+                                    {pt.date}
+                                  </text>
+                                </g>
+                              );
+                            })}
+                          </svg>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
 
-                {/* Right Column: Category Distribution */}
-                <div className="lg:col-span-5 rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-6 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-stone-900 dark:text-white mb-2">
-                      Topic Distribution
-                    </h3>
-                    <p className="text-xs text-stone-500 mb-4">
-                      Active publications sorted by strategic category.
-                    </p>
+                {/* Top Channels Donut Card */}
+                <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2">
+                      <PieChart className="w-4 h-4 text-[#2563EB]" />
+                      <h2 className="text-base sm:text-lg font-extrabold text-stone-900 dark:text-white">
+                        Top Channels
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("analytics")}
+                      className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
-                    <div className="space-y-2.5">
-                      {Object.entries(stats.categoryCounts).map(([cat, count]) => (
-                        <div key={cat} className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-stone-700 dark:text-stone-300 truncate max-w-[200px]">
-                            {cat}
+                  {/* Donut Ring + Legend */}
+                  <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-5 my-auto py-2">
+                    <div className="relative w-36 h-36 shrink-0 flex items-center justify-center">
+                      <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="44"
+                          fill="none"
+                          stroke="#2563EB"
+                          strokeWidth="18"
+                          strokeDasharray="188 276.5"
+                          strokeDashoffset="0"
+                        />
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="44"
+                          fill="none"
+                          stroke="#8B5CF6"
+                          strokeWidth="18"
+                          strokeDasharray="49.7 276.5"
+                          strokeDashoffset="-188"
+                        />
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="44"
+                          fill="none"
+                          stroke="#10B981"
+                          strokeWidth="18"
+                          strokeDasharray="24.8 276.5"
+                          strokeDashoffset="-237.7"
+                        />
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="44"
+                          fill="none"
+                          stroke="#F59E0B"
+                          strokeWidth="18"
+                          strokeDasharray="14 276.5"
+                          strokeDashoffset="-262.5"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <span className="text-xl font-black text-stone-900 dark:text-white leading-none">
+                          68%
+                        </span>
+                        <span className="text-[10px] font-semibold text-stone-400 mt-1">
+                          Organic Traffic
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 w-full space-y-2.5">
+                      {CHANNEL_BREAKDOWN.map((ch) => (
+                        <div key={ch.name} className="flex items-center justify-between text-xs">
+                          <span className="flex items-center gap-2 font-semibold text-stone-700 dark:text-stone-300">
+                            <span className={`w-2.5 h-2.5 rounded-full ${ch.dotClass}`} />
+                            <span>{ch.name}</span>
                           </span>
-                          <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800">
-                            {count} {count === 1 ? "article" : "articles"}
+                          <span className="font-bold text-stone-900 dark:text-white">
+                            {ch.pct}%
                           </span>
                         </div>
                       ))}
                     </div>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory("All");
-                      setActiveTab("blogs");
-                    }}
-                    className="mt-5 text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>View all filtered in catalog</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
                 </div>
               </div>
 
-              {/* Recent Articles Table Preview */}
-              <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl overflow-hidden shadow-sm">
-                <div className="p-5 sm:p-6 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold text-stone-900 dark:text-white">
-                      Recent Publications
+              {/* ROW 3: RECENT PUBLICATIONS + MARKETING TOOLS + BOOST CTA CARD */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                {/* Recent Publications / Activity */}
+                <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs">
+                  <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-base font-extrabold text-stone-900 dark:text-white flex items-center gap-2">
+                      <Zap className="w-4 h-4 text-[#2563EB]" />
+                      <span>Recent Publications</span>
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("blogs")}
+                      className="text-xs font-bold text-[#2563EB] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>View All</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-3">
+                    {blogs.slice(0, 4).map((blog) => (
+                      <div
+                        key={blog._id}
+                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-stone-50 dark:hover:bg-white/[0.04] transition"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="relative w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-stone-200 dark:border-white/10">
+                            <Image
+                              src={blog.coverImage || blog.imageUrl || PRESET_COVERS[0].url}
+                              alt={blog.title}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="min-w-0">
+                            <h4 className="text-xs sm:text-[13px] font-bold text-stone-900 dark:text-white truncate">
+                              {blog.title}
+                            </h4>
+                            <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                              {blog.category}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <Link
+                            href={`/blog/create?id=${blog._id}`}
+                            className="p-1.5 rounded-lg bg-stone-100 dark:bg-white/10 hover:bg-[#2563EB] text-stone-600 dark:text-stone-300 hover:text-white transition"
+                            title="Edit article"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </Link>
+                          <Link
+                            href={`/blog/${blog.slug || blog._id}`}
+                            target="_blank"
+                            className="p-1.5 rounded-lg bg-stone-100 dark:bg-white/10 hover:bg-stone-200 dark:hover:bg-white/20 text-stone-600 dark:text-stone-300 transition"
+                            title="Preview article"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Your Marketing Tools (4 Shortcut Tiles) */}
+                <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                  <h2 className="text-base font-extrabold text-stone-900 dark:text-white mb-4 flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#2563EB]" />
+                    <span>Your Marketing Tools</span>
+                  </h2>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("seo")}
+                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1220] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 text-center transition group cursor-pointer"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center mx-auto mb-2.5 group-hover:scale-105 transition-transform">
+                        <Search className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-stone-800 dark:text-white block">
+                        SEO Services
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("blogs")}
+                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1220] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 text-center transition group cursor-pointer"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mx-auto mb-2.5 group-hover:scale-105 transition-transform">
+                        <Share2 className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-stone-800 dark:text-white block">
+                        Blog Manager
+                      </span>
+                    </button>
+
+                    <Link
+                      href="/blog/create"
+                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1220] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 text-center transition group"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-2.5 group-hover:scale-105 transition-transform">
+                        <Mail className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-stone-800 dark:text-white block">
+                        Write Article
+                      </span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("analytics")}
+                      className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B1220] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 text-center transition group cursor-pointer"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto mb-2.5 group-hover:scale-105 transition-transform">
+                        <BarChart3 className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-bold text-stone-800 dark:text-white block">
+                        Analytics Proofs
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Boost Your Business Growth Promo Card */}
+                <div className="lg:col-span-3 rounded-2xl bg-gradient-to-br from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white p-6 shadow-lg shadow-[#2563EB]/25 relative overflow-hidden flex flex-col justify-between">
+                  <div className="absolute -bottom-8 -right-8 w-36 h-36 rounded-full bg-white/15 blur-xl pointer-events-none" />
+                  <div className="relative z-10">
+                    <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mb-4">
+                      <Rocket className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="text-lg font-black leading-snug">
+                      Boost Your Business Growth
                     </h3>
-                    <p className="text-xs text-stone-500">
-                      Most recently added or updated articles.
+                    <p className="text-xs text-blue-100 mt-2 leading-relaxed">
+                      Publish new SEO insights, showcase live analytics proof, and grow organic leads.
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("blogs")}
-                    className="text-xs font-bold text-[#2563EB] hover:underline cursor-pointer"
+                  <Link
+                    href="/blog/create"
+                    className="relative z-10 mt-6 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white text-[#2563EB] hover:bg-blue-50 text-xs font-extrabold shadow-sm transition-all w-fit"
                   >
-                    View All ({blogs.length})
-                  </button>
-                </div>
-
-                <div className="divide-y divide-stone-200/80 dark:divide-stone-800">
-                  {blogs.slice(0, 4).map((blog) => (
-                    <div
-                      key={blog._id}
-                      className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-stone-50 dark:hover:bg-stone-900/30 transition"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-stone-200 dark:border-stone-800">
-                          <Image
-                            src={blog.coverImage || blog.imageUrl || PRESET_COVERS[0].url}
-                            alt={blog.title}
-                            fill
-                            unoptimized
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <h4 className="text-xs sm:text-sm font-bold text-stone-900 dark:text-white truncate">
-                            {blog.title}
-                          </h4>
-                          <div className="flex items-center gap-2 text-[11px] text-stone-500 font-mono mt-0.5">
-                            <span className="text-[#2563EB]">{blog.category}</span>
-                            <span>•</span>
-                            <span>
-                              {new Date(blog.createdAt).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric"
-                              })}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <Link
-                          href={`/blog/create?id=${blog._id}`}
-                          className="p-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 hover:bg-[#2563EB] hover:text-white text-stone-700 dark:text-stone-300 text-xs font-semibold transition"
-                          title="Edit article"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                        </Link>
-                        <Link
-                          href={`/blog/${blog.slug || blog._id}`}
-                          target="_blank"
-                          className="p-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 hover:bg-stone-200 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-semibold transition"
-                          title="Preview article"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
+                    <span>Write Article</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               </div>
             </motion.div>
@@ -873,7 +1360,7 @@ export default function AdminPage() {
               className="space-y-6"
             >
               {/* Search, Category Filter & Refresh Controls */}
-              <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-4 sm:p-5 shadow-sm">
+              <div className="rounded-3xl border border-stone-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0A1020]/90 backdrop-blur-xl p-4 sm:p-5 shadow-sm">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   {/* Search Input */}
                   <div className="relative flex-1">
@@ -928,8 +1415,8 @@ export default function AdminPage() {
               </div>
 
               {/* Articles Catalog Table */}
-              <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl overflow-hidden shadow-sm">
-                <div className="p-5 sm:p-6 border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between flex-wrap gap-4">
+              <div className="rounded-3xl border border-stone-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0A1020]/90 backdrop-blur-xl overflow-hidden shadow-sm">
+                <div className="p-5 sm:p-6 border-b border-stone-200/80 dark:border-white/10 flex items-center justify-between flex-wrap gap-4">
                   <div>
                     <h3 className="text-base font-bold text-stone-900 dark:text-white">
                       All Publications ({filteredBlogs.length})
@@ -993,7 +1480,7 @@ export default function AdminPage() {
 
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/10 text-[#2563EB] border border-orange-500/20">
+                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-[#2563EB] dark:text-[#60A5FA] border border-blue-500/20">
                                 {blog.category}
                               </span>
                               {blog.featured && (
@@ -1071,7 +1558,189 @@ export default function AdminPage() {
           )}
 
           {/* =========================================================
-              TAB 3: CREATE BLOG LAUNCHPAD
+              TAB 3: SEO TOOLS / 25 SERVICES DIRECTORY
+          ========================================================= */}
+          {activeTab === "seo" && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white">
+                    SEO &amp; Growth Services ({SERVICES_DATA.length})
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                    Inspect and open any live service landing page.
+                  </p>
+                </div>
+                <div className="relative w-full sm:w-72">
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <input
+                    type="text"
+                    value={serviceSearch}
+                    onChange={(e) => setServiceSearch(e.target.value)}
+                    placeholder="Filter 25 services..."
+                    className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[#111B2E] border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-stone-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {SERVICES_DATA.filter((s) => {
+                  const q = serviceSearch.trim().toLowerCase();
+                  return (
+                    !q ||
+                    s.title.toLowerCase().includes(q) ||
+                    s.category.toLowerCase().includes(q)
+                  );
+                }).map((srv) => (
+                  <Link
+                    key={srv.id}
+                    href={`/services/${srv.slug}`}
+                    target="_blank"
+                    className="group rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/10 text-[#2563EB] dark:text-[#60A5FA]">
+                          {srv.category}
+                        </span>
+                        <ExternalLink className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#2563EB] transition" />
+                      </div>
+                      <h3 className="text-sm sm:text-base font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
+                        {srv.title}
+                      </h3>
+                      <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-2">
+                        {srv.tagline}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* =========================================================
+              TAB 4: ANALYTICS PROOFS SUMMARY
+          ========================================================= */}
+          {activeTab === "analytics" && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white">
+                    Analytics Proof Vault ({ALL_ANALYTICS_PROOFS.length} Screenshots)
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                    Client GSC, GA4, GBP, and Social attribution records.
+                  </p>
+                </div>
+                <Link
+                  href="/analytics"
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition w-fit"
+                >
+                  <span>Open Full /analytics Page</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                {Array.from(new Set(ALL_ANALYTICS_PROOFS.map((p) => p.clientName))).map((client) => {
+                  const items = ALL_ANALYTICS_PROOFS.filter((p) => p.clientName === client);
+                  return (
+                    <div
+                      key={client}
+                      className="rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 p-5 shadow-xs"
+                    >
+                      <div className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
+                        Client Portal
+                      </div>
+                      <h3 className="text-base font-black text-stone-900 dark:text-white mt-1">
+                        {client}
+                      </h3>
+                      <p className="text-2xl font-black text-stone-900 dark:text-white mt-3">
+                        {items.length}
+                      </p>
+                      <p className="text-xs text-stone-500 dark:text-stone-400">
+                        Verified screenshots
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+
+          {/* =========================================================
+              TAB 5: CASE STUDIES OVERVIEW
+          ========================================================= */}
+          {activeTab === "projects" && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white">
+                    Live Case Studies ({visibleProjects.length})
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                    Active client projects displayed on the site.
+                  </p>
+                </div>
+                <Link
+                  href="/projects"
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition w-fit"
+                >
+                  <span>View /projects Page</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {visibleProjects.map((proj) => (
+                  <Link
+                    key={proj.id}
+                    href={`/projects/${proj.id}`}
+                    target="_blank"
+                    className="group rounded-2xl bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 hover:border-[#2563EB]/60 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/10 text-[#2563EB] dark:text-[#60A5FA]">
+                        {proj.category}
+                      </span>
+                      <h3 className="text-base font-black text-stone-900 dark:text-white mt-3 group-hover:text-[#2563EB] transition">
+                        {proj.title}
+                      </h3>
+                      <p className="text-xs text-stone-500 dark:text-stone-400 mt-1.5 line-clamp-2">
+                        {proj.overview}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-3 border-t border-stone-200/70 dark:border-white/10 flex items-center justify-between text-xs font-bold">
+                      <span className="text-[#2563EB]">{proj.heroMetric}</span>
+                      <span className="text-stone-400 group-hover:text-[#2563EB] flex items-center gap-1">
+                        Open <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* =========================================================
+              TAB 6: CREATE BLOG LAUNCHPAD
           ========================================================= */}
           {activeTab === "create" && (
             <motion.div
@@ -1080,45 +1749,24 @@ export default function AdminPage() {
               transition={{ duration: 0.3 }}
               className="max-w-2xl mx-auto space-y-6"
             >
-              <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-6 sm:p-8 shadow-sm text-center">
+              <div className="rounded-3xl border border-stone-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0A1020]/90 backdrop-blur-xl p-6 sm:p-8 shadow-sm text-center">
                 <div className="w-14 h-14 rounded-2xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center mx-auto mb-4">
                   <PlusCircle className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-black text-stone-900 dark:text-white mb-2">
                   Launch Editorial Studio
                 </h3>
-                <p className="text-xs text-stone-500 max-w-md mx-auto mb-6 leading-relaxed">
-                  Our comprehensive editorial studio features live Markdown preview, Microsoft Word ribbon formatting, SEO meta tags, cover presets, and canonical URLs.
+                <p className="text-xs text-stone-500 dark:text-stone-400 max-w-md mx-auto mb-6 leading-relaxed">
+                  Our comprehensive editorial studio features live Markdown preview, SEO meta tags, cover presets, and canonical URLs.
                 </p>
 
                 <Link
                   href="/blog/create"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#14B8A6] text-white text-sm font-bold shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold shadow-lg shadow-[#2563EB]/25 hover:shadow-[#2563EB]/40 hover:-translate-y-0.5 transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4 stroke-[3]" />
                   <span>Open Full Article Editor</span>
                 </Link>
-              </div>
-
-              {/* Quick Template Presets */}
-              <div className="rounded-3xl border border-stone-200/80 dark:border-stone-800 bg-white/70 dark:bg-[#111B2E]/80 backdrop-blur-xl p-6 shadow-sm">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-4">
-                  Quick Publication Guidelines
-                </h4>
-                <ul className="space-y-3 text-xs text-stone-600 dark:text-stone-300">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                    <span><strong>High Intent SEO:</strong> Include target keywords in Title, First Paragraph, and H2 headers.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                    <span><strong>Canonical URLs:</strong> Auto-generated from title slugs for optimal search engine indexing.</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                    <span><strong>Live Sync:</strong> Changes saved via the editor instantly update the MongoDB database.</span>
-                  </li>
-                </ul>
               </div>
             </motion.div>
           )}
@@ -1135,7 +1783,7 @@ export default function AdminPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-3xl border border-red-500/30 bg-white dark:bg-[#151210] p-6 sm:p-8 shadow-2xl"
+              className="relative w-full max-w-md rounded-3xl border border-red-500/30 bg-white dark:bg-[#0A1020] p-6 sm:p-8 shadow-2xl"
             >
               <div className="p-3 rounded-2xl bg-red-500/10 text-red-500 w-fit mb-4">
                 <Trash2 className="w-6 h-6" />
@@ -1186,8 +1834,8 @@ export default function AdminPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}
             className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl shadow-2xl backdrop-blur-xl border flex items-center gap-2.5 text-xs sm:text-sm font-semibold ${toastMessage.type === "success"
-                ? "bg-emerald-950/90 border-emerald-500/40 text-emerald-200"
-                : "bg-red-950/90 border-red-500/40 text-red-200"
+              ? "bg-emerald-950/90 border-emerald-500/40 text-emerald-200"
+              : "bg-red-950/90 border-red-500/40 text-red-200"
               }`}
           >
             {toastMessage.type === "success" ? (

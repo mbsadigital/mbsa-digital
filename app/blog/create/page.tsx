@@ -208,7 +208,7 @@ function CreateBlogContent() {
         setExistingBlog(blog);
         const desc = blog.description || blog.excerpt || "";
         const img = blog.imageUrl || blog.coverImage || "";
-        const canon = blog.canonicalUrl || (blog.slug ? `/viewblog/${blog.slug}` : "");
+        const canon = blog.canonicalUrl || (blog.slug ? `/blog/${blog.slug}` : "");
 
         setFormData({
           title: blog.title || "",
@@ -240,7 +240,7 @@ function CreateBlogContent() {
           setExistingBlog(fallback);
           const desc = fallback.description || fallback.excerpt || "";
           const img = fallback.imageUrl || fallback.coverImage || "";
-          const canon = fallback.canonicalUrl || (fallback.slug ? `/viewblog/${fallback.slug}` : "");
+          const canon = fallback.canonicalUrl || (fallback.slug ? `/blog/${fallback.slug}` : "");
 
           setFormData({
             title: fallback.title,
@@ -299,7 +299,7 @@ function CreateBlogContent() {
   const handleAutoCanonical = () => {
     const baseDomain = typeof window !== "undefined" ? window.location.origin : "https://example.com";
     const slug = slugPreview || "article";
-    const generated = `${baseDomain}/viewblog/${slug}`;
+    const generated = `${baseDomain}/blog/${slug}`;
     setFormData((prev) => ({ ...prev, canonicalUrl: generated }));
     setToastMessage("Canonical URL generated from title slug!");
     setTimeout(() => setToastMessage(null), 2500);
@@ -640,7 +640,7 @@ function CreateBlogContent() {
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80";
     const finalImage = formData.imageUrl?.trim() || formData.coverImage?.trim() || fallbackCover;
     const finalCanonical =
-      formData.canonicalUrl?.trim() || `/viewblog/${slugPreview || "article"}`;
+      formData.canonicalUrl?.trim() || `/blog/${slugPreview || "article"}`;
 
     const payload: BlogFormData = {
       ...formData,
@@ -685,7 +685,7 @@ function CreateBlogContent() {
       <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-[#2563EB] border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-stone-600 dark:text-stone-300">
+          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
             Loading editorial workspace...
           </p>
         </div>
@@ -695,47 +695,40 @@ function CreateBlogContent() {
 
   return (
     <div
-      className={`min-h-screen bg-[var(--background)] text-[var(--foreground)] selection:bg-[#2563EB]/25 selection:text-[#2563EB] transition-colors duration-300 ${isFullscreen ? "fixed inset-0 z-50 overflow-y-auto" : ""
+      className={`min-h-screen bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F8FAFC] selection:bg-[#2563EB]/25 selection:text-[#2563EB] transition-colors duration-300 ${isFullscreen ? "fixed inset-0 z-50 overflow-y-auto" : ""
         }`}
     >
       {/* Background Ambience */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute top-0 right-1/4 h-[500px] w-[500px] rounded-full bg-[#2563EB]/[0.05] blur-[150px]" />
-        <div className="absolute bottom-10 left-10 h-[400px] w-[400px] rounded-full bg-[#FB923C]/[0.04] blur-[140px]" />
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: "radial-gradient(rgba(37, 99, 235, 0.4) 1px, transparent 1px)",
-            backgroundSize: "28px 28px"
-          }}
-        />
+        <div className="absolute bottom-10 left-10 h-[400px] w-[400px] rounded-full bg-[#14B8A6]/[0.05] blur-[140px]" />
       </div>
 
       {/* EDITORIAL ACTION SUB-BAR */}
-      <div className="pt-20 sm:pt-24 w-full border-b border-stone-200/80 dark:border-stone-800/80 bg-white/80 dark:bg-[#0B1220]/85 backdrop-blur-xl">
+      <div className="pt-20 sm:pt-24 w-full border-b border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#0A1020]/90 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-900/70 hover:border-orange-500/50 hover:bg-orange-500/10 text-stone-700 dark:text-stone-300 hover:text-[#2563EB] text-xs font-bold transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0F172A] hover:border-[#2563EB]/50 hover:bg-blue-500/10 text-slate-700 dark:text-slate-200 hover:text-[#2563EB] text-xs font-bold transition"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Admin Dashboard</span>
             </Link>
             <Link
               href="/blog"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-100/70 dark:bg-stone-900/70 hover:border-orange-500/50 hover:bg-orange-500/10 text-stone-700 dark:text-stone-300 hover:text-[#2563EB] text-xs font-bold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0F172A] hover:border-[#2563EB]/50 hover:bg-blue-500/10 text-slate-700 dark:text-slate-200 hover:text-[#2563EB] text-xs font-bold transition"
             >
               <span>View Live</span>
             </Link>
 
-            <div className="h-5 w-[1px] bg-stone-300 dark:bg-stone-800 hidden sm:block" />
+            <div className="h-5 w-[1px] bg-stone-300 dark:bg-white/10 hidden sm:block" />
 
             <div className="hidden sm:flex items-center gap-2">
-              <span className="font-bold text-sm tracking-tight text-stone-900 dark:text-stone-100">
+              <span className="font-bold text-sm tracking-tight text-slate-900 dark:text-white">
                 Editorial Studio
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold bg-orange-500/15 text-[#2563EB] border border-orange-500/30">
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold bg-blue-500/10 text-[#2563EB] border border-blue-500/25">
                 {isEditing ? "Editing Mode" : "New Article"}
               </span>
             </div>
@@ -743,7 +736,7 @@ function CreateBlogContent() {
 
           <div className="flex items-center gap-3">
             {adminToken ? (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-600/15 border border-orange-500/30 text-orange-600 dark:text-orange-400 text-xs font-semibold">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-[#2563EB] dark:text-[#60A5FA] text-xs font-semibold">
                 <Unlock className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span className="hidden sm:inline">Admin Active</span>
               </div>
@@ -751,10 +744,10 @@ function CreateBlogContent() {
               <button
                 type="button"
                 onClick={() => setIsAdminLoginOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-300 dark:border-stone-800 bg-stone-100 dark:bg-stone-900 hover:border-orange-500/50 text-stone-700 dark:text-stone-300 text-xs font-medium transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0B1220] hover:border-[#2563EB]/50 text-slate-700 dark:text-slate-200 text-xs font-medium transition cursor-pointer"
                 title="Enter admin passcode"
               >
-                <Lock className="w-3.5 h-3.5 text-stone-500" />
+                <Lock className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span className="hidden sm:inline">Admin Key</span>
               </button>
             )}
@@ -769,7 +762,7 @@ function CreateBlogContent() {
       >
         {/* HERO TITLE BANNER */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-3.5 py-1 mb-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3.5 py-1 mb-3">
             <Sparkles className="h-3.5 w-3.5 text-[#2563EB] animate-pulse" />
             <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
               {isEditing ? "Article Revision" : "Create & Publish"}
@@ -780,21 +773,21 @@ function CreateBlogContent() {
             {isEditing ? (
               <>
                 Update{" "}
-                <span className="bg-gradient-to-r from-[#2563EB] via-[#14B8A6] to-[#FB923C] bg-clip-text text-transparent">
+                <span className="text-[#2563EB] dark:text-[#3B82F6]">
                   Blog Article
                 </span>
               </>
             ) : (
               <>
                 Create{" "}
-                <span className="bg-gradient-to-r from-[#2563EB] via-[#14B8A6] to-[#FB923C] bg-clip-text text-transparent">
+                <span className="text-[#2563EB] dark:text-[#3B82F6]">
                   New Blog Article
                 </span>
               </>
             )}
           </h1>
 
-          <p className="mt-2.5 text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-2xl">
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
             Configure your blog headline, executive description, image URL, SEO canonical reference,
             and complete markdown content with comprehensive formatting tools.
           </p>
@@ -835,14 +828,14 @@ function CreateBlogContent() {
         )}
 
         {/* TABS (Editor vs Reader Live Preview) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200 dark:border-stone-800">
-          <div className="flex items-center gap-2 p-1 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/10">
+          <div className="flex items-center gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10">
             <button
               type="button"
               onClick={() => setActiveTab("editor")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${activeTab === "editor"
-                  ? "bg-[#2563EB] text-white shadow-md shadow-orange-600/30"
-                  : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"
+                  ? "bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/25"
+                  : "text-slate-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-stone-200"
                 }`}
             >
               <FileText className="w-4 h-4" />
@@ -853,8 +846,8 @@ function CreateBlogContent() {
               type="button"
               onClick={() => setActiveTab("preview")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${activeTab === "preview"
-                  ? "bg-[#2563EB] text-white shadow-md shadow-orange-600/30"
-                  : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"
+                  ? "bg-[#2563EB] text-white shadow-md shadow-[#2563EB]/25"
+                  : "text-slate-600 dark:text-slate-300 hover:text-stone-900 dark:hover:text-stone-200"
                 }`}
             >
               <Eye className="w-4 h-4" />
@@ -862,10 +855,10 @@ function CreateBlogContent() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-stone-500 font-mono">
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono">
             <span>Slug:</span>
-            <code className="px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-900 text-[#2563EB] font-mono border border-stone-200 dark:border-stone-800">
-              /viewblog/{slugPreview || "article-slug"}
+            <code className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B1220] text-[#2563EB] font-mono border border-slate-200 dark:border-white/10">
+              /blog/{slugPreview || "article-slug"}
             </code>
           </div>
         </div>
@@ -874,13 +867,13 @@ function CreateBlogContent() {
         {activeTab === "editor" ? (
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* 1. BLOG TITLE */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <Type className="w-4 h-4 text-[#2563EB]" />
                   <span>Blog Title *</span>
                 </label>
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   {formData.title.length}/150
                 </span>
               </div>
@@ -891,21 +884,21 @@ function CreateBlogContent() {
                 placeholder="e.g. The 2026 Technical SEO Blueprint: Dominating AI Overviews & Search Generative Experience"
                 required
                 maxLength={150}
-                className="w-full px-4 sm:px-5 py-3.5 rounded-2xl text-base sm:text-lg font-bold bg-stone-50 dark:bg-stone-900/90 border border-stone-300 dark:border-stone-800 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 text-stone-900 dark:text-stone-100 transition placeholder:text-stone-400"
+                className="w-full px-4 sm:px-5 py-3.5 rounded-2xl text-base sm:text-lg font-bold bg-slate-50/80 dark:bg-[#0B1220]/90 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 text-slate-900 dark:text-white transition placeholder:text-slate-400"
               />
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 A captivating, high-impact headline optimized for reader engagement and search queries.
               </p>
             </div>
 
             {/* 2. DESCRIPTION */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-[#2563EB]" />
                   <span>Description *</span>
                 </label>
-                <span className="text-xs font-mono text-stone-500">
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                   {(formData.description || formData.excerpt || "").length}/400
                 </span>
               </div>
@@ -922,30 +915,30 @@ function CreateBlogContent() {
                 required
                 rows={3}
                 maxLength={400}
-                className="w-full px-4 sm:px-5 py-3.5 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 transition resize-none leading-relaxed placeholder:text-stone-400"
+                className="w-full px-4 sm:px-5 py-3.5 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition resize-none leading-relaxed placeholder:text-slate-400"
               />
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Concise 2–3 sentence overview for search result snippets and social shares.
               </p>
             </div>
 
             {/* 2.1 SEO METADATA: META TITLE & META DESCRIPTION */}
             <div className="p-6 sm:p-8 rounded-3xl border border-blue-500/20 dark:border-blue-500/25 bg-gradient-to-b from-blue-500/[0.03] to-transparent bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b border-stone-200/80 dark:border-stone-800">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center font-bold">
                     <Globe className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-extrabold text-stone-900 dark:text-white">
+                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       Search Engine Optimization (SEO Metadata)
                     </h3>
-                    <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Configure custom Meta Title &amp; Meta Description for Google SERP and crawlers
                     </p>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold bg-orange-500/15 text-[#2563EB] border border-orange-500/30">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold bg-blue-500/10 text-[#2563EB] border border-blue-500/25">
                   SEO Tags
                 </span>
               </div>
@@ -953,10 +946,10 @@ function CreateBlogContent() {
               {/* META TITLE */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                     <Type className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>Meta Title</span>
-                    <span className="text-[10px] font-normal text-stone-400 lowercase">(recommended 50–60 chars)</span>
+                    <span className="text-[10px] font-normal text-slate-400 lowercase">(recommended 50–60 chars)</span>
                   </label>
                   <div className="flex items-center gap-2">
                     <button
@@ -966,7 +959,7 @@ function CreateBlogContent() {
                     >
                       Use Blog Title
                     </button>
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       {(formData.metaTitle || "").length}/70
                     </span>
                   </div>
@@ -977,9 +970,9 @@ function CreateBlogContent() {
                   onChange={(e) => setFormData({ ...formData, metaTitle: e.target.value })}
                   placeholder={formData.title || "e.g. 2026 Technical SEO Blueprint & Growth Framework | Brand"}
                   maxLength={100}
-                  className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 transition placeholder:text-stone-400"
+                  className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition placeholder:text-slate-400"
                 />
-                <p className="text-[11px] text-stone-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   The HTML <code className="text-[#2563EB]">&lt;title&gt;</code> displayed in search engine rankings and browser tabs. If left blank, defaults to Blog Title.
                 </p>
               </div>
@@ -987,10 +980,10 @@ function CreateBlogContent() {
               {/* META DESCRIPTION */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>Meta Description</span>
-                    <span className="text-[10px] font-normal text-stone-400 lowercase">(recommended 140–160 chars)</span>
+                    <span className="text-[10px] font-normal text-slate-400 lowercase">(recommended 140–160 chars)</span>
                   </label>
                   <div className="flex items-center gap-2">
                     <button
@@ -1005,7 +998,7 @@ function CreateBlogContent() {
                     >
                       Use Description
                     </button>
-                    <span className="text-xs font-mono text-stone-500">
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       {(formData.metaDescription || "").length}/200
                     </span>
                   </div>
@@ -1020,26 +1013,26 @@ function CreateBlogContent() {
                   }
                   rows={2}
                   maxLength={250}
-                  className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 transition resize-none leading-relaxed placeholder:text-stone-400"
+                  className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition resize-none leading-relaxed placeholder:text-slate-400"
                 />
-                <p className="text-[11px] text-stone-500">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   The <code className="text-[#2563EB]">&lt;meta name=&quot;description&quot;&gt;</code> summary displayed beneath the headline in Google search snippets.
                 </p>
               </div>
 
               {/* LIVE GOOGLE SERP PREVIEW BOX */}
-              <div className="p-4 rounded-2xl bg-stone-100/80 dark:bg-black/40 border border-stone-200 dark:border-stone-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-[11px] text-stone-400 font-mono">
+              <div className="p-4 rounded-2xl bg-slate-100/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 space-y-1.5">
+                <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>Google SERP Live Snippet Preview</span>
                 </div>
-                <div className="text-[12px] text-stone-500 dark:text-stone-400 font-mono truncate">
-                  https://domain.com &rsaquo; blog &rsaquo; {slugPreview || "article-slug"}
+                <div className="text-[12px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                  https://mbsadigital.com &rsaquo; blog &rsaquo; {slugPreview || "article-slug"}
                 </div>
                 <div className="text-base font-semibold text-[#1a0dab] dark:text-[#8ab4f8] hover:underline cursor-pointer truncate">
                   {formData.metaTitle || formData.title || "Article Meta Title Preview"}
                 </div>
-                <div className="text-xs text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed">
+                <div className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
                   {formData.metaDescription ||
                     formData.description ||
                     formData.excerpt ||
@@ -1049,13 +1042,13 @@ function CreateBlogContent() {
             </div>
 
             {/* 3. IMAGE URL (REPLACED COVER IMAGE PICKER) */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-4">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <ImageIcon className="w-4 h-4 text-[#2563EB]" />
                   <span>Image URL</span>
                 </label>
-                <span className="text-xs text-stone-500 font-mono">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                   Direct image link (Unsplash, Cloudinary, CDN)
                 </span>
               </div>
@@ -1074,7 +1067,7 @@ function CreateBlogContent() {
                       setImageError(false);
                     }}
                     placeholder="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
-                    className="w-full px-4 py-3 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB] pr-10 transition placeholder:text-stone-400 font-mono"
+                    className="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] pr-10 transition placeholder:text-slate-400 font-mono"
                   />
                   {(formData.imageUrl || formData.coverImage) && (
                     <button
@@ -1083,7 +1076,7 @@ function CreateBlogContent() {
                         setFormData({ ...formData, imageUrl: "", coverImage: "" });
                         setImageError(false);
                       }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-red-500 transition p-1 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 transition p-1 cursor-pointer"
                       title="Clear image URL"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1094,7 +1087,7 @@ function CreateBlogContent() {
 
               {/* Live Image Banner Preview */}
               {(formData.imageUrl || formData.coverImage) && !imageError && (
-                <div className="relative h-48 sm:h-64 w-full rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-md group">
+                <div className="relative h-48 sm:h-64 w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md group">
                   <Image
                     src={formData.imageUrl || formData.coverImage || ""}
                     alt="Article Header Illustration"
@@ -1110,7 +1103,7 @@ function CreateBlogContent() {
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <p className="text-[11px] font-mono uppercase tracking-wider text-orange-400">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-[#60A5FA]">
                       Headline Preview
                     </p>
                     <p className="text-base sm:text-lg font-bold line-clamp-1 drop-shadow">
@@ -1131,9 +1124,9 @@ function CreateBlogContent() {
             </div>
 
             {/* 4. CANONICAL URL */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <Globe className="w-4 h-4 text-[#2563EB]" />
                   <span>Canonical URL</span>
                 </label>
@@ -1151,11 +1144,11 @@ function CreateBlogContent() {
                 type="text"
                 value={formData.canonicalUrl || ""}
                 onChange={(e) => setFormData({ ...formData, canonicalUrl: e.target.value })}
-                placeholder="https://yourdomain.com/viewblog/your-article-slug"
-                className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm font-mono bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-orange-500/20 transition placeholder:text-stone-400"
+                placeholder="https://yourdomain.com/blog/your-article-slug"
+                className="w-full px-4 sm:px-5 py-3 rounded-2xl text-sm font-mono bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition placeholder:text-slate-400"
               />
 
-              <div className="p-3.5 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-[11px] text-stone-600 dark:text-stone-400 flex items-start gap-2">
+              <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-[11px] text-slate-600 dark:text-slate-300 flex items-start gap-2">
                 <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
                 <span>
                   The canonical URL tells search engine crawlers (Google, Bing) which URL is the definitive master source of this article, avoiding duplicate content penalties and consolidating SEO authority.
@@ -1164,12 +1157,12 @@ function CreateBlogContent() {
             </div>
 
             {/* 5. MICROSOFT WORD STYLE DOCUMENT STUDIO */}
-            <div className="rounded-3xl border border-stone-300 dark:border-stone-800 bg-stone-100/90 dark:bg-[#111B2E] shadow-2xl overflow-hidden space-y-0">
+            <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-slate-100/90 dark:bg-[#111B2E] shadow-2xl overflow-hidden space-y-0">
 
               {/* --- WORD TITLE & APP BAR --- */}
-              <div className="bg-[#185ABD] dark:bg-[#0F3B7A] text-white px-4 py-2.5 flex items-center justify-between shadow-sm">
+              <div className="bg-[#0F1B33] text-white border-b border-white/10 px-4 py-2.5 flex items-center justify-between shadow-sm">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-6 h-6 rounded bg-white text-[#185ABD] font-black text-xs flex items-center justify-center shadow-xs">
+                  <div className="w-6 h-6 rounded bg-white text-[#2563EB] font-black text-xs flex items-center justify-center shadow-xs">
                     W
                   </div>
                   <span className="text-xs font-bold tracking-tight truncate max-w-[200px] sm:max-w-md">
@@ -1196,7 +1189,7 @@ function CreateBlogContent() {
                   <button
                     type="button"
                     onClick={() => setSplitView(!splitView)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 cursor-pointer ${splitView ? "bg-white text-[#185ABD]" : "bg-white/15 hover:bg-white/25 text-white"
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition flex items-center gap-1 cursor-pointer ${splitView ? "bg-white text-[#2563EB]" : "bg-white/15 hover:bg-white/25 text-white"
                       }`}
                     title="Toggle Side-by-Side Live Preview"
                   >
@@ -1216,7 +1209,7 @@ function CreateBlogContent() {
               </div>
 
               {/* --- WORD RIBBON TABS STRIP --- */}
-              <div className="bg-stone-200/90 dark:bg-[#1A1816] border-b border-stone-300 dark:border-stone-800 px-3 flex items-center gap-1 text-xs font-semibold text-stone-700 dark:text-stone-300 overflow-x-auto scrollbar-none">
+              <div className="bg-slate-100 dark:bg-[#0A1020] border-b border-slate-200 dark:border-white/10 px-3 flex items-center gap-1 text-xs font-semibold text-slate-700 dark:text-slate-200 overflow-x-auto scrollbar-none">
                 {[
                   { id: "home", label: "Home" },
                   { id: "insert", label: "Insert" },
@@ -1228,8 +1221,8 @@ function CreateBlogContent() {
                     type="button"
                     onClick={() => setWordRibbonTab(tab.id as typeof wordRibbonTab)}
                     className={`px-4 py-2 text-xs font-bold transition cursor-pointer border-b-2 ${wordRibbonTab === tab.id
-                        ? "border-[#185ABD] text-[#185ABD] dark:border-orange-500 dark:text-[#2563EB] bg-white dark:bg-[#111B2E]"
-                        : "border-transparent hover:text-stone-900 dark:hover:text-white hover:bg-stone-100/60 dark:hover:bg-white/5"
+                        ? "border-[#2563EB] text-[#2563EB] dark:border-[#2563EB] dark:text-[#2563EB] bg-white dark:bg-[#111B2E]"
+                        : "border-transparent hover:text-stone-900 dark:hover:text-white hover:bg-slate-100/60 dark:hover:bg-white/5"
                       }`}
                   >
                     {tab.label}
@@ -1238,16 +1231,16 @@ function CreateBlogContent() {
               </div>
 
               {/* --- WORD RIBBON TOOLBAR PANEL --- */}
-              <div className="bg-stone-100 dark:bg-[#111B2E] border-b border-stone-300 dark:border-stone-800 p-2 sm:p-2.5 overflow-x-auto">
+              <div className="bg-slate-100 dark:bg-[#111B2E] border-b border-slate-200 dark:border-white/10 p-2 sm:p-2.5 overflow-x-auto">
                 {wordRibbonTab === "home" && (
                   <div className="flex flex-wrap items-center gap-2">
                     {/* Clipboard Group */}
-                    <div className="flex items-center gap-0.5 pr-2 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={handleUndo}
                         disabled={historyIndex <= 0}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                         title="Undo (Ctrl+Z)"
                       >
                         <Undo2 className="w-3.5 h-3.5" />
@@ -1256,7 +1249,7 @@ function CreateBlogContent() {
                         type="button"
                         onClick={handleRedo}
                         disabled={historyIndex >= contentHistory.length - 1}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
                         title="Redo (Ctrl+Y)"
                       >
                         <Redo2 className="w-3.5 h-3.5" />
@@ -1264,7 +1257,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("clear-formatting")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-400 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 transition cursor-pointer"
                         title="Clear Formatting (Eraser)"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1272,11 +1265,11 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Font & Heading Styles */}
-                    <div className="flex items-center gap-1.5 pr-2 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-1.5 pr-2 border-r border-slate-200 dark:border-white/10">
                       <select
                         onChange={(e) => handleStyleSelect(e.target.value)}
                         defaultValue="normal"
-                        className="px-2 py-1 text-xs font-semibold rounded bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 focus:outline-none"
+                        className="px-2 py-1 text-xs font-semibold rounded bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 focus:outline-none"
                       >
                         <option value="normal">Normal Text</option>
                         <option value="h1">Heading 1 (Title)</option>
@@ -1290,7 +1283,7 @@ function CreateBlogContent() {
                       <select
                         value={wordFontFamily}
                         onChange={(e) => setWordFontFamily(e.target.value as typeof wordFontFamily)}
-                        className="px-2 py-1 text-xs font-semibold rounded bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-800 dark:text-stone-200 focus:outline-none"
+                        className="px-2 py-1 text-xs font-semibold rounded bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200 focus:outline-none"
                       >
                         <option value="font-sans">Segoe / Inter (Sans)</option>
                         <option value="font-serif">Georgia / Editorial (Serif)</option>
@@ -1299,11 +1292,11 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Character Styles: B, I, U, S, Sub, Sup */}
-                    <div className="flex items-center gap-0.5 pr-2 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("bold")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 font-bold text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 font-bold text-xs transition cursor-pointer"
                         title="Bold (Ctrl+B)"
                       >
                         <Bold className="w-3.5 h-3.5" />
@@ -1311,7 +1304,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("italic")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 italic text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 italic text-xs transition cursor-pointer"
                         title="Italic (Ctrl+I)"
                       >
                         <Italic className="w-3.5 h-3.5" />
@@ -1319,7 +1312,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("underline")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 underline text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 underline text-xs transition cursor-pointer"
                         title="Underline (Ctrl+U)"
                       >
                         <Underline className="w-3.5 h-3.5" />
@@ -1327,7 +1320,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("strike")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 line-through text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 line-through text-xs transition cursor-pointer"
                         title="Strikethrough"
                       >
                         <Strikethrough className="w-3.5 h-3.5" />
@@ -1335,7 +1328,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("sub")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-xs transition cursor-pointer"
                         title="Subscript"
                       >
                         <Subscript className="w-3.5 h-3.5" />
@@ -1343,7 +1336,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("sup")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-xs transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-xs transition cursor-pointer"
                         title="Superscript"
                       >
                         <Superscript className="w-3.5 h-3.5" />
@@ -1351,7 +1344,7 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Color & Highlight Pickers */}
-                    <div className="flex items-center gap-1 pr-2 border-r border-stone-300 dark:border-stone-800 relative">
+                    <div className="flex items-center gap-1 pr-2 border-r border-slate-200 dark:border-white/10 relative">
                       {/* Text Color Picker */}
                       <div className="relative">
                         <button
@@ -1360,17 +1353,17 @@ function CreateBlogContent() {
                             setIsColorPickerOpen(!isColorPickerOpen);
                             setIsHighlightPickerOpen(false);
                           }}
-                          className="px-2 py-1 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-xs font-bold flex items-center gap-1 transition cursor-pointer"
+                          className="px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-xs font-bold flex items-center gap-1 transition cursor-pointer"
                           title="Font Text Color"
                         >
                           <span className="text-[#2563EB] font-black underline">A</span>
                           <ChevronDown className="w-2.5 h-2.5" />
                         </button>
                         {isColorPickerOpen && (
-                          <div className="absolute top-8 left-0 z-50 p-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xl flex items-center gap-1.5">
+                          <div className="absolute top-8 left-0 z-50 p-2 rounded-xl bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 shadow-xl flex items-center gap-1.5">
                             {[
                               { label: "Dark", color: "#1E293B" },
-                              { label: "Orange", color: "#2563EB" },
+                              { label: "Brand Blue", color: "#2563EB" },
                               { label: "Blue", color: "#2563EB" },
                               { label: "Green", color: "#059669" },
                               { label: "Red", color: "#DC2626" },
@@ -1397,17 +1390,17 @@ function CreateBlogContent() {
                             setIsHighlightPickerOpen(!isHighlightPickerOpen);
                             setIsColorPickerOpen(false);
                           }}
-                          className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-amber-500 transition cursor-pointer flex items-center gap-0.5"
+                          className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-amber-500 transition cursor-pointer flex items-center gap-0.5"
                           title="Text Highlight Marker"
                         >
                           <Highlighter className="w-3.5 h-3.5" />
                           <ChevronDown className="w-2.5 h-2.5" />
                         </button>
                         {isHighlightPickerOpen && (
-                          <div className="absolute top-8 left-0 z-50 p-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xl flex items-center gap-1.5">
+                          <div className="absolute top-8 left-0 z-50 p-2 rounded-xl bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 shadow-xl flex items-center gap-1.5">
                             {[
                               { label: "Yellow", color: "#FEF08A" },
-                              { label: "Orange", color: "#FED7AA" },
+                              { label: "Amber", color: "#FDE68A" },
                               { label: "Mint", color: "#A7F3D0" },
                               { label: "Sky", color: "#BAE6FD" },
                               { label: "Pink", color: "#FBCFE8" },
@@ -1427,11 +1420,11 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Paragraph: Lists & Alignment */}
-                    <div className="flex items-center gap-0.5 pr-2 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("bullet")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Bullet List (- item)"
                       >
                         <List className="w-3.5 h-3.5" />
@@ -1439,7 +1432,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("number")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Numbered List (1. item)"
                       >
                         <ListOrdered className="w-3.5 h-3.5" />
@@ -1447,7 +1440,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("todo")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Checklist (- [ ] task)"
                       >
                         <ListTodo className="w-3.5 h-3.5" />
@@ -1455,7 +1448,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("align-left")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Align Left"
                       >
                         <AlignLeft className="w-3.5 h-3.5" />
@@ -1463,7 +1456,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("align-center")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Align Center"
                       >
                         <AlignCenter className="w-3.5 h-3.5" />
@@ -1471,7 +1464,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("align-right")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Align Right"
                       >
                         <AlignRight className="w-3.5 h-3.5" />
@@ -1483,7 +1476,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("link-dialog")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-[#2563EB] transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-[#2563EB] transition cursor-pointer"
                         title="Insert Link"
                       >
                         <Link2 className="w-3.5 h-3.5" />
@@ -1491,7 +1484,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("image-dialog")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 text-[#2563EB] transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 text-[#2563EB] transition cursor-pointer"
                         title="Insert Image"
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
@@ -1499,7 +1492,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("table-dialog")}
-                        className="p-1.5 rounded hover:bg-stone-200 dark:hover:bg-stone-800 transition cursor-pointer"
+                        className="p-1.5 rounded hover:bg-slate-200 dark:hover:bg-white/10 transition cursor-pointer"
                         title="Insert Table"
                       >
                         <TableIcon className="w-3.5 h-3.5" />
@@ -1511,19 +1504,19 @@ function CreateBlogContent() {
                 {wordRibbonTab === "insert" && (
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Tables & Media */}
-                    <div className="flex items-center gap-1 pr-3 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-1 pr-3 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("table-dialog")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-semibold hover:border-orange-500/50 flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-xs font-semibold hover:border-[#2563EB]/50 flex items-center gap-1.5 cursor-pointer"
                       >
-                        <TableIcon className="w-3.5 h-3.5 text-[#185ABD] dark:text-[#2563EB]" />
+                        <TableIcon className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#2563EB]" />
                         <span>Insert Table</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("image-dialog")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-semibold hover:border-orange-500/50 flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-xs font-semibold hover:border-[#2563EB]/50 flex items-center gap-1.5 cursor-pointer"
                       >
                         <ImageIcon className="w-3.5 h-3.5 text-emerald-600" />
                         <span>Insert Picture</span>
@@ -1531,7 +1524,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("link-dialog")}
-                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-semibold hover:border-orange-500/50 flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-xs font-semibold hover:border-[#2563EB]/50 flex items-center gap-1.5 cursor-pointer"
                       >
                         <Link2 className="w-3.5 h-3.5 text-blue-600" />
                         <span>Hyperlink</span>
@@ -1539,7 +1532,7 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Callouts */}
-                    <div className="flex items-center gap-1 pr-3 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-1 pr-3 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("callout-tip")}
@@ -1567,11 +1560,11 @@ function CreateBlogContent() {
                     </div>
 
                     {/* Code Snippets */}
-                    <div className="flex items-center gap-1 pr-3 border-r border-stone-300 dark:border-stone-800">
+                    <div className="flex items-center gap-1 pr-3 border-r border-slate-200 dark:border-white/10">
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("code-js")}
-                        className="px-2 py-1 rounded bg-stone-200 dark:bg-stone-800 text-xs font-mono font-bold text-[#2563EB] cursor-pointer"
+                        className="px-2 py-1 rounded bg-slate-200 dark:bg-white/10 text-xs font-mono font-bold text-[#2563EB] cursor-pointer"
                         title="JavaScript Code Block"
                       >
                         JS/TS
@@ -1579,7 +1572,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("code-python")}
-                        className="px-2 py-1 rounded bg-stone-200 dark:bg-stone-800 text-xs font-mono font-bold text-blue-500 cursor-pointer"
+                        className="px-2 py-1 rounded bg-slate-200 dark:bg-white/10 text-xs font-mono font-bold text-blue-500 cursor-pointer"
                         title="Python Code Block"
                       >
                         PY
@@ -1587,7 +1580,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => handleToolbarAction("code-html")}
-                        className="px-2 py-1 rounded bg-stone-200 dark:bg-stone-800 text-xs font-mono font-bold text-amber-600 cursor-pointer"
+                        className="px-2 py-1 rounded bg-slate-200 dark:bg-white/10 text-xs font-mono font-bold text-amber-600 cursor-pointer"
                         title="HTML Code Block"
                       >
                         HTML
@@ -1598,7 +1591,7 @@ function CreateBlogContent() {
                     <button
                       type="button"
                       onClick={() => setIsTemplateModalOpen(true)}
-                      className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#14B8A6] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Article Templates...</span>
@@ -1608,14 +1601,14 @@ function CreateBlogContent() {
 
                 {wordRibbonTab === "layout" && (
                   <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
-                    <div className="flex items-center gap-2 pr-3 border-r border-stone-300 dark:border-stone-800">
-                      <span className="text-stone-500 font-bold uppercase text-[10px]">Paper Width:</span>
+                    <div className="flex items-center gap-2 pr-3 border-r border-slate-200 dark:border-white/10">
+                      <span className="text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px]">Paper Width:</span>
                       <button
                         type="button"
                         onClick={() => setWordPageWidth("standard")}
                         className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${wordPageWidth === "standard"
-                            ? "bg-[#185ABD] text-white dark:bg-[#2563EB]"
-                            : "bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                            ? "bg-[#2563EB] text-white dark:bg-[#2563EB]"
+                            : "bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                           }`}
                       >
                         Standard A4 Sheet (Recommended)
@@ -1624,8 +1617,8 @@ function CreateBlogContent() {
                         type="button"
                         onClick={() => setWordPageWidth("wide")}
                         className={`px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${wordPageWidth === "wide"
-                            ? "bg-[#185ABD] text-white dark:bg-[#2563EB]"
-                            : "bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                            ? "bg-[#2563EB] text-white dark:bg-[#2563EB]"
+                            : "bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                           }`}
                       >
                         Wide Canvas
@@ -1633,11 +1626,11 @@ function CreateBlogContent() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-stone-500 font-bold uppercase text-[10px]">Document Font:</span>
+                      <span className="text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px]">Document Font:</span>
                       <button
                         type="button"
                         onClick={() => setWordFontFamily("font-sans")}
-                        className={`px-2.5 py-1 rounded-md font-sans text-xs transition cursor-pointer ${wordFontFamily === "font-sans" ? "bg-stone-800 text-white dark:bg-white dark:text-stone-900" : "bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                        className={`px-2.5 py-1 rounded-md font-sans text-xs transition cursor-pointer ${wordFontFamily === "font-sans" ? "bg-[#2563EB] text-white dark:bg-[#2563EB] dark:text-white" : "bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                           }`}
                       >
                         Modern Sans
@@ -1645,7 +1638,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => setWordFontFamily("font-serif")}
-                        className={`px-2.5 py-1 rounded-md font-serif text-xs transition cursor-pointer ${wordFontFamily === "font-serif" ? "bg-stone-800 text-white dark:bg-white dark:text-stone-900" : "bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                        className={`px-2.5 py-1 rounded-md font-serif text-xs transition cursor-pointer ${wordFontFamily === "font-serif" ? "bg-[#2563EB] text-white dark:bg-[#2563EB] dark:text-white" : "bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                           }`}
                       >
                         Editorial Serif
@@ -1653,7 +1646,7 @@ function CreateBlogContent() {
                       <button
                         type="button"
                         onClick={() => setWordFontFamily("font-mono")}
-                        className={`px-2.5 py-1 rounded-md font-mono text-xs transition cursor-pointer ${wordFontFamily === "font-mono" ? "bg-stone-800 text-white dark:bg-white dark:text-stone-900" : "bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                        className={`px-2.5 py-1 rounded-md font-mono text-xs transition cursor-pointer ${wordFontFamily === "font-mono" ? "bg-[#2563EB] text-white dark:bg-[#2563EB] dark:text-white" : "bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                           }`}
                       >
                         Technical Mono
@@ -1668,8 +1661,8 @@ function CreateBlogContent() {
                       type="button"
                       onClick={() => setSplitView(!splitView)}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${splitView
-                          ? "bg-[#185ABD] text-white border-blue-600 dark:bg-[#2563EB] dark:border-orange-600"
-                          : "bg-white dark:bg-stone-900 border-stone-300 dark:border-stone-800"
+                          ? "bg-[#2563EB] text-white border-blue-600 dark:bg-[#2563EB] dark:border-[#2563EB]"
+                          : "bg-white dark:bg-[#0B1220] border-slate-200 dark:border-white/10"
                         }`}
                     >
                       <Columns className="w-3.5 h-3.5" />
@@ -1679,7 +1672,7 @@ function CreateBlogContent() {
                     <button
                       type="button"
                       onClick={() => setActiveTab("preview")}
-                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-bold hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-xs font-bold hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Full Reading View</span>
@@ -1688,7 +1681,7 @@ function CreateBlogContent() {
                     <button
                       type="button"
                       onClick={() => setIsFullscreen(!isFullscreen)}
-                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-xs font-bold hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-xs font-bold hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
                     >
                       {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
                       <span>{isFullscreen ? "Exit Fullscreen" : "Fullscreen Distraction-Free"}</span>
@@ -1697,7 +1690,7 @@ function CreateBlogContent() {
                     <button
                       type="button"
                       onClick={() => setIsCheatsheetOpen(true)}
-                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-500 hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-[#2563EB] transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
                       <span>Formatting Cheatsheet</span>
@@ -1707,11 +1700,11 @@ function CreateBlogContent() {
               </div>
 
               {/* --- WORD DESK & PAPER DOCUMENT CANVAS --- */}
-              <div className="bg-stone-200/70 dark:bg-[#0c0a09] p-3 sm:p-6 lg:p-8 space-y-3">
+              <div className="bg-slate-200/60 dark:bg-[#0A1020] p-3 sm:p-6 lg:p-8 space-y-3">
                 {/* Word Ruler */}
-                <div className="max-w-4xl mx-auto bg-stone-300/80 dark:bg-stone-900/80 rounded-md h-5 px-4 flex items-center justify-between text-[8px] font-mono text-stone-500 border border-stone-400/30 dark:border-stone-800 select-none shadow-xs">
-                  <span className="w-1.5 h-3 bg-stone-500 rounded-xs" title="Left Margin Indicator" />
-                  <div className="flex-1 flex justify-around px-2 text-stone-400">
+                <div className="max-w-4xl mx-auto bg-stone-300/80 dark:bg-[#0B1220]/80 rounded-md h-5 px-4 flex items-center justify-between text-[8px] font-mono text-slate-500 dark:text-slate-400 border border-slate-300/60 dark:border-white/10 select-none shadow-xs">
+                  <span className="w-1.5 h-3 bg-slate-50/800 rounded-xs" title="Left Margin Indicator" />
+                  <div className="flex-1 flex justify-around px-2 text-slate-400">
                     <span>1</span>
                     <span>2</span>
                     <span>3</span>
@@ -1729,13 +1722,13 @@ function CreateBlogContent() {
                     <span>15</span>
                     <span>16</span>
                   </div>
-                  <span className="w-1.5 h-3 bg-stone-500 rounded-xs" title="Right Margin Indicator" />
+                  <span className="w-1.5 h-3 bg-slate-50/800 rounded-xs" title="Right Margin Indicator" />
                 </div>
 
                 {/* The Paper Sheet / Editor Canvas */}
                 <div className={`grid gap-5 ${splitView ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`}>
                   <div className={`mx-auto w-full ${splitView ? "" : wordPageWidth === "wide" ? "max-w-5xl" : "max-w-4xl"}`}>
-                    <div className="bg-white dark:bg-[#151311] rounded-xl shadow-[0_12px_45px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.6)] border border-stone-200 dark:border-stone-800 p-6 sm:p-10 lg:p-12 transition-all">
+                    <div className="bg-white dark:bg-[#0E1726] rounded-xl shadow-[0_12px_45px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.6)] border border-slate-200 dark:border-white/10 p-6 sm:p-10 lg:p-12 transition-all">
                       <textarea
                         ref={textareaRef}
                         id="article-content-textarea"
@@ -1744,20 +1737,20 @@ function CreateBlogContent() {
                         placeholder={`Start writing your article here...\n\nUse the Microsoft Word Ribbon toolbar above to format headings, bold/italic text, tables, bullet lists, callouts, and more.\n\nTip: Click 'Templates' in the top bar to auto-populate an entire article outline instantly!`}
                         required
                         rows={isFullscreen ? 32 : splitView ? 24 : 20}
-                        className={`w-full bg-transparent text-stone-900 dark:text-stone-100 focus:outline-none transition leading-relaxed resize-y ${wordFontFamily} text-base sm:text-[16.5px]`}
+                        className={`w-full bg-transparent text-slate-900 dark:text-white focus:outline-none transition leading-relaxed resize-y ${wordFontFamily} text-base sm:text-[16.5px]`}
                       />
                     </div>
                   </div>
 
                   {/* Side-by-side Live Rendered Preview (when splitView is true) */}
                   {splitView && (
-                    <div className="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#151311] p-6 sm:p-8 overflow-y-auto max-h-[700px] shadow-lg space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-stone-200 dark:border-stone-800">
+                    <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0E1726] p-6 sm:p-8 overflow-y-auto max-h-[700px] shadow-lg space-y-4">
+                      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
                         <span className="text-[11px] font-mono uppercase tracking-wider text-[#2563EB] font-bold flex items-center gap-1.5">
                           <Eye className="w-3.5 h-3.5" />
                           <span>Real-Time Formatted Preview</span>
                         </span>
-                        <span className="text-[10px] text-stone-500 font-mono">Word Render Engine</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Word Render Engine</span>
                       </div>
                       <ArticleMarkdownRenderer content={formData.content} />
                     </div>
@@ -1766,10 +1759,10 @@ function CreateBlogContent() {
               </div>
 
               {/* --- WORD BOTTOM STATUS BAR --- */}
-              <div className="bg-stone-200 dark:bg-[#111B2E] border-t border-stone-300 dark:border-stone-800 px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-stone-600 dark:text-stone-400">
+              <div className="bg-slate-200 dark:bg-[#111B2E] border-t border-slate-200 dark:border-white/10 px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-4">
-                  <span className="flex items-center gap-1 font-semibold text-stone-800 dark:text-stone-200">
-                    <FileText className="w-3.5 h-3.5 text-[#185ABD] dark:text-[#2563EB]" />
+                  <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
+                    <FileText className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#2563EB]" />
                     Page 1 of 1
                   </span>
                   <span>•</span>
@@ -1794,15 +1787,15 @@ function CreateBlogContent() {
             </div>
 
             {/* 6. CATEGORY & ESTIMATED READ TIME */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-2">
                   Category *
                 </label>
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full px-4 py-3 rounded-2xl text-sm font-semibold bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-4 py-3 rounded-2xl text-sm font-semibold bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -1818,7 +1811,7 @@ function CreateBlogContent() {
                       onClick={() => setFormData({ ...formData, category: cat })}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${formData.category === cat
                           ? "bg-[#2563EB] text-white shadow-sm"
-                          : "bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-400 hover:border-orange-500/40"
+                          : "bg-slate-100 dark:bg-[#0B1220] text-slate-600 dark:text-slate-300 hover:border-[#2563EB]/40"
                         }`}
                     >
                       {cat}
@@ -1829,7 +1822,7 @@ function CreateBlogContent() {
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-1.5">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>Estimated Read Time</span>
                   </label>
@@ -1846,17 +1839,17 @@ function CreateBlogContent() {
                   value={formData.readTime}
                   onChange={(e) => setFormData({ ...formData, readTime: e.target.value })}
                   placeholder="e.g. 5 min read"
-                  className="w-full px-4 py-3 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
                 />
-                <p className="text-xs text-stone-500 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Calculated automatically based on content word count.
                 </p>
               </div>
             </div>
 
             {/* 7. TAGS & KEYWORDS */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-4">
-              <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg space-y-4">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                 <Tag className="w-4 h-4 text-[#2563EB]" />
                 <span>Tags & SEO Keywords</span>
               </label>
@@ -1868,12 +1861,12 @@ function CreateBlogContent() {
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagInputKeyDown}
                   placeholder="Type keyword and press Enter..."
-                  className="flex-1 px-4 py-2.5 rounded-2xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB]"
+                  className="flex-1 px-4 py-2.5 rounded-2xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
                 />
                 <button
                   type="button"
                   onClick={() => handleAddTag(tagInput)}
-                  className="px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-stone-900 hover:bg-[#2563EB] hover:text-white text-xs font-bold border border-stone-200 dark:border-stone-800 transition cursor-pointer"
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#0B1220] hover:bg-[#2563EB] hover:text-white text-xs font-bold border border-slate-200 dark:border-white/10 transition cursor-pointer"
                 >
                   Add Tag
                 </button>
@@ -1884,7 +1877,7 @@ function CreateBlogContent() {
                 {formData.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-mono font-semibold bg-orange-500/10 text-[#2563EB] border border-orange-500/30"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-mono font-semibold bg-blue-500/10 text-[#2563EB] border border-blue-500/25"
                   >
                     #{tag}
                     <button
@@ -1901,7 +1894,7 @@ function CreateBlogContent() {
 
               {/* Suggested Tags */}
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-wider text-stone-500 mb-2">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                   Suggested SEO keywords:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -1911,7 +1904,7 @@ function CreateBlogContent() {
                       key={st}
                       onClick={() => handleAddTag(st)}
                       disabled={formData.tags.includes(st)}
-                      className="px-2.5 py-1 rounded-lg text-xs bg-stone-100 dark:bg-stone-900 hover:bg-stone-200 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                      className="px-2.5 py-1 rounded-lg text-xs bg-slate-100 dark:bg-[#0B1220] hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 disabled:opacity-40 disabled:cursor-not-allowed transition"
                     >
                       + {st}
                     </button>
@@ -1921,14 +1914,14 @@ function CreateBlogContent() {
             </div>
 
             {/* 8. AUTHOR DETAILS & FEATURED HERO TOGGLE */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-lg grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-3">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <User className="w-4 h-4 text-[#2563EB]" />
                   <span>Author Details</span>
                 </label>
                 <div className="flex items-center gap-3">
-                  <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-orange-500/40 shrink-0">
+                  <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#2563EB]/40 shrink-0">
                     <Image
                       src={authorAvatar}
                       alt={authorName}
@@ -1943,14 +1936,14 @@ function CreateBlogContent() {
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       placeholder="Author Name"
-                      className="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800"
+                      className="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10"
                     />
                     <input
                       type="text"
                       value={authorRole}
                       onChange={(e) => setAuthorRole(e.target.value)}
                       placeholder="Author Title / Role"
-                      className="w-full px-3 py-1.5 rounded-xl text-[11px] bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-500"
+                      className="w-full px-3 py-1.5 rounded-xl text-[11px] bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400"
                     />
                   </div>
                 </div>
@@ -1958,11 +1951,11 @@ function CreateBlogContent() {
 
               {/* Featured Hero Toggle */}
               <div className="flex flex-col justify-center space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-2">
                   <Star className="w-4 h-4 text-[#2563EB]" />
                   <span>Publication Prominence</span>
                 </label>
-                <label className="flex items-center gap-3 p-4 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900 cursor-pointer hover:border-orange-500/40 transition">
+                <label className="flex items-center gap-3 p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#0B1220] cursor-pointer hover:border-[#2563EB]/40 transition">
                   <input
                     type="checkbox"
                     checked={formData.featured}
@@ -1970,10 +1963,10 @@ function CreateBlogContent() {
                     className="w-4 h-4 accent-[#2563EB] rounded"
                   />
                   <div>
-                    <p className="text-xs font-bold text-stone-900 dark:text-stone-100">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">
                       Feature as Hero Article
                     </p>
-                    <p className="text-[11px] text-stone-500">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Pin prominently at the top of the blog directory
                     </p>
                   </div>
@@ -1984,8 +1977,8 @@ function CreateBlogContent() {
             {/* ACTION BUTTONS */}
             <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4">
               <Link
-                href="/#blog"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 text-stone-700 dark:text-stone-300 text-sm font-bold text-center transition"
+                href="/admin"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-[#111B2E] hover:bg-slate-100 dark:hover:bg-white/10 text-stone-700 dark:text-stone-200 text-sm font-bold text-center transition"
               >
                 Cancel / Discard
               </Link>
@@ -1993,7 +1986,7 @@ function CreateBlogContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#14B8A6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-sm font-black tracking-wide shadow-lg shadow-[#2563EB]/30 hover:shadow-[#2563EB]/55 border border-blue-400/30 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer disabled:opacity-60"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-bold tracking-wide shadow-md shadow-[#2563EB]/30 hover:shadow-lg hover:shadow-[#2563EB]/40 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -2011,8 +2004,8 @@ function CreateBlogContent() {
           </form>
         ) : (
           /* TAB 2: FULL READER LIVE PREVIEW */
-          <div className="rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#111B2E] p-6 sm:p-10 shadow-2xl space-y-8">
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-800">
+          <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111B2E] p-6 sm:p-10 shadow-2xl space-y-8">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10">
               <span className="text-xs font-mono uppercase tracking-widest text-[#2563EB]">
                 Reader View Live Preview
               </span>
@@ -2027,7 +2020,7 @@ function CreateBlogContent() {
 
             {/* Preview Banner */}
             {(formData.imageUrl || formData.coverImage) && (
-              <div className="relative h-64 sm:h-96 w-full rounded-3xl overflow-hidden shadow-lg border border-stone-200 dark:border-stone-800">
+              <div className="relative h-64 sm:h-96 w-full rounded-3xl overflow-hidden shadow-lg border border-slate-200 dark:border-white/10">
                 <Image
                   src={formData.imageUrl || formData.coverImage || ""}
                   alt={formData.title}
@@ -2046,7 +2039,7 @@ function CreateBlogContent() {
 
             {/* Header info */}
             <div>
-              <div className="flex items-center gap-3 text-xs text-stone-500 font-mono mb-2">
+              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 font-mono mb-2">
                 <span>{formData.readTime || estimatedReadTime}</span>
                 <span>•</span>
                 <span>Live Preview Mode</span>
@@ -2059,17 +2052,17 @@ function CreateBlogContent() {
                   </>
                 )}
               </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight leading-tight mb-4">
+              <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
                 {formData.title || "Untitled Article Title"}
               </h1>
-              <div className="p-4 sm:p-5 rounded-2xl bg-orange-500/10 border-l-4 border-[#2563EB] text-stone-800 dark:text-stone-200 italic text-base sm:text-lg">
+              <div className="p-4 sm:p-5 rounded-2xl bg-blue-500/10 border-l-4 border-[#2563EB] text-slate-800 dark:text-slate-200 italic text-base sm:text-lg">
                 &ldquo;{formData.description || formData.excerpt || "Article description preview..."}&rdquo;
               </div>
             </div>
 
             {/* Author */}
-            <div className="flex items-center gap-3 py-3 border-y border-stone-200 dark:border-stone-800">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-orange-500/40">
+            <div className="flex items-center gap-3 py-3 border-y border-slate-200 dark:border-white/10">
+              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#2563EB]/40">
                 <Image
                   src={authorAvatar}
                   alt={authorName}
@@ -2079,8 +2072,8 @@ function CreateBlogContent() {
                 />
               </div>
               <div>
-                <p className="text-sm font-bold text-stone-900 dark:text-stone-100">{authorName}</p>
-                <p className="text-xs text-stone-500">{authorRole}</p>
+                <p className="text-sm font-bold text-slate-900 dark:text-white">{authorName}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{authorRole}</p>
               </div>
             </div>
 
@@ -2091,11 +2084,11 @@ function CreateBlogContent() {
 
             {/* Tags preview */}
             {formData.tags.length > 0 && (
-              <div className="pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-wrap gap-2">
+              <div className="pt-6 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2">
                 {formData.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-xl bg-orange-500/10 text-[#2563EB] text-xs font-mono font-semibold"
+                    className="px-3 py-1 rounded-xl bg-blue-500/10 text-[#2563EB] text-xs font-mono font-semibold"
                   >
                     #{tag}
                   </span>
@@ -2114,17 +2107,17 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#151210] p-6 shadow-2xl space-y-4"
+              className="w-full max-w-md rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111B2E] p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
                   <Link2 className="w-4 h-4 text-[#2563EB]" />
                   <span>Insert Hyperlink</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsLinkModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2132,7 +2125,7 @@ function CreateBlogContent() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Link Text / Anchor:
                   </label>
                   <input
@@ -2140,11 +2133,11 @@ function CreateBlogContent() {
                     value={linkModalText}
                     onChange={(e) => setLinkModalText(e.target.value)}
                     placeholder="e.g. Read the 2026 Core Web Vitals Report"
-                    className="w-full px-3 py-2 rounded-xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100"
+                    className="w-full px-3 py-2 rounded-xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Destination URL:
                   </label>
                   <input
@@ -2152,7 +2145,7 @@ function CreateBlogContent() {
                     value={linkModalUrl}
                     onChange={(e) => setLinkModalUrl(e.target.value)}
                     placeholder="https://example.com/guide"
-                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100"
+                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -2161,7 +2154,7 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => setIsLinkModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
                 >
                   Cancel
                 </button>
@@ -2186,17 +2179,17 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#151210] p-6 shadow-2xl space-y-4"
+              className="w-full max-w-md rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111B2E] p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
                   <ImageIcon className="w-4 h-4 text-[#2563EB]" />
                   <span>Insert Inline Illustration</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsImageModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2204,7 +2197,7 @@ function CreateBlogContent() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Image Description (Alt):
                   </label>
                   <input
@@ -2212,11 +2205,11 @@ function CreateBlogContent() {
                     value={imageModalAlt}
                     onChange={(e) => setImageModalAlt(e.target.value)}
                     placeholder="e.g. Analytics Dashboard Chart"
-                    className="w-full px-3 py-2 rounded-xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100"
+                    className="w-full px-3 py-2 rounded-xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Image URL:
                   </label>
                   <input
@@ -2224,7 +2217,7 @@ function CreateBlogContent() {
                     value={imageModalUrl}
                     onChange={(e) => setImageModalUrl(e.target.value)}
                     placeholder="https://images.unsplash.com/..."
-                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100"
+                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -2233,7 +2226,7 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => setIsImageModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
                 >
                   Cancel
                 </button>
@@ -2258,17 +2251,17 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-sm rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#151210] p-6 shadow-2xl space-y-4"
+              className="w-full max-w-sm rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111B2E] p-6 shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-stone-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
                   <TableIcon className="w-4 h-4 text-[#2563EB]" />
                   <span>Insert Structured Table</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsTableModalOpen(false)}
-                  className="p-1 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400"
+                  className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2276,7 +2269,7 @@ function CreateBlogContent() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Columns:
                   </label>
                   <input
@@ -2285,11 +2278,11 @@ function CreateBlogContent() {
                     max={6}
                     value={tableCols}
                     onChange={(e) => setTableCols(parseInt(e.target.value) || 3)}
-                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-center"
+                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-center"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-600 dark:text-stone-400 block mb-1">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">
                     Rows:
                   </label>
                   <input
@@ -2298,7 +2291,7 @@ function CreateBlogContent() {
                     max={10}
                     value={tableRows}
                     onChange={(e) => setTableRows(parseInt(e.target.value) || 3)}
-                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-center"
+                    className="w-full px-3 py-2 rounded-xl text-sm font-mono bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-center"
                   />
                 </div>
               </div>
@@ -2307,7 +2300,7 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => setIsTableModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
                 >
                   Cancel
                 </button>
@@ -2332,18 +2325,18 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg rounded-3xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#151210] p-6 sm:p-7 shadow-2xl space-y-5"
+              className="w-full max-w-lg rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111B2E] p-6 sm:p-7 shadow-2xl space-y-5"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-orange-500/10 text-[#2563EB] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-stone-900 dark:text-white">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       Document Templates
                     </h3>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       Pre-structured executive blueprints for instant writing
                     </p>
                   </div>
@@ -2351,7 +2344,7 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => setIsTemplateModalOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2361,17 +2354,17 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate("case-study")}
-                  className="w-full text-left p-4 rounded-2xl border border-stone-200 dark:border-stone-800 hover:border-orange-500/50 hover:bg-orange-500/5 transition group cursor-pointer"
+                  className="w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-[#2563EB]/50 hover:bg-blue-500/5 transition group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] transition">
                       🚀 Technical SEO Case Study
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-500/10 text-[#2563EB] font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-[#2563EB] font-bold">
                       Data & ROI
                     </span>
                   </div>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Includes Executive Summary, Baseline Audit Metrics, 3-Phase Execution Table, and Verified Revenue ROI Proof.
                   </p>
                 </button>
@@ -2379,17 +2372,17 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate("guide")}
-                  className="w-full text-left p-4 rounded-2xl border border-stone-200 dark:border-stone-800 hover:border-orange-500/50 hover:bg-orange-500/5 transition group cursor-pointer"
+                  className="w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-[#2563EB]/50 hover:bg-blue-500/5 transition group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] transition">
                       📈 Definitive 2026 Guide / Tutorial
                     </span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 font-bold">
                       How-To
                     </span>
                   </div>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Includes Architectural Introduction, Schema JSON-LD Code Block, Topic Silos, and Execution Checklist.
                   </p>
                 </button>
@@ -2397,17 +2390,17 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => handleInsertTemplate("audit")}
-                  className="w-full text-left p-4 rounded-2xl border border-stone-200 dark:border-stone-800 hover:border-orange-500/50 hover:bg-orange-500/5 transition group cursor-pointer"
+                  className="w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-[#2563EB]/50 hover:bg-blue-500/5 transition group cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-bold text-stone-900 dark:text-white group-hover:text-[#2563EB] transition">
+                    <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2563EB] transition">
                       📊 Search Performance & Website Audit
                     </span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 font-bold">
                       Audit Matrix
                     </span>
                   </div>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Includes Priority Action Matrix with severity ratings, Canonical discrepancy warnings, and Sprint Roadmap.
                   </p>
                 </button>
@@ -2417,7 +2410,7 @@ function CreateBlogContent() {
                 <button
                   type="button"
                   onClick={() => setIsTemplateModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300"
+                  className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300"
                 >
                   Cancel
                 </button>
@@ -2435,38 +2428,38 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-orange-500/30 bg-white dark:bg-[#151210] p-6 sm:p-8 shadow-2xl space-y-6"
+              className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border border-blue-500/25 bg-white dark:bg-[#111B2E] p-6 sm:p-8 shadow-2xl space-y-6"
             >
               <button
                 type="button"
                 onClick={() => setIsCheatsheetOpen(false)}
-                className="absolute top-5 right-5 p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400 transition"
+                className="absolute top-5 right-5 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400 transition"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-500/15 flex items-center justify-center text-[#2563EB]">
+                <div className="w-10 h-10 rounded-2xl bg-blue-500/10 flex items-center justify-center text-[#2563EB]">
                   <HelpCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-stone-900 dark:text-white">
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
                     Text Editing & Markdown Reference
                   </h3>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Use these syntax shortcuts or toolbar buttons anytime
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 space-y-2">
-                  <p className="font-bold text-stone-900 dark:text-stone-100 uppercase tracking-wider text-[11px]">
+                <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-[#0B1220]/80 border border-slate-200 dark:border-white/10 space-y-2">
+                  <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
                     Headings & Typography
                   </p>
                   <p><code># Title</code> → Large H1</p>
                   <p><code>## Section</code> → Bold H2</p>
-                  <p><code>### Subsection</code> → Orange H3</p>
+                  <p><code>### Subsection</code> → Accent H3</p>
                   <p><code>**bold**</code> → <strong>Bold text</strong></p>
                   <p><code>*italic*</code> → <em>Italic text</em></p>
                   <p><code>&lt;u&gt;underline&lt;/u&gt;</code> → Underlined</p>
@@ -2475,8 +2468,8 @@ function CreateBlogContent() {
                   <p><code>`code`</code> → Inline code</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 space-y-2">
-                  <p className="font-bold text-stone-900 dark:text-stone-100 uppercase tracking-wider text-[11px]">
+                <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-[#0B1220]/80 border border-slate-200 dark:border-white/10 space-y-2">
+                  <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
                     Callouts & Alerts
                   </p>
                   <p><code>&gt; [!TIP]</code> → 💡 Green Pro Tip box</p>
@@ -2490,8 +2483,8 @@ function CreateBlogContent() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 text-xs font-mono space-y-2">
-                <p className="font-bold text-stone-900 dark:text-stone-100 uppercase tracking-wider text-[11px]">
+              <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-[#0B1220]/80 border border-slate-200 dark:border-white/10 text-xs font-mono space-y-2">
+                <p className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">
                   Tables & Media Links
                 </p>
                 <p><code>[Anchor Title](https://example.com)</code> → Web Link</p>
@@ -2521,25 +2514,25 @@ function CreateBlogContent() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-md rounded-3xl border border-orange-500/30 bg-white dark:bg-[#151210] p-6 sm:p-8 shadow-2xl"
+              className="relative w-full max-w-md rounded-3xl border border-blue-500/25 bg-white dark:bg-[#111B2E] p-6 sm:p-8 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setIsAdminLoginOpen(false)}
-                className="absolute top-5 right-5 p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400 transition"
+                className="absolute top-5 right-5 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400 transition"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-2xl bg-orange-500/15 flex items-center justify-center text-[#2563EB]">
+                <div className="w-10 h-10 rounded-2xl bg-blue-500/10 flex items-center justify-center text-[#2563EB]">
                   <Lock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-stone-900 dark:text-white">
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
                     Admin Passcode
                   </h3>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Verify credentials to publish or edit articles
                   </p>
                 </div>
@@ -2551,15 +2544,19 @@ function CreateBlogContent() {
                 </div>
               )}
 
-              <form onSubmit={handleAdminLogin} className="space-y-4">
+              <form onSubmit={handleAdminLogin} autoComplete="off" className="space-y-4">
                 <div>
                   <input
                     type="password"
                     value={adminPasswordInput}
                     onChange={(e) => setAdminPasswordInput(e.target.value)}
-                    placeholder="Enter admin passcode (e.g. admin123)"
+                    placeholder="Enter admin passcode"
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-form-type="other"
+                    spellCheck={false}
                     required
-                    className="w-full px-4 py-3 rounded-xl text-sm bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-800 text-stone-900 dark:text-stone-100 focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-4 py-3 rounded-xl text-sm bg-slate-50/80 dark:bg-[#0B1220] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
                   />
                 </div>
 
@@ -2567,7 +2564,7 @@ function CreateBlogContent() {
                   <button
                     type="button"
                     onClick={() => setIsAdminLoginOpen(false)}
-                    className="px-4 py-2.5 rounded-xl text-xs font-bold border border-stone-300 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-800"
+                    className="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10"
                   >
                     Cancel
                   </button>
@@ -2592,7 +2589,7 @@ function CreateBlogContent() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow-2xl border border-stone-800 dark:border-stone-200"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs font-bold shadow-2xl border border-stone-800 dark:border-slate-200"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
             <span>{toastMessage}</span>
