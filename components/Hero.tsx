@@ -4,8 +4,7 @@ import React, { useState, useCallback, useTransition } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Search, X } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 
 // Fast dynamic import of Three.js canvas to eliminate 1.1MB blocking JS on initial LCP
 const HeroEarthCanvas = dynamic(() => import("./HeroEarthCanvas"), {
@@ -170,10 +169,10 @@ export function HeroEarthStaticGlobe() {
           src="/earth/earth_globe_static.webp"
           alt="Photorealistic Earth Map"
           fill
-          priority
+          preload
           fetchPriority="high"
+          unoptimized
           sizes="(max-width: 640px) 240px, (max-width: 1024px) 360px, 420px"
-          quality={85}
           className="object-cover rounded-full"
         />
 
@@ -242,7 +241,7 @@ function Hero3DEarthDashboard() {
         "
       >
         {/* Spherical Rounded Ambient Glow & Orbit Ring */}
-        <div className="absolute inset-8 sm:inset-12 rounded-full bg-gradient-to-tr from-[#2563EB]/20 via-[#14B8A6]/10 to-cyan-500/15 blur-3xl pointer-events-none" />
+        <div className="absolute inset-4 sm:inset-8 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.18)_0%,rgba(20,184,166,0.08)_45%,transparent_72%)] pointer-events-none" />
         <div className="absolute inset-4 sm:inset-6 rounded-full border border-[#2563EB]/20 dark:border-cyan-500/20 pointer-events-none" />
 
         {/* Dynamic Three.js 3D WebGL Canvas with instant static globe fallback */}
@@ -257,13 +256,13 @@ function Hero3DEarthDashboard() {
             const isActive = activeNode?.id === node.id;
 
             return (
-              <motion.div
+              <div
                 key={node.id}
                 tabIndex={0}
                 role="button"
                 aria-label={`View ${node.name} metrics`}
                 aria-pressed={isActive}
-                className={`absolute pointer-events-auto cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 rounded-xl sm:rounded-2xl ${node.overlayPos}`}
+                className={`absolute pointer-events-auto cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 rounded-xl sm:rounded-2xl transition-transform duration-200 hover:scale-105 hover:-translate-y-0.5 active:scale-95 ${node.overlayPos}`}
                 onMouseEnter={() => {
                   if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
                     setActiveNode(node);
@@ -281,12 +280,10 @@ function Hero3DEarthDashboard() {
                     setActiveNode((prev) => (prev?.id === node.id ? null : node));
                   }
                 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.96 }}
               >
                 <div
                   className={`
-                    flex items-center gap-2 sm:gap-3 lg:gap-2.5 xl:gap-3.5 px-2 sm:px-3 lg:px-2.5 xl:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl backdrop-blur-2xl border transition-all duration-300 shadow-md sm:shadow-lg
+                    flex items-center gap-2 sm:gap-3 lg:gap-2.5 xl:gap-3.5 px-2 sm:px-3 lg:px-2.5 xl:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl border transition-all duration-300 shadow-md sm:shadow-lg
                     ${isActive
                       ? "bg-white dark:bg-[#111B2E] border-[#2563EB] shadow-[0_10px_30px_rgba(37,99,235,0.40)] ring-2 ring-[#2563EB]/30 scale-105"
                       : "bg-white/95 dark:bg-[#121110]/95 text-stone-900 dark:text-white border-stone-200/90 dark:border-white/10 hover:border-[#2563EB]/70 hover:shadow-[0_10px_28px_rgba(37,99,235,0.22)]"
@@ -298,10 +295,8 @@ function Hero3DEarthDashboard() {
                     <Image
                       src={node.image}
                       alt={node.name}
-                      width={62}
-                      height={62}
-                      sizes="62px"
-                      loading="lazy"
+                      width={32}
+                      height={32}
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -324,7 +319,7 @@ function Hero3DEarthDashboard() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -370,9 +365,9 @@ export default function Hero() {
       {/* Background Ambience & Lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* Deep Brand Blue Flare */}
-        <div className="absolute left-[8%] top-[12%] h-[480px] w-[480px] rounded-full bg-[#2563EB]/[0.08] dark:bg-[#2563EB]/[0.12] blur-[140px]" />
+        <div className="absolute left-[4%] top-[6%] h-[580px] w-[580px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.09)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(37,99,235,0.14)_0%,transparent_70%)]" />
         {/* Electric Cyan Flare */}
-        <div className="absolute right-[5%] top-[20%] h-[520px] w-[520px] rounded-full bg-cyan-500/[0.08] dark:bg-cyan-500/[0.12] blur-[150px]" />
+        <div className="absolute right-[2%] top-[14%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.09)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(6,182,212,0.14)_0%,transparent_70%)]" />
         {/* Subtle Grid */}
         <div className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04] bg-[linear-gradient(rgba(37,99,235,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.5)_1px,transparent_1px)] bg-[size:60px_60px]" />
         {/* Top Gradient Divider */}

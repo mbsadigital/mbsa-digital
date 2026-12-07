@@ -496,7 +496,6 @@ export default function Skills() {
                       alt={activeSkill.name}
                       width={80}
                       height={80}
-                      loading="eager"
                       className="h-full w-full object-contain"
                     />
                   </motion.div>
@@ -623,7 +622,6 @@ function HexCell({
                 alt={skill.name}
                 width={48}
                 height={48}
-                loading="eager"
                 className="h-full w-full object-contain"
               />
             </div>

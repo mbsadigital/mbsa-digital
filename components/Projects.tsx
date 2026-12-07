@@ -387,7 +387,6 @@ export default function Projects() {
                               alt={project.title}
                               fill
                               sizes="(max-width: 768px) 100vw, 450px"
-                              priority={isFront}
                               className="object-contain transition-transform duration-700 group-hover/img:scale-105"
                             />
                           </div>

@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { SITE_CONFIG, SITE_URL } from "@/lib/seo";
+import faviconMbsa from "./favicon.ico";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -55,6 +56,11 @@ export const metadata: Metadata = {
   publisher: SITE_CONFIG.name,
   alternates: {
     canonical: `${SITE_URL}/`,
+  },
+  icons: {
+    icon: [{ url: faviconMbsa.src, type: "image/png" }],
+    shortcut: [faviconMbsa.src],
+    apple: [{ url: faviconMbsa.src, type: "image/png" }],
   },
   robots: {
     index: true,

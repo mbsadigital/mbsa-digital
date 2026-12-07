@@ -789,7 +789,6 @@ export default function Services() {
                             }`}
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           quality={85}
-                          priority={idx < 3}
                           unoptimized
                         />
 
@@ -804,7 +803,6 @@ export default function Services() {
                             }`}
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           quality={85}
-                          priority={idx < 3}
                           unoptimized
                         />
                       </div>

@@ -21,7 +21,7 @@ const SEARCH_PROOFS = [
     id: "artish-1",
     client: "Artist's Brush",
     market: "UK & International D2C",
-    query: "artish brush oral care uk",
+    query: "the blue egg",
     highlight: "#1 Google Search Rank",
     stat: "+340% Impressions",
     image: "/SearchResult/artishbrushresult.png",
@@ -30,7 +30,7 @@ const SEARCH_PROOFS = [
     id: "drtungs-1",
     client: "Dr. Tung's",
     market: "Holistic Health & Oral Care",
-    query: "dr tungs natural dental products",
+    query: "dr tungs smart floss",
     highlight: "Page 1 Organic SERP",
     stat: "Top 3 Authority",
     image: "/SearchResult/drtungssearchresult.png",
@@ -39,7 +39,7 @@ const SEARCH_PROOFS = [
     id: "harris-1",
     client: "Harris Pharmacy",
     market: "London, UK Healthcare",
-    query: "pharmacy clinic london local search",
+    query: "what can pharmacists prescibe antibiotics for uk",
     highlight: "Google Maps 3-Pack & #1",
     stat: "100% Local Inbound",
     image: "/SearchResult/harrissearchresult.png",
@@ -48,7 +48,7 @@ const SEARCH_PROOFS = [
     id: "maiahb-1",
     client: "Maia Health & Beauty",
     market: "London Medical Aesthetics",
-    query: "skin aesthetics clinic london",
+    query: "stainless steel vs copper tongue scraper uk",
     highlight: "First Page Leadership",
     stat: "+210% Consults",
     image: "/SearchResult/maiahbsearchresult.png",
@@ -57,7 +57,7 @@ const SEARCH_PROOFS = [
     id: "artish-2",
     client: "Artist's Brush",
     market: "E-Commerce Search Growth",
-    query: "best ionic toothbrush reviews",
+    query: "the artists brush boutique london",
     highlight: "Featured Rich Snippet",
     stat: "Zero-Click Visibility",
     image: "/SearchResult/artishbrushresult2.png",
@@ -66,7 +66,7 @@ const SEARCH_PROOFS = [
     id: "drtungs-2",
     client: "Dr. Tung's",
     market: "Organic Category Growth",
-    query: "natural oral health hygiene products",
+    query: "dr tungs smart floss",
     highlight: "High Search Volume SERP",
     stat: "+180% Organic Leads",
     image: "/SearchResult/drtungssearch2.png",
@@ -75,7 +75,7 @@ const SEARCH_PROOFS = [
     id: "harris-2",
     client: "Harris Pharmacy",
     market: "London Local Authority",
-    query: "nhs private pharmacy london clinic",
+    query: "what can pharmacists prescibe antibiotics for uk",
     highlight: "Top Rated London Clinic",
     stat: "Leading SERP Position",
     image: "/SearchResult/harrissearchresult2.png",
@@ -84,7 +84,7 @@ const SEARCH_PROOFS = [
     id: "maiahb-2",
     client: "Maia Health & Beauty",
     market: "Aesthetic Dermatology",
-    query: "dermatology treatments london reviews",
+    query: "stainless steel vs copper tongue scraper uk",
     highlight: "Top Tier SERP Takeover",
     stat: "High-Margin Pipeline",
     image: "/SearchResult/maiahbsearchresult2.png",
@@ -93,7 +93,7 @@ const SEARCH_PROOFS = [
     id: "maiahb-3",
     client: "Maia Health & Beauty",
     market: "Category Dominance",
-    query: "aesthetic skincare treatments uk",
+    query: "stainless steel vs copper tongue scraper uk",
     highlight: "Multiple Page 1 Placements",
     stat: "Dominant Footprint",
     image: "/SearchResult/maiahbsearchresult3.png",
@@ -366,7 +366,6 @@ export default function About() {
                         fill
                         className="object-contain object-top p-1"
                         sizes="(max-width: 768px) 100vw, 460px"
-                        priority={idx === 0}
                       />
                     </div>
 

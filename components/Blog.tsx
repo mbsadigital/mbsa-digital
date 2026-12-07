@@ -177,7 +177,6 @@ export default function Blog() {
                   unoptimized
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-contain p-2 sm:p-4 transition-transform duration-500 group-hover:scale-[1.01]"
-                  priority
                 />
 
                 {/* Badge Overlay */}
@@ -344,7 +343,6 @@ export default function Blog() {
                         unoptimized
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.01]"
-                        priority={idx < 2}
                       />
                     </Link>
 

@@ -1830,7 +1830,7 @@ function ServicesContent() {
                                 className="service-img-light object-contain object-center p-3 transition-transform duration-500 ease-out group-hover:scale-105"
                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 quality={85}
-                                priority={idx < 4}
+                                loading={idx < 4 ? "eager" : "lazy"}
                                 unoptimized
                               />
                               <Image
@@ -1840,7 +1840,7 @@ function ServicesContent() {
                                 className="service-img-dark object-contain object-center p-3 transition-transform duration-500 ease-out group-hover:scale-105"
                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                 quality={85}
-                                priority={idx < 4}
+                                loading={idx < 4 ? "eager" : "lazy"}
                                 unoptimized
                               />
                             </>

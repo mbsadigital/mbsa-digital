@@ -372,7 +372,7 @@ export default function Contact() {
                 </span>
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQGR-soDpAEI6gAAAaJQOL9QKN9ig7Iee_mfx5RqX06c_ceRAb7iza7gYOsFQdAhSHvD1C_gp8R_-GCRQdJnKNfd4-65xAzlggVIVBq4lDxDFJS5u4Sh1HkqSfM0TOYL5NnV-v0=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fmuskan-shekh-a1b7371a0%3Futm_source%3Dshare_via%26utm_content%3Dprofile%26utm_medium%3Dmember_android"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
@@ -382,7 +382,7 @@ export default function Contact() {
                   </a>
 
                   <a
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/mbsadigitalsolutions/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
@@ -391,7 +391,7 @@ export default function Contact() {
                     <InstagramIcon className="w-4 h-4" />
                   </a>
                   <a
-                    href="https://google.com"
+                    href="https://www.google.com/search?hl=en-GB&authuser=0&sxsrf=AKL5yDgthAZqNFI8ySNOet373gqz7nMi0A:1796626951100&kgmid=/g/11p7fbx_9w&q=MBSA+Digital&shem=dlvs1,epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&kgs=9ec2f952007f7e81"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Google"

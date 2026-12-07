@@ -390,7 +390,7 @@ export default function ShowBlog() {
                   unoptimized
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-contain p-2 sm:p-4 transition-transform duration-500 ease-out group-hover:scale-[1.01]"
-                  priority
+                  preload
                 />
 
                 {/* Floating Badges */}
@@ -643,7 +643,7 @@ export default function ShowBlog() {
                         unoptimized
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.01]"
-                        priority={idx < 3}
+                        loading={idx < 3 ? "eager" : "lazy"}
                       />
                     </Link>
 

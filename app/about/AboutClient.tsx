@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ExternalLink,
@@ -30,6 +30,8 @@ import {
   Layers,
   Award,
   Globe2,
+  ZoomIn,
+  X,
 } from "lucide-react";
 
 /* =========================================================
@@ -220,10 +222,59 @@ const JOURNEY_MILESTONES = [
 ];
 
 /* =========================================================
+   CERTIFICATES DATA
+========================================================= */
+
+interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedOn: string;
+  badge: string;
+  image: string;
+  summary: string;
+}
+
+const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "be10x-ai-tools",
+    title: "AI Tools & Claude Workshop",
+    issuer: "be10X",
+    issuedOn: "September 27, 2026",
+    badge: "Verified Credential",
+    image: "/certificate1.png",
+    summary:
+      "Completed hands-on training in AI-assisted data analysis, rapid presentation design, and AI-powered code debugging.",
+  },
+  {
+    id: "be10x-unlocking-claude",
+    title: "Unlocking Claude — Advanced AI Tools",
+    issuer: "be10X",
+    issuedOn: "September 29, 2026",
+    badge: "Advanced Session",
+    image: "/certificate2.png",
+    summary:
+      "Mastered advanced prompting techniques, custom AI workflows and assistants, research synthesis, and task automation with Claude.",
+  },
+];
+
+/* =========================================================
    MAIN ABOUT CLIENT COMPONENT
 ========================================================= */
 
 export default function AboutClient() {
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedCertificate(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCertificate]);
   return (
     <div className="relative min-h-screen bg-white dark:bg-[#0B1220] text-stone-900 dark:text-stone-100 font-[family-name:var(--font-plus-jakarta-sans)] transition-colors duration-500 overflow-hidden">
       {/* Background Ambient Glows & Dot Pattern matching Homepage */}
@@ -617,7 +668,6 @@ export default function AboutClient() {
                       fill
                       className="object-cover object-top hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 256px, 288px"
-                      priority
                     />
                   </div>
                 </div>
@@ -787,9 +837,149 @@ export default function AboutClient() {
           </div>
         </section>
 
+        {/* =========================================================
+            SECTION 7: CERTIFICATES & VERIFIED CREDENTIALS
+        ========================================================= */}
+        <section
+          id="certificates"
+          className="space-y-10 pt-10 sm:pt-14 border-t border-stone-200/80 dark:border-white/10"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-px bg-[#2563EB] dark:bg-[#14B8A6]" />
+                <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#14B8A6]">
+                  CERTIFICATES
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-stone-950 dark:text-white tracking-tight leading-[1.12]">
+                Verified{" "}
+                <span className="text-[#2563EB] dark:text-[#2f97ee]">
+                  Credentials
+                </span>
+              </h2>
+            </div>
 
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {CERTIFICATES.map((cert, idx) => (
+              <motion.article
+                key={cert.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                className="group flex flex-col rounded-2xl overflow-hidden bg-white/90 dark:bg-[#070D1A]/90 border border-stone-200/90 dark:border-white/10 shadow-xs hover:border-[#2563EB]/40 dark:hover:border-blue-500/40 hover:shadow-lg transition-all duration-300"
+              >
+                {/* Certificate Preview Image */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCertificate(cert)}
+                  aria-label={`Preview ${cert.title} certificate`}
+                  className="relative w-full aspect-[16/11] bg-stone-100/80 dark:bg-[#0B1325] border-b border-stone-200/80 dark:border-white/10 overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                >
+                  <Image
+                    src={cert.image}
+                    alt={`${cert.title} certificate awarded to Muskan Shekh by ${cert.issuer}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain p-3 sm:p-4 transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute inset-0 bg-stone-950/0 group-hover:bg-stone-950/15 dark:group-hover:bg-black/30 transition-colors duration-300 flex items-end justify-end p-3">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/95 dark:bg-[#0B1220]/95 text-stone-900 dark:text-white border border-stone-200 dark:border-white/15 shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+                      <ZoomIn className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                      View Full Size
+                    </span>
+                  </div>
+                </button>
+
+                {/* Certificate Details */}
+                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/40 text-[#2563EB] dark:text-[#60A5FA] border border-blue-500/20">
+                        <Award className="w-3 h-3" />
+                        {cert.badge}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-500 dark:text-stone-400">
+                        <Calendar className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#14B8A6]" />
+                        {cert.issuedOn}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-black text-stone-950 dark:text-white">
+                      {cert.title}
+                    </h3>
+
+                    <p className="text-xs font-bold text-stone-700 dark:text-stone-300">
+                      Issued by {cert.issuer}
+                    </p>
+
+                    <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                      {cert.summary}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
 
       </div>
+
+      {/* Fullscreen Certificate Lightbox Modal */}
+      <AnimatePresence>
+        {selectedCertificate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedCertificate(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCertificate.title}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-[#0B1220] border border-stone-200 dark:border-white/15 shadow-2xl overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-stone-200 dark:border-white/10">
+                <div>
+                  <h3 className="text-sm sm:text-base font-black text-stone-950 dark:text-white">
+                    {selectedCertificate.title}
+                  </h3>
+                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                    {selectedCertificate.issuer} • Issued {selectedCertificate.issuedOn}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCertificate(null)}
+                  aria-label="Close certificate preview"
+                  className="p-2 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-white/10 dark:hover:bg-white/20 text-stone-700 dark:text-stone-200 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="relative w-full aspect-[16/11] bg-stone-50 dark:bg-[#070D1A]">
+                <Image
+                  src={selectedCertificate.image}
+                  alt={selectedCertificate.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
+                  className="object-contain p-3 sm:p-5"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

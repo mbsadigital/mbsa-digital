@@ -368,7 +368,7 @@ export const SERVICE_PROOFS: Record<string, ProofSlide[]> = {
   // =========================================================================
   "link-building-digital-pr": [
     {
-      url: "/Analytics/Harris/harrisgsc5.png",
+      url: "/Analytics/Harris/harrisgsc6.png",
       title: "Harris Pharmacy: Authority Surge & Referral Lift",
       tag: "Digital PR Telemetry",
       client: "Harris Pharmacy UK",

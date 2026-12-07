@@ -248,7 +248,7 @@ export default function AllProjectsPage() {
                             fill
                             sizes="(max-width: 1024px) 100vw, 600px"
                             className="object-contain transition-transform duration-700 ease-out group-hover/img:scale-[1.03]"
-                            priority={idx < 2}
+                            loading={idx < 2 ? "eager" : "lazy"}
                           />
                         </div>
 

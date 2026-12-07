@@ -406,7 +406,7 @@ export default function AnalyticsGallery() {
                                 fill
                                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                 className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                                priority={globalIndex < 4}
+                                loading={globalIndex < 4 ? "eager" : "lazy"}
                               />
 
                               {/* Glossy glass reflection glare */}
@@ -466,7 +466,7 @@ export default function AnalyticsGallery() {
                               fill
                               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                               className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                              priority={globalIndex < 4}
+                              loading={globalIndex < 4 ? "eager" : "lazy"}
                             />
                           </div>
 
@@ -512,7 +512,7 @@ export default function AnalyticsGallery() {
                               fill
                               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                               className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
-                              priority={globalIndex < 4}
+                              loading={globalIndex < 4 ? "eager" : "lazy"}
                             />
 
                             {/* Top Overlay Badges */}
@@ -692,7 +692,7 @@ export default function AnalyticsGallery() {
                       fill
                       sizes="(max-width: 768px) 100vw, 600px"
                       className="object-contain object-center"
-                      priority
+                      loading="eager"
                     />
 
                     {/* Glossy glass reflection */}
@@ -727,7 +727,7 @@ export default function AnalyticsGallery() {
                       fill
                       sizes="(max-width: 768px) 100vw, 600px"
                       className="object-contain"
-                      priority
+                      loading="eager"
                     />
                   </div>
                 </div>
@@ -744,7 +744,7 @@ export default function AnalyticsGallery() {
                       fill
                       sizes="100vw"
                       className="object-contain p-2"
-                      priority
+                      loading="eager"
                     />
                   </div>
 

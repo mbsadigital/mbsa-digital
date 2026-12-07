@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -40,6 +41,8 @@ import {
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SERVICES_DATA, SERVICE_CATEGORIES, type ServiceDetail } from "@/lib/servicesData";
+import mbsaLogo from "@/app/Logo.png";
+import mbsaLogoDark from "@/app/Logo-dark.png";
 
 /* ============================================================
    ICON MAP HELPER FOR SERVICES
@@ -537,26 +540,28 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={handleLogoClick}
-            className="group flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0"
+            aria-label="MBSA Digital Solutions Home"
+            className="group flex items-center shrink-0 min-w-0"
           >
             <motion.div
-              whileHover={{ scale: 1.05, rotate: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="relative w-11 h-10 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center font-black text-xs sm:text-sm shadow-md shadow-blue-500/25 border border-blue-400/40 overflow-hidden shrink-0"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="relative inline-flex items-center"
             >
-              <span className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/20 pointer-events-none" />
-              <span className="relative z-10 tracking-tight">MBSA</span>
+              <Image
+                src={mbsaLogo}
+                alt="MBSA Digital Solutions"
+                sizes="200px"
+                className="service-img-light h-8 sm:h-9 md:h-10 w-auto object-contain"
+              />
+              <Image
+                src={mbsaLogoDark}
+                alt="MBSA Digital Solutions"
+                sizes="200px"
+                className="service-img-dark h-8 sm:h-9 md:h-10 w-auto object-contain"
+              />
             </motion.div>
-
-            <div className="flex flex-col text-left min-w-0">
-              <span className="text-xs sm:text-sm md:text-base font-extrabold tracking-tight text-stone-900 dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors leading-tight truncate">
-                MBSA Digital
-              </span>
-              <span className="text-[8px] sm:text-[9.5px] font-mono font-medium text-stone-500 dark:text-stone-400 leading-tight truncate">
-                SEO & AI Search · UK & India
-              </span>
-            </div>
           </Link>
 
           {/* ==================================================

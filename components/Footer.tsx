@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -24,6 +25,8 @@ import {
   Layers,
 } from "lucide-react";
 import { SERVICES_DATA } from "@/lib/servicesData";
+import footerLogo from "@/app/Logo.png";
+import footerLogoDark from "@/app/Logo-dark.png";
 
 /* =========================================================
    DUAL-MARKET FLAG ICONS
@@ -264,18 +267,26 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
             <div>
               {/* Brand Logo & Tagline */}
-              <Link href="/" className="group inline-flex items-center gap-3 mb-4">
-                <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#2563EB] text-white shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform duration-300">
-                  <span className="text-base font-black tracking-tight">MBSA</span>
+              <Link
+                href="/"
+                aria-label="MBSA Digital Solutions Home"
+                className="group inline-flex flex-col items-start mb-4"
+              >
+                <div className="inline-flex items-center group-hover:scale-[1.03] transition-transform duration-300">
+                  <Image
+                    src={footerLogo}
+                    alt="MBSA Digital"
+                    sizes="240px"
+                    className="service-img-light h-10 sm:h-12 w-auto object-contain"
+                  />
+                  <Image
+                    src={footerLogoDark}
+                    alt="MBSA Digital"
+                    sizes="240px"
+                    className="service-img-dark h-10 sm:h-12 w-auto object-contain"
+                  />
                 </div>
-                <div>
-                  <span className="text-lg font-black tracking-tight text-slate-950 dark:text-white block leading-none">
-                    MBSA Digital
-                  </span>
-                  <p className="text-[9.5px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mt-1">
-                    SEO & AI Search · UK & India
-                  </p>
-                </div>
+
               </Link>
 
               <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mb-5">
@@ -303,7 +314,7 @@ export default function Footer() {
               </span>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/muskan-shekh-a1b7371a0?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Connect on LinkedIn"
@@ -313,7 +324,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://instagram.com"
+                  href="https://www.instagram.com/mbsadigitalsolutions?jplx=MXU3a2d5amlhYTc4cg%3D%3D"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow on Instagram"
@@ -323,7 +334,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://google.com"
+                  href="https://share.google/ZSlkW2BE9nfy9sBsn"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Verified Google Profile"
