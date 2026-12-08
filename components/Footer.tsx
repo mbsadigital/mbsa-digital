@@ -508,7 +508,7 @@ export default function Footer() {
                 </div>
                 <a
                   href="mailto:mbsadigitalsolutions@gmail.com"
-                  className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline break-all block"
+                  className="text-xs font-bold text-[#2563EB] dark:text-[#F8FAFC] hover:underline break-all block"
                 >
                   mbsadigitalsolutions@gmail.com
                 </a>
