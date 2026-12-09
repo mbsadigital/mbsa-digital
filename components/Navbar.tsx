@@ -553,12 +553,14 @@ export default function Navbar() {
                 src={mbsaLogo}
                 alt="MBSA Digital Solutions"
                 sizes="200px"
+                loading="eager"
                 className="service-img-light h-8 sm:h-9 md:h-10 w-auto object-contain"
               />
               <Image
                 src={mbsaLogoDark}
                 alt="MBSA Digital Solutions"
                 sizes="200px"
+                loading="eager"
                 className="service-img-dark h-8 sm:h-9 md:h-10 w-auto object-contain"
               />
             </motion.div>

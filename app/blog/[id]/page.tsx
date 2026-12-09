@@ -350,7 +350,7 @@ export default function BlogDetailPage() {
             <div className="flex items-center gap-2 font-sans font-medium text-stone-900 dark:text-stone-100">
               <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#2563EB]/40 shrink-0">
                 <Image
-                  src={blog.author?.avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"}
+                  src={!blog.author?.avatar || blog.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : blog.author.avatar}
                   alt={blog.author?.name || "Author"}
                   fill
                   sizes="32px"
@@ -518,7 +518,7 @@ export default function BlogDetailPage() {
         <div className="mt-12 p-8 rounded-3xl border border-orange-500/25 bg-white/70 dark:bg-[#111B2E]/90 backdrop-blur-xl shadow-xl flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
           <div className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#2563EB] shrink-0 shadow-lg">
             <Image
-              src={blog.author?.avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"}
+              src={!blog.author?.avatar || blog.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : blog.author.avatar}
               alt={blog.author?.name || "Muskan Shekh"}
               fill
               unoptimized

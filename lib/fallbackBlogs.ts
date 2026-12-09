@@ -164,7 +164,7 @@ Worried about your traffic? [Book a free review](/contact) and we'll tell you wh
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: true,
     published: true,
@@ -311,7 +311,7 @@ Want to know where you stand? [Book an AI visibility audit](/contact).`,
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: true,
     published: true,
@@ -454,7 +454,7 @@ Ready to plan your topic clusters? [Talk to our AI search team](/contact).`,
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -601,7 +601,7 @@ Not sure your tracking is right? [Get a free GA4 check](/contact).`,
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -756,7 +756,7 @@ Want to know if ChatGPT recommends your products? [Book a store audit](/contact)
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -892,7 +892,7 @@ Want a second opinion before peak week? [Get a free Shopify SEO review](/contact
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -1038,7 +1038,7 @@ Want more patients to find you? [Talk to our healthcare team](/contact).`,
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -1182,7 +1182,7 @@ Want more patients through the door? [Book a free local visibility check](/conta
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -1319,7 +1319,7 @@ Not sure how your profile compares? [Get a free GBP audit](/contact).`,
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,
@@ -1468,7 +1468,7 @@ Not sure which model fits? [Book a free SEO call](/contact) and we'll give you a
     author: {
       name: "Muskan Shekh",
       role: "SEO and Digital Marketing Specialist",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
+      avatar: "/avatar-mbsa.png"
     },
     featured: false,
     published: true,

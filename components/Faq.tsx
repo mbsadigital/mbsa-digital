@@ -91,7 +91,7 @@ export default function Faq() {
             {/* Avatar Image Display Only */}
             <div className="relative mt-6 sm:mt-8 max-w-sm">
               <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden p-3 sm:p-4">
-                <div className="relative w-full aspect-square rounded-2xl sm:rounded-[24px] overflow-hidden">
+                {/* <div className="relative w-full aspect-square rounded-2xl sm:rounded-[24px] overflow-hidden">
                   <Image
                     src="/image-photo.png"
                     alt="FAQ Avatar"
@@ -100,7 +100,7 @@ export default function Faq() {
                     sizes="(max-width: 640px) 280px, 360px"
                     loading="lazy"
                   />
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

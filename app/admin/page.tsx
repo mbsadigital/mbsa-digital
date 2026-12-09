@@ -48,6 +48,9 @@ import {
   Zap
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import mbsaLogo from "@/app/Logo.png";
+import mbsaLogoDark from "@/app/Logo-dark.png";
+import mbsaAvatar from "@/app/avatar-mbsa.png";
 import { BlogPost, FALLBACK_BLOGS, CATEGORIES, PRESET_COVERS } from "@/lib/fallbackBlogs";
 import {
   fetchBlogs,
@@ -382,43 +385,22 @@ export default function AdminPage() {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start"
             >
-              {/* Brand Logo Row */}
-              <div className="inline-flex items-center gap-3.5 mb-6">
-                <svg
-                  viewBox="0 0 48 48"
-                  className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 drop-shadow-sm"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="mbsaBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                      <stop offset="0%" stopColor="#1D4ED8" />
-                      <stop offset="100%" stopColor="#3B82F6" />
-                    </linearGradient>
-                  </defs>
-                  {/* Rising Chart Arrow */}
-                  <path
-                    d="M6 27 L17 17 L24 22 L38 8 M38 8 H29 M38 8 V17"
-                    fill="none"
-                    stroke="#2563EB"
-                    strokeWidth="4.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  {/* Ascending Bars */}
-                  <rect x="8" y="31" width="6.5" height="11" rx="2" fill="url(#mbsaBarGrad)" opacity="0.7" />
-                  <rect x="17.5" y="26" width="6.5" height="16" rx="2" fill="url(#mbsaBarGrad)" opacity="0.85" />
-                  <rect x="27" y="21" width="6.5" height="21" rx="2" fill="url(#mbsaBarGrad)" />
-                  <rect x="36.5" y="16" width="6.5" height="26" rx="2" fill="#1D4ED8" />
-                </svg>
-
-                <div className="text-left">
-                  <div className="text-2xl sm:text-3xl font-black tracking-tight text-stone-900 dark:text-white leading-none">
-                    MBSA Digital
-                  </div>
-                  <div className="text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mt-1">
-                    Grow Your Business
-                  </div>
-                </div>
+              {/* Brand Logo Row (Light / Dark Mode Adaptive) */}
+              <div className="inline-flex items-center mb-6">
+                <Image
+                  src={mbsaLogo}
+                  alt="MBSA Digital Solutions"
+                  sizes="220px"
+                  loading="eager"
+                  className="service-img-light h-11 sm:h-12 w-auto object-contain"
+                />
+                <Image
+                  src={mbsaLogoDark}
+                  alt="MBSA Digital Solutions"
+                  sizes="220px"
+                  loading="eager"
+                  className="service-img-dark h-11 sm:h-12 w-auto object-contain"
+                />
               </div>
 
               {/* Hero Title */}
@@ -444,24 +426,16 @@ export default function AdminPage() {
                 {/* Card Header */}
                 <div className="text-center mb-8">
                   <div className="inline-flex items-center justify-center gap-3 mb-2">
-                    <svg
-                      viewBox="0 0 36 36"
-                      className="w-8 h-8 shrink-0"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M4 21 L12 13 L18 17 L29 6 M29 6 H22 M29 6 V13"
-                        fill="none"
-                        stroke="#2563EB"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#2563EB]/30 shadow-xs shrink-0">
+                      <Image
+                        src={mbsaAvatar}
+                        alt="MBSA Digital"
+                        fill
+                        sizes="40px"
+                        loading="eager"
+                        className="object-cover"
                       />
-                      <rect x="6" y="24" width="5" height="8" rx="1.5" fill="#3B82F6" opacity="0.75" />
-                      <rect x="13" y="20" width="5" height="12" rx="1.5" fill="#2563EB" />
-                      <rect x="20" y="16" width="5" height="16" rx="1.5" fill="#1D4ED8" />
-                      <rect x="27" y="12" width="5" height="20" rx="1.5" fill="#1E40AF" />
-                    </svg>
+                    </div>
                     <h2 className="text-2xl sm:text-[28px] font-black tracking-tight text-stone-900 dark:text-white">
                       Login
                     </h2>
@@ -561,37 +535,34 @@ export default function AdminPage() {
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-[#0F1B33] text-white border-r border-white/10 p-4 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-white dark:bg-[#0F1B33] text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 p-4 flex flex-col justify-between transition-all duration-300 ease-in-out ${
           mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         <div className="overflow-y-auto pr-0.5 space-y-5">
-          {/* Sidebar Brand Logo */}
-          <div className="flex items-center justify-between px-2 pt-1 pb-3 border-b border-white/10">
-            <Link href="/" className="flex items-center gap-2.5">
-              <svg viewBox="0 0 48 48" className="w-8 h-8 shrink-0" aria-hidden="true">
-                <path
-                  d="M6 27 L17 17 L24 22 L38 8 M38 8 H29 M38 8 V17"
-                  fill="none"
-                  stroke="#38BDF8"
-                  strokeWidth="4.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect x="8" y="31" width="6.5" height="11" rx="2" fill="#60A5FA" opacity="0.75" />
-                <rect x="17.5" y="26" width="6.5" height="16" rx="2" fill="#3B82F6" />
-                <rect x="27" y="21" width="6.5" height="21" rx="2" fill="#2563EB" />
-                <rect x="36.5" y="16" width="6.5" height="26" rx="2" fill="#38BDF8" />
-              </svg>
-              <span className="text-base font-black tracking-tight text-white">
-                MBSA Digital
-              </span>
+          {/* Sidebar Brand Logo (Light / Dark Mode Adaptive) */}
+          <div className="flex items-center justify-between px-2 pt-1 pb-3 border-b border-slate-200 dark:border-white/10">
+            <Link href="/" className="flex items-center">
+              <Image
+                src={mbsaLogo}
+                alt="MBSA Digital Solutions"
+                sizes="180px"
+                loading="eager"
+                className="service-img-light h-8 w-auto object-contain"
+              />
+              <Image
+                src={mbsaLogoDark}
+                alt="MBSA Digital Solutions"
+                sizes="180px"
+                loading="eager"
+                className="service-img-dark h-8 w-auto object-contain"
+              />
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-slate-300 lg:hidden"
+              className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 lg:hidden"
             >
               <X className="w-5 h-5" />
             </button>
@@ -619,7 +590,7 @@ export default function AdminPage() {
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
                     isActive
                       ? "bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30"
-                      : "text-slate-300 hover:bg-white/[0.07] hover:text-white"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -629,7 +600,9 @@ export default function AdminPage() {
                   {item.badge && (
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isActive ? "bg-white/20 text-white" : "bg-white/10 text-slate-300"
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300"
                       }`}
                     >
                       {item.badge}
@@ -641,13 +614,13 @@ export default function AdminPage() {
 
             <Link
               href="/blog/create"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-300 hover:bg-white/[0.07] hover:text-white transition-all cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
             >
               <span className="flex items-center gap-3">
-                <PlusCircle className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                <PlusCircle className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0" />
                 <span>Create Article</span>
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2563EB]/30 text-[#60A5FA]">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#2563EB]/10 dark:bg-[#2563EB]/30 text-[#2563EB] dark:text-[#60A5FA]">
                 New
               </span>
             </Link>
@@ -655,7 +628,7 @@ export default function AdminPage() {
             <Link
               href="/"
               target="_blank"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-300 hover:bg-white/[0.07] hover:text-white transition-all cursor-pointer"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer"
             >
               <span className="flex items-center gap-3">
                 <Globe className="w-4 h-4 shrink-0" />
@@ -667,13 +640,13 @@ export default function AdminPage() {
         </div>
 
         {/* Bottom Sidebar Card + Theme/Sign Out */}
-        <div className="space-y-3 pt-3 border-t border-white/10">
-          <div className="rounded-2xl bg-[#162646] border border-white/10 p-4 text-center">
-            <div className="w-10 h-10 rounded-xl bg-[#2563EB]/25 text-[#38BDF8] flex items-center justify-center mx-auto mb-2.5">
+        <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-white/10">
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#162646] border border-slate-200 dark:border-white/10 p-4 text-center">
+            <div className="w-10 h-10 rounded-xl bg-[#2563EB]/10 dark:bg-[#2563EB]/25 text-[#2563EB] dark:text-[#38BDF8] flex items-center justify-center mx-auto mb-2.5">
               <Rocket className="w-5 h-5" />
             </div>
-            <p className="text-xs font-bold text-white">Editorial Studio</p>
-            <p className="text-[11px] text-slate-400 mt-0.5 mb-3">
+            <p className="text-xs font-bold text-slate-900 dark:text-white">Editorial Studio</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 mb-3">
               Publish SEO &amp; AI Search blogs
             </p>
             <Link
@@ -689,7 +662,7 @@ export default function AdminPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="flex-1 py-2 px-3 rounded-xl bg-red-500/15 hover:bg-red-600 border border-red-500/25 hover:border-red-600 text-red-300 hover:text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              className="flex-1 py-2 px-3 rounded-xl bg-red-500/10 dark:bg-red-500/15 hover:bg-red-600 border border-red-500/25 hover:border-red-600 text-red-600 dark:text-red-300 hover:text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
               title="Log out of admin dashboard"
             >
               <LogOut className="w-3.5 h-3.5" />
@@ -740,6 +713,7 @@ export default function AdminPage() {
 
             {/* Right Controls */}
             <div className="flex items-center gap-3">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={loadBlogs}
@@ -763,8 +737,14 @@ export default function AdminPage() {
 
               {/* Profile Chip */}
               <div className="flex items-center gap-2.5 pl-2 border-l border-stone-200 dark:border-white/10">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
-                  MB
+                <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#2563EB]/35 shadow-sm shrink-0">
+                  <Image
+                    src={mbsaAvatar}
+                    alt="MBSA Admin"
+                    fill
+                    sizes="36px"
+                    className="object-cover"
+                  />
                 </div>
                 <div className="hidden sm:block text-left leading-tight">
                   <div className="text-xs font-bold text-stone-900 dark:text-white">

@@ -1102,7 +1102,7 @@ export default function AboutClient() {
                 />
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100 dark:bg-[#070D1A] border border-stone-200 dark:border-white/15 shadow-2xl shadow-blue-900/10">
                   <Image
-                    src="/muskan-portrait.jpg"
+                    src="/mbsaprofile1.jpg"
                     alt="Muskan Shekh - Founder, MBSA Digital"
                     fill
                     sizes="(max-width: 768px) 100vw, 400px"

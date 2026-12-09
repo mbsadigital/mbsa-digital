@@ -453,7 +453,7 @@ export default function ShowBlog() {
                   <div className="flex items-center gap-3">
                     <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#2563EB]/40 shrink-0">
                       <Image
-                        src={featuredArticle.author?.avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"}
+                        src={!featuredArticle.author?.avatar || featuredArticle.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : featuredArticle.author.avatar}
                         alt={featuredArticle.author?.name || "Author"}
                         fill
                         sizes="36px"
@@ -705,7 +705,7 @@ export default function ShowBlog() {
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-[#2563EB]/30 shrink-0">
                       <Image
-                        src={article.author?.avatar || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"}
+                        src={!article.author?.avatar || article.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : article.author.avatar}
                         alt={article.author?.name || "Author"}
                         fill
                         sizes="32px"

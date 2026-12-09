@@ -122,9 +122,7 @@ function CreateBlogContent() {
   // Author details
   const [authorName, setAuthorName] = useState("Muskan Shekh");
   const [authorRole, setAuthorRole] = useState("Digital Marketing & SEO Specialist");
-  const [authorAvatar, setAuthorAvatar] = useState(
-    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80"
-  );
+  const [authorAvatar, setAuthorAvatar] = useState("/avatar-mbsa.png");
 
   // UI state
   const [tagInput, setTagInput] = useState("");

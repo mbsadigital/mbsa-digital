@@ -240,7 +240,7 @@ export default function Blog() {
                   <div className="flex items-center gap-3">
                     <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#2563EB]/40">
                       <Image
-                        src={featuredArticle.author?.avatar || PRESET_COVERS[0].url}
+                        src={!featuredArticle.author?.avatar || featuredArticle.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : featuredArticle.author.avatar}
                         alt={featuredArticle.author?.name || "Author"}
                         fill
                         sizes="32px"
@@ -425,7 +425,7 @@ export default function Blog() {
                   <div className="flex items-center gap-2">
                     <div className="relative w-6 h-6 rounded-full overflow-hidden border border-[#2563EB]/30 shrink-0">
                       <Image
-                        src={article.author?.avatar || PRESET_COVERS[0].url}
+                        src={!article.author?.avatar || article.author.avatar.includes("photo-1573496359142-b8d87734a5a2") ? "/avatar-mbsa.png" : article.author.avatar}
                         alt={article.author?.name || "Author"}
                         fill
                         sizes="24px"
