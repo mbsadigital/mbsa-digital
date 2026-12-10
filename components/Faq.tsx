@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, X } from "lucide-react";
+import { Plus, X, ArrowRight } from "lucide-react";
 
 interface FAQItem {
   id: string;
   question: string;
   answer: string;
+  linkHref?: string;
+  linkLabel?: string;
 }
 
 const FAQ_LIST: FAQItem[] = [
@@ -28,7 +30,9 @@ const FAQ_LIST: FAQItem[] = [
     id: "aeo-geo-need",
     question: "What are AEO and GEO, and do I need them?",
     answer:
-      "Answer engine optimisation (AEO) and generative engine optimisation (GEO) are about making your content clear, accurate and well structured so that search features and AI assistants can understand it and, potentially, cite it. They build on good SEO rather than replacing it. No one can guarantee inclusion in AI answers, but clear, evidence-backed content improves your chances. Read about our AEO and GEO service.",
+      "Answer engine optimisation (AEO) and generative engine optimisation (GEO) are about making your content clear, accurate and well structured so that search features and AI assistants can understand it and, potentially, cite it. They build on good SEO rather than replacing it. No one can guarantee inclusion in AI answers, but clear, evidence-backed content improves your chances.",
+    linkHref: "/services/aeo-geo-ai-search",
+    linkLabel: "Read about our AEO and GEO service",
   },
   {
     id: "target-markets",
@@ -40,7 +44,9 @@ const FAQ_LIST: FAQItem[] = [
     id: "website-builds",
     question: "Can you build or fix my website as well?",
     answer:
-      "Yes. We design and develop WordPress, WooCommerce and Shopify websites, and we can improve an existing site’s speed, structure and conversion paths without a full rebuild. See website design and development.",
+      "Yes. We design and develop WordPress, WooCommerce and Shopify websites, and we can improve an existing site’s speed, structure and conversion paths without a full rebuild.",
+    linkHref: "/services/website-design-development",
+    linkLabel: "See website design and development",
   },
   {
     id: "getting-started",
@@ -80,29 +86,23 @@ export default function Faq() {
               </span>
             </div>
             {/* Main Section Heading with Enhanced Size */}
-            <h2 className="text-3xl sm:text-5xl lg:text-5xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.12] mb-8 sm:mb-10">
+            <h2 className="text-3xl sm:text-5xl lg:text-5xl font-black tracking-tight text-stone-900 dark:text-white leading-[1.12] mb-4 sm:mb-5">
               Questions People
               <br />
               <span className="text-[#2563EB] dark:text-[#2f97ee]">
                 Ask Us
               </span>
             </h2>
-
-            {/* Avatar Image Display Only */}
-            <div className="relative mt-6 sm:mt-8 max-w-sm">
-              <div className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden p-3 sm:p-4">
-                {/* <div className="relative w-full aspect-square rounded-2xl sm:rounded-[24px] overflow-hidden">
-                  <Image
-                    src="/image-photo.png"
-                    alt="FAQ Avatar"
-                    fill
-                    className="object-cover object-top hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 640px) 280px, 360px"
-                    loading="lazy"
-                  />
-                </div> */}
-              </div>
-            </div>
+            <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-md mb-6 sm:mb-8">
+              Clear, honest answers on SEO timelines, AI search visibility, website builds, and how we work with teams across the UK and India.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-[#2563EB]/25 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <span>Ask a Question</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
           {/* ========================================================
@@ -149,6 +149,17 @@ export default function Faq() {
                       >
                         <p className="mt-3.5 text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed font-normal">
                           {faq.answer}
+                          {faq.linkHref && faq.linkLabel && (
+                            <>
+                              {" "}
+                              <Link
+                                href={faq.linkHref}
+                                className="font-semibold text-[#2563EB] dark:text-[#60A5FA] underline underline-offset-4 hover:text-[#1D4ED8] dark:hover:text-[#93C5FD]"
+                              >
+                                {faq.linkLabel}.
+                              </Link>
+                            </>
+                          )}
                         </p>
                       </motion.div>
                     )}

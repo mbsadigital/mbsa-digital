@@ -1,5 +1,31 @@
 [
   {
+    "id": "inq_1796888523312",
+    "timestamp": "2026-12-10T07:42:03.312Z",
+    "name": "Aadi De",
+    "email": "aadil14@gmail.com",
+    "phone": "919313053792",
+    "company": "Not provided",
+    "website": "Not provided",
+    "helpWith": "Free search & website audit",
+    "service": "SEO Services",
+    "budget": "Prefer not to say",
+    "message": "example"
+  },
+  {
+    "id": "inq_1796888316540",
+    "timestamp": "2026-12-10T07:38:36.540Z",
+    "name": "Aadi De",
+    "email": "aadil14@gmail.com",
+    "phone": "919313053792",
+    "company": "Demo",
+    "website": "Not provided",
+    "helpWith": "Paid Media & PPC (Google & Meta Ads)",
+    "service": "Technical SEO & AI Search (AEO/GEO)",
+    "budget": "£1,000 – £3,000 / $1,200 – $3,800",
+    "message": "example demo test"
+  },
+  {
     "id": "inq_1795592639459",
     "timestamp": "2026-11-25T07:43:59.459Z",
     "name": "aadil",

@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, Globe, Send, AlertCircle, Loader2, Mail, Phone, ChevronDown, Search, Check, X } from "lucide-react";
+import { CheckCircle2, Globe, Send, AlertCircle, Loader2, Mail, Phone, ChevronDown, Search, Check, X, ShieldCheck } from "lucide-react";
 import { SERVICES_DATA } from "@/lib/servicesData";
+import VisualCaptcha, { generateCaptchaCode } from "@/components/VisualCaptcha";
+import { executeRecaptchaV3, loadRecaptchaScript } from "@/lib/recaptcha";
 
 interface ServiceOption {
   id: string;
@@ -102,6 +104,9 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [rememberMe, setRememberMe] = useState(false);
+  const [captchaCode, setCaptchaCode] = useState("");
+  const [captchaInput, setCaptchaInput] = useState("");
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
 
   const [formState, setFormState] = useState({
     name: "",
@@ -115,20 +120,14 @@ export default function Contact() {
   const [isServiceOpen, setIsServiceOpen] = useState(false);
   const serviceDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Load remembered contact details on mount
+  // Clear any previously saved contact details on mount so refresh always shows an empty form
   useEffect(() => {
+    setCaptchaCode(generateCaptchaCode(4));
+    loadRecaptchaScript().catch(() => {
+      // ignore preload errors; execution handles retries
+    });
     try {
-      const saved = localStorage.getItem("mbsa_contact_remember");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setFormState((prev) => ({
-          ...prev,
-          name: parsed.name || prev.name,
-          email: parsed.email || prev.email,
-          phone: parsed.phone || prev.phone,
-        }));
-        setRememberMe(true);
-      }
+      localStorage.removeItem("mbsa_contact_remember");
     } catch {
       // storage unavailable
     }
@@ -172,21 +171,38 @@ export default function Contact() {
     setServiceSearchQuery("");
   };
 
-  // Fast auto-return to form after showing success message
+  // Fast auto-return to a fresh form 2 seconds after showing success message
   useEffect(() => {
     if (!submitted) return;
 
     const timer = setTimeout(() => {
       setSubmitted(false);
       setErrorMessage(null);
-    }, 2800);
+      setCaptchaCode(generateCaptchaCode(4));
+      setCaptchaInput("");
+      setCaptchaError(null);
+    }, 2000);
 
     return () => clearTimeout(timer);
   }, [submitted]);
 
+  const refreshCaptcha = () => {
+    setCaptchaCode(generateCaptchaCode(4));
+    setCaptchaInput("");
+    setCaptchaError(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
+
+    if (!captchaInput.trim() || captchaInput.trim() !== captchaCode) {
+      setCaptchaError("Incorrect captcha. Please try again.");
+      setCaptchaCode(generateCaptchaCode(4));
+      setCaptchaInput("");
+      return;
+    }
+    setCaptchaError(null);
 
     setLoading(true);
     setErrorMessage(null);
@@ -200,6 +216,8 @@ export default function Contact() {
     };
 
     try {
+      const recaptchaToken = await executeRecaptchaV3("contact_form");
+
       // 1. Primary: Next.js internal API route that forwards to mbsadigitalsolutions@gmail.com
       let isSuccess = false;
       try {
@@ -208,15 +226,23 @@ export default function Contact() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, recaptchaToken }),
         });
 
         const data = await res.json().catch(() => null);
 
         if (res.ok && data?.success) {
           isSuccess = true;
+        } else if (res.status === 400 || res.status === 403) {
+          throw new Error(data?.error || "Security verification failed. Please try again.");
         }
       } catch (internalErr) {
+        if (
+          internalErr instanceof Error &&
+          (internalErr.message.includes("reCAPTCHA") || internalErr.message.includes("Security"))
+        ) {
+          throw internalErr;
+        }
         console.warn("Direct /api/contact route call failed, attempting fallback:", internalErr);
       }
 
@@ -248,33 +274,18 @@ export default function Contact() {
         }
       }
 
-      // Persist or clear remembered details based on user preference
-      if (rememberMe) {
-        try {
-          localStorage.setItem(
-            "mbsa_contact_remember",
-            JSON.stringify({
-              name: formState.name.trim(),
-              email: formState.email.trim(),
-              phone: formState.phone.trim(),
-            })
-          );
-        } catch {
-          // ignore storage error
-        }
-      } else {
-        try {
-          localStorage.removeItem("mbsa_contact_remember");
-        } catch {
-          // ignore storage error
-        }
+      // Always reset to an empty fresh form
+      try {
+        localStorage.removeItem("mbsa_contact_remember");
+      } catch {
+        // ignore storage error
       }
 
       setSubmitted(true);
       setFormState({
-        name: rememberMe ? formState.name : "",
-        email: rememberMe ? formState.email : "",
-        phone: rememberMe ? formState.phone : "",
+        name: "",
+        email: "",
+        phone: "",
         service: "",
         message: "",
       });
@@ -470,6 +481,7 @@ export default function Contact() {
                   ) : (
                     <form
                       key="form"
+                      autoComplete="off"
                       onSubmit={handleSubmit}
                       className="space-y-4 sm:space-y-5"
                     >
@@ -733,6 +745,20 @@ export default function Contact() {
                         </div>
                       </div>
 
+                      {/* Visual Captcha Verification */}
+                      <div className="pt-1">
+                        <VisualCaptcha
+                          code={captchaCode}
+                          value={captchaInput}
+                          onChange={(val) => {
+                            setCaptchaInput(val);
+                            if (captchaError) setCaptchaError(null);
+                          }}
+                          onRefresh={refreshCaptcha}
+                          error={captchaError}
+                        />
+                      </div>
+
                       {/* Submit Button in #2563EB with hover animations */}
                       <motion.button
                         type="submit"
@@ -776,6 +802,30 @@ export default function Contact() {
                           </>
                         )}
                       </motion.button>
+
+                      <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 text-center">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
+                        <span>
+                          Protected by reCAPTCHA v3 ·{" "}
+                          <a
+                            href="https://policies.google.com/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[#2563EB]"
+                          >
+                            Privacy
+                          </a>{" "}
+                          &amp;{" "}
+                          <a
+                            href="https://policies.google.com/terms"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[#2563EB]"
+                          >
+                            Terms
+                          </a>
+                        </span>
+                      </p>
                     </form>
                   )}
                 </AnimatePresence>

@@ -1383,11 +1383,11 @@ export default function AboutClient() {
             {/* Career Journey — 6-Node Alternating Semi-Circle Wave */}
             <div>
               <div className="flex items-center justify-between gap-3 pb-3.5 mb-8 border-b-2 border-[#14B8A6]">
-                <h3 className="flex items-center gap-2.5 text-base font-extrabold text-[#0F766E] dark:text-[#14B8A6]">
+                <h3 className="flex items-center gap-2.5 text-lg sm:text-xl font-extrabold text-[#0F766E] dark:text-[#14B8A6]">
                   <Briefcase className="w-5 h-5" />
                   <span>Career journey</span>
                 </h3>
-                <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <span className="w-2 h-2 rounded-full bg-[#06D6F2] animate-pulse" />
                   <span>01 → 06 Interactive Path</span>
                 </span>
@@ -1418,13 +1418,13 @@ export default function AboutClient() {
                           onClick={() => setOpenCareerIndex(stageIdx)}
                           className="group text-center px-1.5 cursor-pointer focus-visible:outline-none"
                         >
-                          <span className={`block text-base font-black tracking-tight transition-colors ${isActive ? accentText : "text-[#0B1220] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8]"}`}>
+                          <span className={`block text-xl font-black tracking-tight transition-colors ${isActive ? accentText : "text-[#0B1220] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8]"}`}>
                             {stage.num.padStart(2, "0")}
                           </span>
-                          <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <span className="mt-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             {stage.tag}
                           </span>
-                          <p className="mt-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 leading-snug line-clamp-3">
+                          <p className="mt-1.5 text-sm font-bold text-slate-700 dark:text-slate-200 leading-snug line-clamp-3">
                             {stage.title}
                           </p>
                         </button>
@@ -1519,13 +1519,13 @@ export default function AboutClient() {
                           onClick={() => setOpenCareerIndex(stageIdx)}
                           className="group text-center px-1.5 cursor-pointer focus-visible:outline-none"
                         >
-                          <span className={`block text-base font-black tracking-tight transition-colors ${isActive ? accentText : "text-[#0B1220] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8]"}`}>
+                          <span className={`block text-xl font-black tracking-tight transition-colors ${isActive ? accentText : "text-[#0B1220] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#38BDF8]"}`}>
                             {stage.num.padStart(2, "0")}
                           </span>
-                          <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <span className="mt-1 block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             {stage.tag}
                           </span>
-                          <p className="mt-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 leading-snug line-clamp-3">
+                          <p className="mt-1.5 text-sm font-bold text-slate-700 dark:text-slate-200 leading-snug line-clamp-3">
                             {stage.title}
                           </p>
                         </button>
@@ -1565,14 +1565,14 @@ export default function AboutClient() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-black text-[#0B1220] dark:text-white">
+                          <span className="text-base font-black text-[#0B1220] dark:text-white">
                             {stage.num.padStart(2, "0")}
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             {stage.tag}
                           </span>
                         </div>
-                        <p className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                        <p className="mt-1 text-base font-bold text-slate-800 dark:text-slate-100 leading-snug">
                           {stage.title}
                         </p>
                       </div>
@@ -1609,12 +1609,12 @@ export default function AboutClient() {
                           <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-[#06D6F2] via-[#4F6BFF] to-[#8B5CF6] text-white text-xs font-black shadow-xs">
                             {activeStage.num.padStart(2, "0")}
                           </span>
-                          <h4 className="text-sm sm:text-base font-extrabold text-[#0B1220] dark:text-white">
+                          <h4 className="text-base sm:text-lg font-extrabold text-[#0B1220] dark:text-white">
                             {activeStage.title}
                           </h4>
                         </div>
                         <span
-                          className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md ${activeStage.isNow
+                          className={`text-xs font-bold px-2.5 py-0.5 rounded-md ${activeStage.isNow
                             ? "bg-teal-50 dark:bg-teal-950/60 text-[#0F766E] dark:text-[#14B8A6] border border-teal-500/25"
                             : "bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] border border-blue-500/20"
                             }`}
@@ -1622,7 +1622,7 @@ export default function AboutClient() {
                           {activeStage.tag}
                         </span>
                       </div>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                         {activeStage.body}{" "}
                         {activeStage.hasServicesLink && (
                           <Link

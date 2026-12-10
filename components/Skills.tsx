@@ -286,7 +286,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
 
           {/* 1. LEFT SIDE: Title & Status */}
-          <div className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left">
+          <div className="flex flex-col items-start text-left lg:col-span-4">
             <motion.div variants={leftItemVariants} className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#2563EB] dark:bg-[#14B8A6]" />
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#2563EB] dark:text-[#14B8A6]">

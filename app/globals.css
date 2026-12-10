@@ -468,16 +468,22 @@ canvas {
    - touch-action: manipulation eliminates 300ms mobile tap delay for superior INP
    - content-visibility defers layout & paint of off-screen DOM nodes
 ============================================================ */
+html {
+  overflow-x: clip;
+}
+
 button,
 a,
 input,
 select,
 textarea,
-[role="button"] {
+[role="button"],
+[role="tab"] {
   touch-action: manipulation;
 }
 
 .perf-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 650px;
+  contain: layout style;
 }

@@ -15,6 +15,8 @@ import {
   ShieldCheck,
   Check,
 } from "lucide-react";
+import VisualCaptcha, { generateCaptchaCode } from "@/components/VisualCaptcha";
+import { executeRecaptchaV3, loadRecaptchaScript } from "@/lib/recaptcha";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -31,30 +33,57 @@ export default function ContactPage() {
 
   const [agreedToPolicy, setAgreedToPolicy] = useState(true);
   const [rememberMe, setRememberMe] = useState(false);
+  const [captchaCode, setCaptchaCode] = useState("");
+  const [captchaInput, setCaptchaInput] = useState("");
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Load remembered contact details on mount
+  // Clear any previously saved contact details on mount so refresh always shows an empty form
   useEffect(() => {
+    setCaptchaCode(generateCaptchaCode(4));
+    loadRecaptchaScript().catch(() => {
+      // ignore preload errors; execution handles retries
+    });
     try {
-      const saved = localStorage.getItem("mbsa_contact_remember");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setFormData((prev) => ({
-          ...prev,
-          name: parsed.name || prev.name,
-          email: parsed.email || prev.email,
-          phone: parsed.phone || prev.phone,
-          company: parsed.company || prev.company,
-          website: parsed.website || prev.website,
-        }));
-        setRememberMe(true);
-      }
+      localStorage.removeItem("mbsa_contact_remember");
     } catch {
       // storage unavailable
     }
   }, []);
+
+  // Auto-return to a fresh empty form 2 seconds after successful submission
+  useEffect(() => {
+    if (!submitted) return;
+
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+      setErrorMessage(null);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        website: "",
+        helpWith: "Free search & website audit",
+        service: "Not sure yet, please advise",
+        budget: "Prefer not to say",
+        message: "",
+      });
+      setCaptchaCode(generateCaptchaCode(4));
+      setCaptchaInput("");
+      setCaptchaError(null);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [submitted]);
+
+  const refreshCaptcha = () => {
+    setCaptchaCode(generateCaptchaCode(4));
+    setCaptchaInput("");
+    setCaptchaError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,41 +99,34 @@ export default function ContactPage() {
       return;
     }
 
+    if (!captchaInput.trim() || captchaInput.trim() !== captchaCode) {
+      setCaptchaError("Incorrect captcha. Please try again.");
+      setCaptchaCode(generateCaptchaCode(4));
+      setCaptchaInput("");
+      return;
+    }
+    setCaptchaError(null);
+
     setLoading(true);
 
     try {
+      const recaptchaToken = await executeRecaptchaV3("contact_page_form");
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptchaToken }),
       });
 
       const result = await response.json().catch(() => null);
 
       if (response.ok && (result?.success || result?.needsActivation)) {
-        if (rememberMe) {
-          try {
-            localStorage.setItem(
-              "mbsa_contact_remember",
-              JSON.stringify({
-                name: formData.name.trim(),
-                email: formData.email.trim(),
-                phone: formData.phone.trim(),
-                company: formData.company.trim(),
-                website: formData.website.trim(),
-              })
-            );
-          } catch {
-            // ignore storage error
-          }
-        } else {
-          try {
-            localStorage.removeItem("mbsa_contact_remember");
-          } catch {
-            // ignore storage error
-          }
+        try {
+          localStorage.removeItem("mbsa_contact_remember");
+        } catch {
+          // ignore storage error
         }
         setSubmitted(true);
       } else {
@@ -234,7 +256,7 @@ export default function ContactPage() {
                   </button>
                 </motion.div>
               ) : (
-                <form key="contact-form" onSubmit={handleSubmit} className="space-y-6">
+                <form key="contact-form" autoComplete="off" onSubmit={handleSubmit} className="space-y-6">
                   {/* Error Notification Alert */}
                   {errorMessage && (
                     <motion.div
@@ -467,6 +489,20 @@ export default function ContactPage() {
                     </label>
                   </div>
 
+                  {/* Visual Captcha Verification */}
+                  <div className="pt-1">
+                    <VisualCaptcha
+                      code={captchaCode}
+                      value={captchaInput}
+                      onChange={(val) => {
+                        setCaptchaInput(val);
+                        if (captchaError) setCaptchaError(null);
+                      }}
+                      onRefresh={refreshCaptcha}
+                      error={captchaError}
+                    />
+                  </div>
+
                   {/* Row 9: Submit Button in Brand Style */}
                   <div className="pt-2">
                     <button
@@ -520,9 +556,34 @@ export default function ContactPage() {
                   </div>
 
                   {/* Row 9: Note under button */}
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed pt-2">
-                    Fields marked * are required. Your details are confidential and never shared with third parties.
-                  </p>
+                  <div className="space-y-1.5 pt-2">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                      Fields marked * are required. Your details are confidential and never shared with third parties.
+                    </p>
+                    <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
+                      <span>
+                        Protected by reCAPTCHA v3 ·{" "}
+                        <a
+                          href="https://policies.google.com/privacy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-[#2563EB]"
+                        >
+                          Privacy
+                        </a>{" "}
+                        &amp;{" "}
+                        <a
+                          href="https://policies.google.com/terms"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline hover:text-[#2563EB]"
+                        >
+                          Terms
+                        </a>
+                      </span>
+                    </p>
+                  </div>
                 </form>
               )}
             </AnimatePresence>

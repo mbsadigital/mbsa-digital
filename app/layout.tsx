@@ -7,7 +7,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { SITE_CONFIG, SITE_URL } from "@/lib/seo";
-import faviconMbsa from "./favicon.ico";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -58,9 +57,12 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/`,
   },
   icons: {
-    icon: [{ url: faviconMbsa.src, type: "image/png" }],
-    shortcut: [faviconMbsa.src],
-    apple: [{ url: faviconMbsa.src, type: "image/png" }],
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon.png?v=2", type: "image/png", sizes: "256x256" },
+    ],
+    shortcut: ["/favicon.ico?v=2"],
+    apple: [{ url: "/apple-touch-icon.png?v=2", type: "image/png", sizes: "256x256" }],
   },
   robots: {
     index: true,
@@ -199,7 +201,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased font-sans flex flex-col w-full overflow-x-hidden max-w-full"
+        className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased font-sans flex flex-col w-full overflow-x-clip max-w-full"
       >
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>

@@ -40,7 +40,31 @@ export async function POST(req: Request) {
       helpWith,
       service,
       budget,
+      recaptchaToken,
     } = body;
+
+    // 0. Verify Google reCAPTCHA v3 token when provided and RECAPTCHA_SECRET_KEY is configured
+    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+    if (recaptchaSecret && recaptchaToken && typeof recaptchaToken === "string") {
+      const verifyParams = new URLSearchParams({
+        secret: recaptchaSecret,
+        response: recaptchaToken,
+      });
+
+      const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: verifyParams.toString(),
+      });
+
+      const verifyData = await verifyRes.json().catch(() => null);
+      if (!verifyRes.ok || !verifyData?.success || (typeof verifyData.score === "number" && verifyData.score < 0.5)) {
+        return NextResponse.json(
+          { success: false, error: "Security check failed (reCAPTCHA v3). Please try again." },
+          { status: 403 }
+        );
+      }
+    }
 
     if (!name || !email || !message) {
       return NextResponse.json(
