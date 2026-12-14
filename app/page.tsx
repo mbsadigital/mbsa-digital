@@ -3,23 +3,25 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import Banner from "@/components/Banner";
 import {
+  LazySection,
   RevealSection,
   ScrollProgressBar,
   ScrollToTopButton,
+  SectionLoader,
 } from "@/components/HomeChrome";
 import { getHomeGraphJsonLd } from "@/lib/seo";
 
-// Code-split below-the-fold sections to maximize LCP and minimize initial JS execution
-const Industries = dynamic(() => import("@/components/Industries"));
-const Services = dynamic(() => import("@/components/Services"));
-const Projects = dynamic(() => import("@/components/Projects"));
-const Gsc = dynamic(() => import("@/components/Gsc"));
-const About = dynamic(() => import("@/components/About"));
-const Skills = dynamic(() => import("@/components/Skills"));
-const Testimonials = dynamic(() => import("@/components/Testimonials"));
-const Blog = dynamic(() => import("@/components/Blog"));
-const Faq = dynamic(() => import("@/components/Faq"));
-const Contact = dynamic(() => import("@/components/Contact"));
+// Code-split below-the-fold sections with lightweight lazy loaders
+const Industries = dynamic(() => import("@/components/Industries"), { loading: () => <SectionLoader minHeight={480} /> });
+const Services = dynamic(() => import("@/components/Services"), { loading: () => <SectionLoader minHeight={520} /> });
+const Projects = dynamic(() => import("@/components/Projects"), { loading: () => <SectionLoader minHeight={520} /> });
+const Gsc = dynamic(() => import("@/components/Gsc"), { loading: () => <SectionLoader minHeight={520} /> });
+const About = dynamic(() => import("@/components/About"), { loading: () => <SectionLoader minHeight={480} /> });
+const Skills = dynamic(() => import("@/components/Skills"), { loading: () => <SectionLoader minHeight={480} /> });
+const Testimonials = dynamic(() => import("@/components/Testimonials"), { loading: () => <SectionLoader minHeight={440} /> });
+const Blog = dynamic(() => import("@/components/Blog"), { loading: () => <SectionLoader minHeight={480} /> });
+const Faq = dynamic(() => import("@/components/Faq"), { loading: () => <SectionLoader minHeight={420} /> });
+const Contact = dynamic(() => import("@/components/Contact"), { loading: () => <SectionLoader minHeight={520} /> });
 
 export default function Home() {
   const homeGraphJsonLd = getHomeGraphJsonLd();
@@ -47,49 +49,67 @@ export default function Home() {
             <Services />
           </RevealSection>
 
-          {/* 4. Featured Work / Projects with Motion inView */}
-          <RevealSection>
-            <Projects />
-          </RevealSection>
+          {/* 4. Featured Work / Projects (Lazy mounted on scroll) */}
+          <LazySection minHeight={520}>
+            <RevealSection>
+              <Projects />
+            </RevealSection>
+          </LazySection>
 
           {/* 5. Live Google Search Console & Analytics Showcase */}
-          <RevealSection>
-            <Gsc />
-          </RevealSection>
+          <LazySection minHeight={520}>
+            <RevealSection>
+              <Gsc />
+            </RevealSection>
+          </LazySection>
 
-          {/* 6. About Profile Dossier with Motion inView */}
-          <RevealSection>
-            <About />
-          </RevealSection>
+          {/* 6. About Profile Dossier */}
+          <LazySection minHeight={480}>
+            <RevealSection>
+              <About />
+            </RevealSection>
+          </LazySection>
 
-          {/* 7. Tools Stack / Skills with Motion inView */}
-          <RevealSection>
-            <Skills />
-          </RevealSection>
+          {/* 7. Tools Stack / Skills */}
+          <LazySection minHeight={480}>
+            <RevealSection>
+              <Skills />
+            </RevealSection>
+          </LazySection>
 
           {/* 8. Client Testimonials & Endorsements */}
-          <RevealSection>
-            <Testimonials />
-          </RevealSection>
+          <LazySection minHeight={440}>
+            <RevealSection>
+              <Testimonials />
+            </RevealSection>
+          </LazySection>
 
-          <RevealSection>
-            <Industries />
-          </RevealSection>
+          <LazySection minHeight={480}>
+            <RevealSection>
+              <Industries />
+            </RevealSection>
+          </LazySection>
 
-          {/* 9. Blog Articles Section with Motion inView */}
-          <RevealSection>
-            <Blog />
-          </RevealSection>
+          {/* 9. Blog Articles Section */}
+          <LazySection minHeight={480}>
+            <RevealSection>
+              <Blog />
+            </RevealSection>
+          </LazySection>
 
-          {/* 10. Frequently Asked Questions (FAQ) Section with Motion inView */}
-          <RevealSection>
-            <Faq />
-          </RevealSection>
+          {/* 10. Frequently Asked Questions (FAQ) Section */}
+          <LazySection minHeight={420}>
+            <RevealSection>
+              <Faq />
+            </RevealSection>
+          </LazySection>
 
-          {/* 11. Pre-Footer CTA Banner & Contact Drawer with Motion inView */}
-          <RevealSection>
-            <Contact />
-          </RevealSection>
+          {/* 11. Pre-Footer CTA Banner & Contact Form */}
+          <LazySection minHeight={520}>
+            <RevealSection>
+              <Contact />
+            </RevealSection>
+          </LazySection>
         </main>
       </div>
 

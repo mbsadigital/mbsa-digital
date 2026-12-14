@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -8,18 +8,19 @@ import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { SITE_CONFIG, SITE_URL } from "@/lib/seo";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
   variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
+  weight: "200 800",
   display: "swap",
   preload: true,
-  adjustFontFallback: true,
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
 });
 
-const caveat = Caveat({
+const caveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
   variable: "--font-caveat",
-  subsets: ["latin"],
+  weight: "400 700",
   display: "swap",
   preload: false,
 });

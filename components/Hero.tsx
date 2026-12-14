@@ -170,6 +170,7 @@ export function HeroEarthStaticGlobe() {
           alt="Photorealistic Earth Map"
           fill
           preload
+          loading="eager"
           fetchPriority="high"
           unoptimized
           sizes="(max-width: 640px) 240px, (max-width: 1024px) 360px, 420px"
@@ -297,6 +298,7 @@ function Hero3DEarthDashboard() {
                       alt={node.name}
                       width={32}
                       height={32}
+                      loading="eager"
                       className="w-full h-full object-contain"
                     />
                   </div>

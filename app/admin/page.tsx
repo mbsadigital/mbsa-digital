@@ -45,7 +45,8 @@ import {
   Users,
   ShoppingCart,
   DollarSign,
-  Zap
+  Zap,
+  Star,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import mbsaLogo from "@/app/Logo.png";
@@ -140,7 +141,7 @@ export default function AdminPage() {
 
   // Active Sidebar Navigation Tab
   const [activeTab, setActiveTab] = useState<
-    "overview" | "blogs" | "seo" | "analytics" | "projects" | "create"
+    "overview" | "blogs" | "seo" | "analytics" | "projects" | "reviews" | "create"
   >("overview");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
   const [trafficRange, setTrafficRange] = useState<TrafficRange>("30D");
@@ -150,6 +151,20 @@ export default function AdminPage() {
   // Blogs Data State
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [loadingBlogs, setLoadingBlogs] = useState<boolean>(false);
+
+  // Reviews Data State
+  const [reviews, setReviews] = useState<
+    {
+      id: string;
+      name: string;
+      email: string;
+      rating: number;
+      description: string;
+      approved: boolean;
+      createdAt: string;
+    }[]
+  >([]);
+  const [loadingReviews, setLoadingReviews] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [serviceSearch, setServiceSearch] = useState<string>("");
@@ -192,11 +207,75 @@ export default function AdminPage() {
     }
   }, []);
 
+  const loadReviews = useCallback(async () => {
+    const token = getStoredAdminToken();
+    if (!token) return;
+    setLoadingReviews(true);
+    try {
+      const res = await fetch("/api/reviews?admin=1", {
+        headers: { "x-admin-key": token },
+        cache: "no-store",
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && Array.isArray(data?.reviews)) {
+        setReviews(data.reviews);
+      }
+    } catch {
+      // ignore fetch error
+    } finally {
+      setLoadingReviews(false);
+    }
+  }, []);
+
+  const handleToggleReviewApproval = async (id: string, currentApproved: boolean) => {
+    const token = getStoredAdminToken();
+    if (!token) return;
+    try {
+      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-key": token,
+        },
+        body: JSON.stringify({ approved: !currentApproved }),
+      });
+      if (res.ok) {
+        setReviews((prev) =>
+          prev.map((r) => (r.id === id ? { ...r, approved: !currentApproved } : r))
+        );
+        showToast(
+          !currentApproved ? "Review approved for Homepage Testimonials." : "Review hidden from Homepage.",
+          "success"
+        );
+      }
+    } catch {
+      showToast("Could not update review status.", "error");
+    }
+  };
+
+  const handleDeleteReview = async (id: string) => {
+    const token = getStoredAdminToken();
+    if (!token) return;
+    try {
+      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { "x-admin-key": token },
+      });
+      if (res.ok) {
+        setReviews((prev) => prev.filter((r) => r.id !== id));
+        showToast("Review deleted.", "success");
+      }
+    } catch {
+      showToast("Could not delete review.", "error");
+    }
+  };
+
   useEffect(() => {
     if (isAuthenticated) {
       loadBlogs();
+      loadReviews();
     }
-  }, [isAuthenticated, loadBlogs]);
+  }, [isAuthenticated, loadBlogs, loadReviews]);
 
   // Ctrl+K shortcut for dashboard global search
   useEffect(() => {
@@ -535,9 +614,8 @@ export default function AdminPage() {
       )}
 
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-white dark:bg-[#0F1B33] text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 p-4 flex flex-col justify-between transition-all duration-300 ease-in-out ${
-          mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }`}
+        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-white dark:bg-[#0F1B33] text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 p-4 flex flex-col justify-between transition-all duration-300 ease-in-out ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          }`}
       >
         <div className="overflow-y-auto pr-0.5 space-y-5">
           {/* Sidebar Brand Logo (Light / Dark Mode Adaptive) */}
@@ -576,6 +654,7 @@ export default function AdminPage() {
               { id: "analytics" as const, label: "Analytics", icon: BarChart3, badge: `${ALL_ANALYTICS_PROOFS.length}` },
               { id: "blogs" as const, label: "Content", icon: FileText, badge: `${blogs.length}` },
               { id: "projects" as const, label: "Case Studies", icon: FolderKanban, badge: `${visibleProjects.length}` },
+              { id: "reviews" as const, label: "Reviews", icon: Star, badge: `${reviews.length}` },
             ].map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -587,11 +666,10 @@ export default function AdminPage() {
                     setActiveTab(item.id);
                     setMobileSidebarOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white"
-                  }`}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${isActive
+                    ? "bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white"
+                    }`}
                 >
                   <span className="flex items-center gap-3">
                     <Icon className="w-4 h-4 shrink-0" />
@@ -599,11 +677,10 @@ export default function AdminPage() {
                   </span>
                   {item.badge && (
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        isActive
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300"
-                      }`}
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive
+                        ? "bg-white/20 text-white"
+                        : "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300"
+                        }`}
                     >
                       {item.badge}
                     </span>
@@ -804,11 +881,10 @@ export default function AdminPage() {
                             setTrafficRange(rangeKey);
                             setRangeMenuOpen(false);
                           }}
-                          className={`w-full text-left px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                            trafficRange === rangeKey
-                              ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]"
-                              : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/5"
-                          }`}
+                          className={`w-full text-left px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${trafficRange === rangeKey
+                            ? "bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]"
+                            : "text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-white/5"
+                            }`}
                         >
                           {TRAFFIC_CHART_DATA[rangeKey].label}
                         </button>
@@ -934,11 +1010,10 @@ export default function AdminPage() {
                           key={tab}
                           type="button"
                           onClick={() => setTrafficRange(tab)}
-                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                            trafficRange === tab
-                              ? "bg-[#2563EB] text-white shadow-xs"
-                              : "text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white"
-                          }`}
+                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${trafficRange === tab
+                            ? "bg-[#2563EB] text-white shadow-xs"
+                            : "text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white"
+                            }`}
                         >
                           {tab}
                         </button>
@@ -1067,9 +1142,8 @@ export default function AdminPage() {
                                     x={pt.x}
                                     y={H - 8}
                                     textAnchor="middle"
-                                    className={`text-[11px] font-semibold ${
-                                      isCurrent ? "fill-[#2563EB]" : "fill-stone-400"
-                                    }`}
+                                    className={`text-[11px] font-semibold ${isCurrent ? "fill-[#2563EB]" : "fill-stone-400"
+                                      }`}
                                   >
                                     {pt.date}
                                   </text>
@@ -1716,6 +1790,165 @@ export default function AdminPage() {
                   </Link>
                 ))}
               </div>
+            </motion.div>
+          )}
+
+          {/* =========================================================
+              TAB: CLIENT REVIEWS MANAGEMENT
+          ========================================================= */}
+          {activeTab === "reviews" && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="space-y-6"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-2xl font-black text-stone-900 dark:text-white">
+                    Client Reviews ({reviews.length})
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                    Manage reviews submitted from the public <span className="font-semibold text-[#2563EB]">/review</span> page and displayed in Homepage Testimonials.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={loadReviews}
+                    disabled={loadingReviews}
+                    className="px-3.5 py-2 rounded-xl border border-stone-200 dark:border-white/15 bg-white dark:bg-white/5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:border-[#2563EB] cursor-pointer"
+                  >
+                    {loadingReviews ? "Refreshing..." : "Refresh"}
+                  </button>
+                  <Link
+                    href="/review"
+                    target="_blank"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-[#2563EB]/25"
+                  >
+                    <span>Open Review Page</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Reviews KPI Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Total Reviews
+                  </p>
+                  <p className="mt-1.5 text-2xl font-black text-stone-900 dark:text-white">
+                    {reviews.length}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Live on Homepage
+                  </p>
+                  <p className="mt-1.5 text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                    {reviews.filter((r) => r.approved !== false).length}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Average Rating
+                  </p>
+                  <p className="mt-1.5 text-2xl font-black text-amber-500">
+                    {reviews.length > 0
+                      ? `${(
+                        reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0) /
+                        reviews.length
+                      ).toFixed(1)} ★`
+                      : "5.0 ★"}
+                  </p>
+                </div>
+              </div>
+
+              {reviews.length === 0 ? (
+                <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-10 text-center space-y-3">
+                  <Star className="w-10 h-10 text-amber-400 mx-auto" />
+                  <h3 className="text-base font-extrabold text-stone-900 dark:text-white">
+                    No client reviews submitted yet
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">
+                    Share your <span className="font-semibold text-[#2563EB]">/review</span> page or QR codes with clients. Submitted reviews will appear here and in Homepage Testimonials.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {reviews.map((rev) => {
+                    const isApproved = rev.approved !== false;
+                    return (
+                      <div
+                        key={rev.id}
+                        className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-xs"
+                      >
+                        <div className="space-y-2 min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="text-base font-extrabold text-stone-900 dark:text-white">
+                              {rev.name}
+                            </span>
+                            <span className="text-xs text-stone-500 dark:text-stone-400">
+                              {rev.email}
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isApproved
+                                ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25"
+                                : "bg-stone-100 dark:bg-white/10 text-stone-600 dark:text-stone-300"
+                                }`}
+                            >
+                              <CheckCircle2 className="w-3 h-3" />
+                              {isApproved ? "Live on Testimonials" : "Hidden"}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            {[1, 2, 3, 4, 5].map((s) => (
+                              <Star
+                                key={s}
+                                className={`w-4 h-4 ${s <= rev.rating
+                                  ? "text-amber-400 fill-amber-400"
+                                  : "text-stone-300 dark:text-stone-600"
+                                  }`}
+                              />
+                            ))}
+                            <span className="ml-2 text-xs text-stone-400">
+                              {new Date(rev.createdAt).toLocaleDateString()}
+                            </span>
+                          </div>
+
+                          <p className="text-sm text-stone-700 dark:text-slate-300 leading-relaxed">
+                            &ldquo;{rev.description}&rdquo;
+                          </p>
+                        </div>
+
+                        <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleReviewApproval(rev.id, isApproved)}
+                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${isApproved
+                              ? "border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100"
+                              : "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100"
+                              }`}
+                          >
+                            {isApproved ? "Hide" : "Approve"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteReview(rev.id)}
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </motion.div>
           )}
 

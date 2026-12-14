@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Star,
@@ -24,6 +24,8 @@ interface TestimonialCard {
   metricLabel: string;
   quote: string;
   projectSlug: string;
+  rating?: number;
+  actionLabel?: string;
 }
 
 function getInitials(name: string): string {
@@ -50,64 +52,48 @@ function getClientGradient(id: string): string {
   }
 }
 
-const TESTIMONIALS: TestimonialCard[] = [
-  {
-    id: "harris-pharmacy",
-    name: "Dr. James Thornton",
-    role: "Operations Director",
-    company: "Harris Pharmacy",
-    location: "London, UK",
-    avatar: "/clients/dr-james.jpg",
-    metric: "+190%",
-    metricLabel: "Inbound Patient Calls",
-    quote:
-      "Our London branches were invisible in local search. Within 4 months of restructuring our local SEO and paid campaigns, inbound calls surged by 190%. We now hold the #1 Local 3-Pack rank across every target borough.",
-    projectSlug: "/projects?id=harris-pharmacy",
-  },
-  {
-    id: "maia-health",
-    name: "Elena Rostova",
-    role: "Co-Founder & Brand Director",
-    company: "Maia Health & Beauty UK",
-    location: "London, UK",
-    avatar: "/clients/elena-rostova.jpg",
-    metric: "+320%",
-    metricLabel: "Organic Search Lift",
-    quote:
-      "The technical crawl fixes, Core Web Vitals optimization to 1.1s LCP, and skincare topic clusters generated over 48,000 monthly visits and cut our customer acquisition cost by 42%.",
-    projectSlug: "/projects?id=maia-health",
-  },
-  {
-    id: "drtungs-uk",
-    name: "Marcus Sterling",
-    role: "UK E-Commerce Lead",
-    company: "drTung's Oral Care UK",
-    location: "Manchester, UK",
-    avatar: "/clients/marcus-sterling.jpg",
-    metric: "+240%",
-    metricLabel: "Organic Revenue Lift",
-    quote:
-      "Programmatic product schemas and Shopify collection refactoring unlocked 42 Google rich snippets and drove a 240% lift in direct revenue without spending extra on ads.",
-    projectSlug: "/projects?id=drtungs-uk",
-  },
-  {
-    id: "artists-brush",
-    name: "Sophia Vance",
-    role: "Principal Artist & Director",
-    company: "Studio Brush Collective",
-    location: "London, UK",
-    avatar: "/clients/sophia-vance.jpg",
-    metric: "4.2x",
-    metricLabel: "Commission Bookings",
-    quote:
-      "The new Next.js website loads instantly at 0.8s LCP. Commercial artwork commissions multiplied 4.2x in 90 days. Professional, data-driven, and exceptional execution.",
-    projectSlug: "/projects?id=artists-brush",
-  },
-];
-
 export default function Testimonials() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [slideDirection, setSlideDirection] = useState<"normal" | "reverse">("normal");
+  const [submittedReviews, setSubmittedReviews] = useState<TestimonialCard[]>([]);
+  const [expandedCardKey, setExpandedCardKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/reviews", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data?.reviews)) return;
+        const mapped: TestimonialCard[] = data.reviews.map(
+          (r: { id: string; name: string; rating?: number; description: string }) => {
+            const stars = typeof r.rating === "number" ? Math.min(5, Math.max(1, r.rating)) : 5;
+            return {
+              id: r.id,
+              name: r.name,
+              role: "Verified Review",
+              company: "MBSA Digital Client",
+              location: "Client Feedback",
+              metric: `${stars}.0 ★`,
+              metricLabel: "Client Rating",
+              quote: r.description,
+              projectSlug: "/review",
+              rating: stars,
+              actionLabel: "Leave a Review",
+            };
+          }
+        );
+        setSubmittedReviews(mapped);
+      })
+      .catch(() => {
+        // Keep static testimonials if API unavailable
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allTestimonials = submittedReviews;
 
   return (
     <section
@@ -162,72 +148,189 @@ export default function Testimonials() {
             </h2>
           </div>
 
-          {/* Controls: Auto-Play Indicator & Controls */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.05] border border-stone-200 dark:border-white/10 text-xs font-mono">
-              <span className="relative flex h-2 w-2">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPlaying ? "bg-emerald-400" : "bg-amber-400"} opacity-75`} />
-                <span className={`relative inline-flex rounded-full h-2 w-2 ${isPlaying ? "bg-emerald-500" : "bg-amber-500"}`} />
-              </span>
-              <span className="text-[11px] font-bold text-stone-600 dark:text-stone-300">
-                {isPlaying ? "Auto-Sliding" : "Paused on Hover"}
-              </span>
-            </div>
+          {/* Controls: Leave a Review CTA + Auto-Play Controls */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/review"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-[#2563EB]/25 transition-all"
+            >
+              <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+              <span>Write a Review</span>
+            </Link>
 
-            {/* Play/Pause & Direction Toggles */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSlideDirection((prev) => (prev === "normal" ? "reverse" : "normal"))}
-                aria-label="Reverse slide direction"
-                title="Change slide direction"
-                className="w-8 h-8 rounded-xl bg-white dark:bg-white/10 hover:bg-[#2563EB] hover:text-white border border-stone-200 dark:border-white/15 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
-              >
-                {slideDirection === "normal" ? (
-                  <ChevronLeft className="w-4 h-4" />
-                ) : (
-                  <ChevronRight className="w-4 h-4" />
-                )}
-              </button>
+            {allTestimonials.length >= 3 && (
+              <>
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 dark:bg-white/[0.05] border border-stone-200 dark:border-white/10 text-xs font-mono">
+                  <span className="relative flex h-2 w-2">
+                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isPlaying ? "bg-emerald-400" : "bg-amber-400"} opacity-75`} />
+                    <span className={`relative inline-flex rounded-full h-2 w-2 ${isPlaying ? "bg-emerald-500" : "bg-amber-500"}`} />
+                  </span>
+                  <span className="text-[11px] font-bold text-stone-600 dark:text-stone-300">
+                    {isPlaying ? "Auto-Sliding" : "Paused on Hover"}
+                  </span>
+                </div>
 
-              <button
-                type="button"
-                onClick={() => setIsPlaying((prev) => !prev)}
-                aria-label={isPlaying ? "Pause auto slide" : "Resume auto slide"}
-                title={isPlaying ? "Pause auto slide" : "Resume auto slide"}
-                className="w-8 h-8 rounded-xl bg-white dark:bg-white/10 hover:bg-[#2563EB] hover:text-white border border-stone-200 dark:border-white/15 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
-              >
-                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-              </button>
-            </div>
+                {/* Play/Pause & Direction Toggles */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSlideDirection((prev) => (prev === "normal" ? "reverse" : "normal"))}
+                    aria-label="Reverse slide direction"
+                    title="Change slide direction"
+                    className="w-8 h-8 rounded-xl bg-white dark:bg-white/10 hover:bg-[#2563EB] hover:text-white border border-stone-200 dark:border-white/15 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
+                  >
+                    {slideDirection === "normal" ? (
+                      <ChevronLeft className="w-4 h-4" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying((prev) => !prev)}
+                    aria-label={isPlaying ? "Pause auto slide" : "Resume auto slide"}
+                    title={isPlaying ? "Pause auto slide" : "Resume auto slide"}
+                    className="w-8 h-8 rounded-xl bg-white dark:bg-white/10 hover:bg-[#2563EB] hover:text-white border border-stone-200 dark:border-white/15 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-all cursor-pointer shadow-sm active:scale-95"
+                  >
+                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </div>
 
         {/* ========================================================
-            AUTO-PLAYING SLIDING MARQUEE TRACK (Pauses on touch/hover)
-            Properly bounded within the container with elegant side fades
+            CLIENT REVIEWS DISPLAY (EMPTY STATE / GRID / MARQUEE)
         ======================================================== */}
-        <div
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl py-2"
-          onMouseEnter={() => setIsPlaying(false)}
-          onMouseLeave={() => setIsPlaying(true)}
-          onTouchStart={() => setIsPlaying(false)}
-          onTouchEnd={() => setIsPlaying(true)}
-        >
+        {allTestimonials.length === 0 ? (
+          <div className="rounded-3xl bg-[#F8FAFC] dark:bg-[#111B2E] border border-stone-200/90 dark:border-white/10 p-10 text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-500/25 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center mx-auto">
+              <Star className="w-6 h-6 fill-amber-400 text-amber-400" />
+            </div>
+            <h3 className="text-lg sm:text-xl font-black text-stone-900 dark:text-white">
+              No reviews yet
+            </h3>
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 max-w-md mx-auto">
+              Be the first to share your experience working with MBSA Digital.
+            </p>
+            <Link
+              href="/review"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all"
+            >
+              <span>Write a Review</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        ) : allTestimonials.length < 3 ? (
+          <div className="flex flex-wrap items-start justify-center gap-6">
+            {allTestimonials.map((item) => {
+              const cardKey = item.id;
+              const isExpanded = expandedCardKey === cardKey;
+              return (
+                <div
+                  key={cardKey}
+                  className="group w-full sm:w-[380px] lg:w-[410px] rounded-2xl sm:rounded-3xl p-5 bg-[#F8FAFC] dark:bg-[#111B2E] border border-stone-200/90 dark:border-white/10 hover:border-[#2563EB]/60 dark:hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between relative overflow-hidden"
+                >
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#14B8A6] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <Quote className="absolute top-3 right-3 w-14 h-14 text-stone-200/35 dark:text-white/[0.02] pointer-events-none" />
+                  <div>
+                    <div className="flex items-center gap-3.5 mb-3.5">
+                      <div
+                        className={`relative w-12 h-12 rounded-full flex items-center justify-center shrink-0 ring-2 ring-[#2563EB]/35 dark:ring-blue-500/30 shadow-md select-none ${getClientGradient(item.id)}`}
+                        aria-label={item.name}
+                      >
+                        <span className="text-white font-black text-sm sm:text-base tracking-wider drop-shadow-xs">
+                          {getInitials(item.name)}
+                        </span>
+                      </div>
+                      <div className="min-w-0 flex flex-col justify-center space-y-1.5">
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-extrabold text-base sm:text-lg text-stone-900 dark:text-white truncate leading-tight uppercase tracking-wide">
+                            {item.name}
+                          </h4>
+                          <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                        </div>
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-4 h-4 sm:w-[18px] sm:h-[18px] ${i < (item.rating ?? 5)
+                                  ? "text-amber-500 fill-amber-500"
+                                  : "text-stone-300 dark:text-stone-600"
+                                }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      className={`mb-4 rounded-xl px-2.5 py-1.5 -mx-2.5 transition-all duration-300 group-hover:bg-white/75 dark:group-hover:bg-white/[0.04] ${isExpanded ? "bg-white/85 dark:bg-white/[0.05]" : ""
+                        }`}
+                    >
+                      <p
+                        className={`text-xs sm:text-[13px] leading-relaxed italic transition-colors duration-200 ${isExpanded
+                            ? "line-clamp-none text-stone-900 dark:text-white"
+                            : "line-clamp-4 text-stone-700 dark:text-stone-200 group-hover:text-stone-900 dark:group-hover:text-white"
+                          }`}
+                      >
+                        &ldquo;{item.quote}&rdquo;
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-3 border-t border-stone-200/70 dark:border-white/10 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-base sm:text-lg font-black text-[#2563EB] leading-none">
+                        {item.metric}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                        {item.metricLabel}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedCardKey(isExpanded ? null : cardKey)}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2563EB] hover:text-[#1D4ED8] group/link shrink-0 cursor-pointer"
+                    >
+                      <span>{isExpanded ? "Show Less" : "Read Review"}</span>
+                      <ArrowUpRight
+                        className={`w-3 h-3 transition-transform ${isExpanded
+                            ? "rotate-180"
+                            : "group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          }`}
+                      />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
           <div
-            className={`testimonials-track gap-4 sm:gap-6 ${!isPlaying ? "testimonials-paused" : ""
-              } ${slideDirection === "reverse" ? "testimonials-reverse" : ""}`}
+            className="relative overflow-hidden rounded-2xl sm:rounded-3xl py-2"
+            onMouseEnter={() => setIsPlaying(false)}
+            onMouseLeave={() => setIsPlaying(true)}
+            onTouchStart={() => setIsPlaying(false)}
+            onTouchEnd={() => setIsPlaying(true)}
           >
-            {[0, 1].map((setIdx) => (
-              <div
-                key={setIdx}
-                className="flex items-center gap-4 sm:gap-6 shrink-0"
-                aria-hidden={setIdx === 1}
-              >
-                {TESTIMONIALS.map((item) => (
-                  <div
-                    key={`${setIdx}-${item.id}`}
-                    className="
+            <div
+              className={`testimonials-track gap-4 sm:gap-6 ${!isPlaying ? "testimonials-paused" : ""
+                } ${slideDirection === "reverse" ? "testimonials-reverse" : ""}`}
+            >
+              {[0, 1].map((setIdx) => (
+                <div
+                  key={setIdx}
+                  className="flex items-start gap-4 sm:gap-6 shrink-0"
+                  aria-hidden={setIdx === 1}
+                >
+                  {allTestimonials.map((item) => {
+                    const cardKey = `${setIdx}-${item.id}`;
+                    const isExpanded = expandedCardKey === cardKey;
+                    return (
+                      <div
+                        key={cardKey}
+                        className="
                       group
                       shrink-0 w-[280px] min-[360px]:w-[310px] sm:w-[360px] lg:w-[385px]
                       rounded-2xl sm:rounded-3xl p-4.5 sm:p-6
@@ -239,84 +342,108 @@ export default function Testimonials() {
                       flex flex-col justify-between
                       relative overflow-hidden
                     "
-                  >
-                    {/* Subtle Top Brand Glow Accent on Hover */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#14B8A6] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-sm" />
-
-                    {/* Watermark Quote Icon */}
-                    <Quote className="absolute top-3 right-3 w-14 h-14 text-stone-200/35 dark:text-white/[0.02] pointer-events-none" />
-
-                    {/* Top Area: Headshot Photo + Client Info */}
-                    <div>
-                      <div className="flex items-center gap-3.5 mb-3.5">
-                        {/* Client Initials Circle Avatar */}
-                        <div
-                          className={`relative w-12 h-12 rounded-full flex items-center justify-center shrink-0 ring-2 ring-[#2563EB]/35 dark:ring-blue-500/30 group-hover:ring-[#2563EB] shadow-md group-hover:scale-105 transition-all select-none ${getClientGradient(
-                            item.id
-                          )}`}
-                          aria-label={item.name}
-                        >
-                          <span className="text-white font-black text-sm sm:text-base tracking-wider drop-shadow-xs">
-                            {getInitials(item.name)}
-                          </span>
-                        </div>
-
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <h4 className="font-bold text-sm text-stone-900 dark:text-white truncate">
-                              {item.name}
-                            </h4>
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                          </div>
-
-                          <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
-                            {item.role} • <span className="font-semibold text-stone-700 dark:text-stone-300">{item.company}</span>
-                          </p>
-
-                          {/* 5 Stars */}
-                          <div className="flex items-center gap-0.5 text-amber-500 mt-0.5">
-                            {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-3 h-3 fill-current" />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Short & Punchy Quote */}
-                      <p className="text-xs sm:text-[13px] text-stone-700 dark:text-stone-200 leading-relaxed italic line-clamp-3 mb-4">
-                        &ldquo;{item.quote}&rdquo;
-                      </p>
-                    </div>
-
-                    {/* Bottom Area: Measurable Outcome Pill + Case Study Link */}
-                    <div className="pt-3 border-t border-stone-200/70 dark:border-white/10 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base sm:text-lg font-black text-[#2563EB] leading-none">
-                          {item.metric}
-                        </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                          {item.metricLabel}
-                        </span>
-                      </div>
-
-                      <Link
-                        href={item.projectSlug}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2563EB] hover:text-[#1D4ED8] group/link shrink-0"
                       >
-                        <span>Case Study</span>
-                        <ArrowUpRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
+                        {/* Subtle Top Brand Glow Accent on Hover */}
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#14B8A6] opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-sm" />
 
-          {/* Side Fade Gradient Overlays directly at container edges */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-white dark:from-[#0B1220] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-white dark:from-[#0B1220] to-transparent z-10" />
-        </div>
+                        {/* Watermark Quote Icon */}
+                        <Quote className="absolute top-3 right-3 w-14 h-14 text-stone-200/35 dark:text-white/[0.02] pointer-events-none" />
+
+                        {/* Top Area: Headshot Photo + Client Info */}
+                        <div>
+                          <div className="flex items-center gap-3.5 mb-3.5">
+                            {/* Client Initials Circle Avatar */}
+                            <div
+                              className={`relative w-12 h-12 rounded-full flex items-center justify-center shrink-0 ring-2 ring-[#2563EB]/35 dark:ring-blue-500/30 group-hover:ring-[#2563EB] shadow-md group-hover:scale-105 transition-all select-none ${getClientGradient(
+                                item.id
+                              )}`}
+                              aria-label={item.name}
+                            >
+                              <span className="text-white font-black text-sm sm:text-base tracking-wider drop-shadow-xs">
+                                {getInitials(item.name)}
+                              </span>
+                            </div>
+
+                            <div className="min-w-0 flex flex-col justify-center space-y-1.5">
+                              <div className="flex items-center gap-2">
+                                <h4 className="font-extrabold text-base sm:text-lg text-stone-900 dark:text-white truncate leading-tight uppercase tracking-wide">
+                                  {item.name}
+                                </h4>
+                                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                              </div>
+
+                              {/* Star Rating */}
+                              <div className="flex items-center gap-1">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star
+                                    key={i}
+                                    className={`w-4 h-4 sm:w-[18px] sm:h-[18px] ${i < (item.rating ?? 5)
+                                        ? "text-amber-500 fill-amber-500"
+                                        : "text-stone-300 dark:text-stone-600"
+                                      }`}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Quote with lite hover & downward expansion on Read Review */}
+                          <div
+                            className={`mb-4 rounded-xl px-2.5 py-1.5 -mx-2.5 transition-all duration-300 group-hover:bg-white/75 dark:group-hover:bg-white/[0.04] ${isExpanded ? "bg-white/85 dark:bg-white/[0.05]" : ""
+                              }`}
+                          >
+                            <p
+                              className={`text-xs sm:text-[13px] leading-relaxed italic transition-colors duration-200 ${isExpanded
+                                  ? "line-clamp-none text-stone-900 dark:text-white"
+                                  : "line-clamp-3 text-stone-700 dark:text-stone-200 group-hover:text-stone-900 dark:group-hover:text-white"
+                                }`}
+                            >
+                              &ldquo;{item.quote}&rdquo;
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Bottom Area: Measurable Outcome Pill + Inline Read Review Toggle */}
+                        <div className="pt-3 border-t border-stone-200/70 dark:border-white/10 flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-base sm:text-lg font-black text-[#2563EB] leading-none">
+                              {item.metric}
+                            </span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                              {item.metricLabel}
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = isExpanded ? null : cardKey;
+                              setExpandedCardKey(next);
+                              if (next) setIsPlaying(false);
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2563EB] hover:text-[#1D4ED8] group/link shrink-0 cursor-pointer"
+                          >
+                            <span>{isExpanded ? "Show Less" : "Read Review"}</span>
+                            <ArrowUpRight
+                              className={`w-3 h-3 transition-transform ${isExpanded
+                                  ? "rotate-180"
+                                  : "group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                                }`}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+
+            {/* Side Fade Gradient Overlays directly at container edges */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-white dark:from-[#0B1220] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-white dark:from-[#0B1220] to-transparent z-10" />
+          </div>
+        )}
       </div>
     </section>
   );

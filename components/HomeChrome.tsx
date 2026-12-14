@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
@@ -30,6 +30,72 @@ export function RevealSection({
     >
       {children}
     </motion.div>
+  );
+}
+
+export function SectionLoader({ minHeight = 420 }: { minHeight?: number }) {
+  return (
+    <div
+      style={{ minHeight }}
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex flex-col justify-center gap-5 animate-pulse"
+      aria-hidden="true"
+    >
+      <div className="h-3 w-28 rounded-full bg-slate-200 dark:bg-white/10" />
+      <div className="h-9 w-72 sm:w-96 rounded-xl bg-slate-200 dark:bg-white/10" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        <div className="h-44 rounded-2xl bg-slate-100 dark:bg-white/[0.04]" />
+        <div className="h-44 rounded-2xl bg-slate-100 dark:bg-white/[0.04] hidden md:block" />
+        <div className="h-44 rounded-2xl bg-slate-100 dark:bg-white/[0.04] hidden md:block" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Defers mounting of heavy below-the-fold sections until they approach the viewport,
+ * keeping initial startup JS execution minimal while preserving layout height (0 CLS).
+ */
+export function LazySection({
+  children,
+  minHeight = 420,
+  id,
+}: {
+  children: React.ReactNode;
+  minHeight?: number;
+  id?: string;
+}) {
+  const [mounted, setMounted] = useState(false);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (mounted) return;
+    // Mount immediately if navigating directly to a section hash (e.g. /#testimonials)
+    if (typeof window !== "undefined" && window.location.hash) {
+      setMounted(true);
+      return;
+    }
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setMounted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mounted]);
+
+  return (
+    <div ref={hostRef} id={id} className="perf-section">
+      {mounted ? children : <SectionLoader minHeight={minHeight} />}
+    </div>
   );
 }
 
