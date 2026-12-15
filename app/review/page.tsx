@@ -371,11 +371,10 @@ export default function ReviewPage() {
                           className="p-1 rounded-lg transition-transform hover:scale-115 active:scale-95 cursor-pointer focus-visible:outline-none"
                         >
                           <Star
-                            className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors ${
-                              filled
-                                ? "text-amber-400 fill-amber-400 drop-shadow-xs"
-                                : "text-slate-300 dark:text-slate-600"
-                            }`}
+                            className={`w-6 h-6 sm:w-7 sm:h-7 transition-colors ${filled
+                              ? "text-amber-400 fill-amber-400 drop-shadow-xs"
+                              : "text-slate-300 dark:text-slate-600"
+                              }`}
                           />
                         </button>
                       );
@@ -557,7 +556,7 @@ export default function ReviewPage() {
                     src={item.qrSrc}
                     alt={item.qrAlt}
                     fill
-                    sizes="(max-width: 380px) 224px, (max-width: 640px) 256px, (max-width: 1024px) 288px, 320px"
+                    sizes="(max-width: 680px) 224px, (max-width: 640px) 256px, (max-width: 1024px) 288px, 320px"
                     className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
                   />
                   <span className="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition-opacity">
@@ -573,52 +572,7 @@ export default function ReviewPage() {
           </p>
         </section>
 
-        {/* =========================================================
-            4. BOTTOM 2-CARD BANNER (WHY YOUR REVIEW MATTERS + CTA)
-        ========================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          {/* Left Card: Why Your Review Matters? */}
-          <div className="lg:col-span-5 rounded-2xl sm:rounded-3xl bg-white/95 dark:bg-[#0E1726] border border-slate-200/90 dark:border-white/10 p-5 sm:p-7 shadow-sm flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white flex items-center justify-center shadow-lg shrink-0">
-              <Award className="w-7 h-7 sm:w-8 sm:h-8" />
-            </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-black text-[#0B1220] dark:text-white">
-                Why Your Review Matters?
-              </h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Your feedback helps us improve, builds trust with new clients, and motivates our team to deliver even better results.
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1D4ED8] text-white text-xs font-bold shadow-sm">
-                <span>Thank You!</span>
-                <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
-              </span>
-            </div>
-          </div>
 
-          {/* Right Banner: Together We Grow Stronger! */}
-          <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#071B44] via-[#0B2A6B] to-[#0E3A8A] text-white p-5 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
-            <div className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-4 sm:gap-5">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#38BDF8] shrink-0">
-                <BarChart3 className="w-7 h-7 sm:w-8 sm:h-8" />
-              </div>
-              <div>
-                <h3 className="text-xl sm:text-3xl font-black tracking-tight leading-tight">
-                  Together
-                  <span className="block">
-                    We Grow <span className="text-[#2DD4BF]">Stronger!</span>
-                  </span>
-                </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-blue-100/90">
-                  Your support means a lot to us.
-                </p>
-              </div>
-            </div>
-            <span className="font-[family-name:var(--font-caveat)] text-3xl sm:text-4xl font-bold text-[#38BDF8] -rotate-3 shrink-0">
-              Thank You!
-            </span>
-          </div>
-        </section>
       </div>
 
       {/* QR Lightbox Modal */}
