@@ -664,54 +664,62 @@ export default function Footer() {
         {/* ========================================================
             3. BOTTOM COPYRIGHT & UTILITY BAR
         ======================================================== */}
-        <div className="py-7 sm:py-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-500 dark:text-slate-400">
+        <div className="py-7 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6 text-xs text-slate-500 dark:text-slate-400">
 
           {/* Left: Copyright & Agency Ownership */}
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>© {currentYear} MBSA Digital Solutions. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center lg:text-left shrink-0">
+            <p className="whitespace-nowrap">© {currentYear} MBSA Digital Solutions. All rights reserved.</p>
             <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-            <p className="font-semibold text-slate-700 dark:text-slate-300">
+            <p className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
               Aadil Pathan
             </p>
           </div>
 
           {/* Right: Quick Links & Back To Top */}
-          <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center">
+          <div className="flex items-center gap-x-3 gap-y-2.5 sm:gap-x-4 flex-wrap justify-center lg:justify-end">
             <Link
               href="/about"
-              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               About Us
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
             <Link
               href="/industries"
-              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Insights
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
             <Link
               href="/privacy-policy"
-              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Privacy Policy
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
             <Link
               href="/cookies-policy"
-              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Cookies Policy
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-cookie-banner"))}
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
+            >
+              Cookie Settings
+            </button>
+            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
             <Link
               href="/terms-and-conditions"
-              className="hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
+              className="whitespace-nowrap hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
             >
               Terms
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
+            <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
 
             <button
               type="button"

@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { isAdminRequest, readReviews, writeReviews } from "@/lib/reviewsStore";
+import { deleteReviewById, isAdminRequest, updateReviewById } from "@/lib/reviewsStore";
+
+export const dynamic = "force-dynamic";
 
 export async function PATCH(
   req: Request,
@@ -12,19 +14,12 @@ export async function PATCH(
   try {
     const { id } = await context.params;
     const body = await req.json().catch(() => ({}));
-    const reviews = readReviews();
-    const idx = reviews.findIndex((r) => r.id === id);
+    const approved = typeof body?.approved === "boolean" ? body.approved : undefined;
+    const updated = await updateReviewById(id, approved);
 
-    if (idx === -1) {
+    if (!updated) {
       return NextResponse.json({ success: false, error: "Review not found" }, { status: 404 });
     }
-
-    const updated = {
-      ...reviews[idx],
-      approved: typeof body?.approved === "boolean" ? body.approved : !reviews[idx].approved,
-    };
-    reviews[idx] = updated;
-    writeReviews(reviews);
 
     return NextResponse.json({ success: true, review: updated });
   } catch (err) {
@@ -43,14 +38,12 @@ export async function DELETE(
 
   try {
     const { id } = await context.params;
-    const reviews = readReviews();
-    const filtered = reviews.filter((r) => r.id !== id);
+    const deleted = await deleteReviewById(id);
 
-    if (filtered.length === reviews.length) {
+    if (!deleted) {
       return NextResponse.json({ success: false, error: "Review not found" }, { status: 404 });
     }
 
-    writeReviews(filtered);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Error deleting review:", err);

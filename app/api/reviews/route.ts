@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
-import { isAdminRequest, readReviews, writeReviews, type ReviewRecord } from "@/lib/reviewsStore";
+import { createReview, getReviews, isAdminRequest, type ReviewRecord } from "@/lib/reviewsStore";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const wantAdmin = url.searchParams.get("admin") === "1";
-  const reviews = readReviews();
+  const reviews = await getReviews();
 
   if (wantAdmin && isAdminRequest(req)) {
     return NextResponse.json({ success: true, reviews });
@@ -54,8 +56,7 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    const existing = readReviews();
-    writeReviews([newReview, ...existing]);
+    await createReview(newReview);
 
     const { email: _email, ...publicReview } = newReview;
     return NextResponse.json(
@@ -66,8 +67,19 @@ export async function POST(req: Request) {
       },
       { status: 201 }
     );
-  } catch (err) {
+  } catch (err: unknown) {
     console.error("Error submitting review:", err);
+    const code = (err as { code?: string })?.code;
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Review database is not configured for production yet. Please set MONGODB_URI or KV_REST_API_URL in Vercel Environment Variables.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json(
       { success: false, error: "Could not save review. Please try again." },
       { status: 500 }

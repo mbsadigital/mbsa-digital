@@ -212,7 +212,8 @@ export default function AdminPage() {
     if (!token) return;
     setLoadingReviews(true);
     try {
-      const res = await fetch("/api/reviews?admin=1", {
+      const reviewsApiUrl = (process.env.NEXT_PUBLIC_REVIEWS_API_URL || "/api/reviews").replace(/\/+$/, "");
+      const res = await fetch(`${reviewsApiUrl}?admin=1`, {
         headers: { "x-admin-key": token },
         cache: "no-store",
       });
@@ -231,7 +232,8 @@ export default function AdminPage() {
     const token = getStoredAdminToken();
     if (!token) return;
     try {
-      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
+      const reviewsApiUrl = (process.env.NEXT_PUBLIC_REVIEWS_API_URL || "/api/reviews").replace(/\/+$/, "");
+      const res = await fetch(`${reviewsApiUrl}/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -257,7 +259,8 @@ export default function AdminPage() {
     const token = getStoredAdminToken();
     if (!token) return;
     try {
-      const res = await fetch(`/api/reviews/${encodeURIComponent(id)}`, {
+      const reviewsApiUrl = (process.env.NEXT_PUBLIC_REVIEWS_API_URL || "/api/reviews").replace(/\/+$/, "");
+      const res = await fetch(`${reviewsApiUrl}/${encodeURIComponent(id)}`, {
         method: "DELETE",
         headers: { "x-admin-key": token },
       });

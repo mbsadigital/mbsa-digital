@@ -2,22 +2,68 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { constructMetadata, getCookiesPolicyGraphJsonLd } from "@/lib/seo";
-import { Cookie, ShieldCheck, ArrowLeft, Sliders, CheckCircle2 } from "lucide-react";
+import { Cookie, ArrowLeft, Sliders } from "lucide-react";
 import ManageCookiesButton from "./ManageCookiesButton";
 
 export const metadata: Metadata = constructMetadata({
   title: "Cookies Policy | MBSA Digital",
   description:
-    "Learn how MBSA Digital uses cookies, telemetry, and Google Consent Mode v2 to provide secure website browsing and privacy-compliant analytics.",
+    "Our cookies policy explains which cookies MBSA Digital uses, what they do, how long they last and how to accept, refuse or change your choices.",
   path: "/cookies-policy",
   keywords: [
-    "MBSA Digital cookies policy",
-    "cookie preferences",
-    "Google Consent Mode v2",
-    "UK GDPR cookies",
-    "analytics cookies",
+    "cookies policy",
+    "MBSA Digital cookies",
+    "cookie settings",
+    "Google Analytics cookies",
   ],
 });
+
+const COOKIE_INVENTORY = [
+  {
+    name: "mbsa_cookie_consent_v1",
+    provider: "MBSA Digital",
+    purpose: "Remembers your cookie choices",
+    category: "Strictly necessary",
+    duration: "Browser local storage, kept until cleared or updated",
+  },
+  {
+    name: "portfolio-theme",
+    provider: "MBSA Digital",
+    purpose: "Remembers whether you chose the light or dark theme",
+    category: "Functional",
+    duration: "Browser local storage, until you clear it",
+  },
+  {
+    name: "mbsa_contact_remember",
+    provider: "MBSA Digital",
+    purpose:
+      "Remembers your contact details on this device if you tick the box on our contact form",
+    category: "Functional",
+    duration: "Browser local storage, until you clear it or untick the box",
+  },
+  {
+    name: "_ga",
+    provider: "Google (Google Analytics 4)",
+    purpose: "Distinguishes one visitor from another so that we can count visits",
+    category: "Analytics",
+    duration: "2 years",
+  },
+  {
+    name: "_ga_69X8H55WJ6",
+    provider: "Google (Google Analytics 4)",
+    purpose: "Keeps track of the current visit (session)",
+    category: "Analytics",
+    duration: "2 years",
+  },
+  {
+    name: "_GRECAPTCHA",
+    provider: "Google (reCAPTCHA)",
+    purpose:
+      "Helps tell people and automated programs apart to prevent spam on our contact form",
+    category: "Strictly necessary",
+    duration: "6 months",
+  },
+];
 
 export default function CookiesPolicyPage() {
   const cookiesJsonLd = getCookiesPolicyGraphJsonLd();
@@ -48,7 +94,7 @@ export default function CookiesPolicyPage() {
               Cookies Policy
             </h1>
             <p className="text-sm text-stone-500 dark:text-stone-400">
-              Last updated: November 2026 · Complies with UK PECR, UK GDPR &amp; Google Consent Mode v2
+              Last updated: 16 December 2026
             </p>
           </div>
 
@@ -68,135 +114,329 @@ export default function CookiesPolicyPage() {
 
           <div className="prose dark:prose-invert max-w-none text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed space-y-6 font-normal">
             <p>
-              This Cookies Policy explains how <strong>MBSA Digital</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) uses cookies and similar telemetry technologies when you visit our website at <strong>mbsadigital.com</strong>. It outlines what these technologies are, why we use them, and your rights to manage or disable them.
+              This policy explains how MBSA Digital uses cookies and similar technologies on{" "}
+              <strong>mbsadigital.com</strong>, and how you can control them. It should be read
+              alongside our{" "}
+              <Link href="/privacy-policy" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+                Privacy Policy
+              </Link>
+              , which explains how we handle personal data more generally.
             </p>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              1. What Are Cookies?
-            </h2>
-            <p>
-              Cookies are small data text files that are placed on your computer or mobile device when you visit a website. They are widely used by website owners to make their websites work efficiently, provide personalized experiences, protect against unauthorized access, and deliver analytics reporting.
-            </p>
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                1. What cookies are
+              </h2>
+              <p>
+                Cookies are small text files that a website saves on your computer, phone or tablet
+                when you visit. They let the site recognise your device and remember information
+                about your visit.
+              </p>
+              <p>
+                Websites can also use similar technologies, such as your browser&apos;s &ldquo;local
+                storage&rdquo;, to save small pieces of information on your device. In this policy, we
+                use &ldquo;cookies&rdquo; to mean both cookies and these similar technologies.
+              </p>
+            </section>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              2. Categories of Cookies We Use
-            </h2>
-            <p>
-              We categorize cookies into three tiers:
-            </p>
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                2. Why websites use cookies
+              </h2>
+              <p>
+                Cookies can make a website work properly, remember your settings, keep it secure and
+                show the owner how people use it. Some are set by the website you are visiting
+                (&ldquo;first-party cookies&rdquo;). Others are set by another company whose service
+                the website uses (&ldquo;third-party cookies&rdquo;).
+              </p>
+            </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 not-prose">
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/70 dark:border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Strictly Necessary</span>
-                </div>
-                <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Required for site navigation, security verification, theme switching, and core stability. These cannot be disabled.
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                3. How we ask for your consent
+              </h2>
+              <p>
+                When you first visit our website, a cookie banner asks for your choice. We only use
+                cookies that are not strictly necessary after you have agreed to them. In
+                particular:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>analytics cookies stay switched off until you choose to accept them;</li>
+                <li>
+                  you can accept all cookies, reject optional cookies or choose by category, and
+                  rejecting is as easy as accepting;
+                </li>
+                <li>we do not treat simply continuing to browse the site as agreement; and</li>
+                <li>
+                  you can change your mind at any time using the cookie settings link in our website
+                  footer.
+                </li>
+              </ul>
+              <p>
+                We use Google Consent Mode to pass your choices to Google&apos;s tags. Until you
+                agree, Google Analytics is told not to store analytics cookies on your device.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                4. The types of cookies we use
+              </h2>
+
+              <div className="space-y-2">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                  4.1 Strictly necessary
+                </h3>
+                <p>
+                  These are needed for the website to work and to keep it secure. Examples include
+                  remembering your cookie choices and protecting our contact form from spam. They
+                  cannot be switched off in our cookie settings, but you can block them in your
+                  browser. If you do, some parts of the site may not work as expected.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/70 dark:border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#60A5FA] font-bold text-sm">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Performance &amp; Analytics</span>
-                </div>
-                <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Help us count visits, popular pages, load speeds, and bounce metrics anonymously via Google Analytics 4.
+              <div className="space-y-2">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                  4.2 Functional
+                </h3>
+                <p>
+                  These remember choices you make so that the site works better for you. For example,
+                  they remember whether you prefer the light or dark theme and, if you tick the box
+                  on our contact form, your contact details for next time. They are not used to
+                  track you on other websites.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/70 dark:border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-sm">
-                  <Cookie className="w-4 h-4" />
-                  <span>Marketing Attribution</span>
-                </div>
-                <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Allow us to measure organic search conversion funnels and advertising campaign returns without invasive profiling.
+              <div className="space-y-2">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                  4.3 Analytics and performance
+                </h3>
+                <p>
+                  These help us understand how visitors use our website, such as which pages are
+                  visited most and how people find us. We use Google Analytics 4 for this. Analytics
+                  cookies are only set if you accept them.
                 </p>
               </div>
-            </div>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              3. Specific Cookies Deployed on mbsadigital.com
-            </h2>
-            
-            {/* Cookies Table */}
-            <div className="overflow-x-auto not-prose">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse rounded-2xl overflow-hidden border border-stone-200 dark:border-white/10">
-                <thead>
-                  <tr className="bg-stone-100 dark:bg-white/[0.06] text-stone-900 dark:text-white border-b border-stone-200 dark:border-white/10">
-                    <th className="p-3 font-bold">Cookie Name</th>
-                    <th className="p-3 font-bold">Provider</th>
-                    <th className="p-3 font-bold">Category</th>
-                    <th className="p-3 font-bold">Duration</th>
-                    <th className="p-3 font-bold">Purpose</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200 dark:divide-white/5 text-stone-600 dark:text-stone-300">
-                  <tr>
-                    <td className="p-3 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">mbsa_cookie_consent_v1</td>
-                    <td className="p-3">mbsadigital.com</td>
-                    <td className="p-3 font-semibold text-emerald-600 dark:text-emerald-400">Strictly Necessary</td>
-                    <td className="p-3">12 Months</td>
-                    <td className="p-3">Stores your consent choices and cookie preferences.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">portfolio-theme</td>
-                    <td className="p-3">mbsadigital.com</td>
-                    <td className="p-3 font-semibold text-emerald-600 dark:text-emerald-400">Strictly Necessary</td>
-                    <td className="p-3">Persistent</td>
-                    <td className="p-3">Remembers your preferred Light or Dark visual theme.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">_ga</td>
-                    <td className="p-3">Google Analytics</td>
-                    <td className="p-3 font-semibold text-blue-600 dark:text-blue-400">Analytics</td>
-                    <td className="p-3">2 Years</td>
-                    <td className="p-3">Used to distinguish unique visitors anonymously.</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3 font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">_ga_*</td>
-                    <td className="p-3">Google Analytics</td>
-                    <td className="p-3 font-semibold text-blue-600 dark:text-blue-400">Analytics</td>
-                    <td className="p-3">2 Years</td>
-                    <td className="p-3">Maintains anonymous session state across pages.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+              <div className="space-y-2">
+                <h3 className="text-base sm:text-lg font-bold text-stone-900 dark:text-white">
+                  4.4 Advertising and marketing
+                </h3>
+                <p>
+                  We do not currently use advertising or marketing cookies on our website. Our
+                  cookie settings include a marketing category so that we can ask for your permission
+                  first if this changes. If we do add such cookies, we will update this policy before
+                  using them.
+                </p>
+              </div>
+            </section>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              4. Google Consent Mode v2
-            </h2>
-            <p>
-              In full accordance with European Union guidelines and the UK Privacy and Electronic Communications Regulations (PECR), our website implements <strong>Google Consent Mode v2</strong>. By default, before you take any action on our banner, all non-essential storage keys (<code className="text-xs bg-stone-100 dark:bg-white/10 px-1 py-0.5 rounded">analytics_storage</code> and <code className="text-xs bg-stone-100 dark:bg-white/10 px-1 py-0.5 rounded">ad_storage</code>) are set to <strong>denied</strong>. They are only activated once you click &ldquo;Accept All&rdquo; or enable them in your granular preferences.
-            </p>
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                5. Third-party cookies
+              </h2>
+              <p>
+                Some cookies on our website are set by Google, which provides our analytics (Google
+                Analytics 4 and Google Tag Manager) and spam protection (Google reCAPTCHA).
+                Google&apos;s own privacy policy explains how it uses this information.
+              </p>
+              <p>
+                Our website also links to other services, such as LinkedIn, Instagram and WhatsApp.
+                These services may set their own cookies once you visit them, but not on our site.
+                Their cookie policies apply.
+              </p>
+            </section>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              5. How to Control Cookies in Your Browser
-            </h2>
-            <p>
-              In addition to our on-site controls, most web browsers allow you to manage cookie settings directly:
-            </p>
-            <ul className="list-disc pl-5 space-y-1">
-              <li><strong>Google Chrome:</strong> Settings &gt; Privacy and Security &gt; Third-party cookies</li>
-              <li><strong>Apple Safari:</strong> Settings &gt; Safari &gt; Advanced &gt; Block All Cookies</li>
-              <li><strong>Mozilla Firefox:</strong> Settings &gt; Privacy &amp; Security &gt; Cookies and Site Data</li>
-              <li><strong>Microsoft Edge:</strong> Settings &gt; Cookies and site permissions &gt; Manage and delete cookies</li>
-            </ul>
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                6. The cookies we use
+              </h2>
+              <p>
+                The table below lists the cookies and similar technologies used on our website. We
+                review it regularly, and it may change as our website changes.
+              </p>
 
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-4">
-              6. Contact Us
-            </h2>
-            <p>
-              If you have any questions or feedback regarding our use of cookies or privacy practices, please contact us directly at:
-            </p>
-            <div className="p-4 rounded-xl bg-stone-50 dark:bg-white/[0.04] border border-stone-200/60 dark:border-white/5 space-y-1 text-xs sm:text-sm">
-              <p className="font-bold text-stone-900 dark:text-white">MBSA Digital</p>
-              <p className="text-stone-600 dark:text-stone-400">Email: <a href="mailto:contact@mbsadigital.com" className="text-[#2563EB] dark:text-[#60A5FA] underline">contact@mbsadigital.com</a></p>
-              <p className="text-stone-600 dark:text-stone-400">Website: <Link href="/" className="text-[#2563EB] dark:text-[#60A5FA] underline">mbsadigital.com</Link></p>
-            </div>
+              <div className="not-prose overflow-x-auto rounded-2xl border border-stone-200 dark:border-white/10">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr className="bg-stone-100 dark:bg-white/[0.06] text-stone-900 dark:text-white font-bold">
+                      <th className="p-3 sm:p-3.5 border-b border-stone-200 dark:border-white/10">Name</th>
+                      <th className="p-3 sm:p-3.5 border-b border-stone-200 dark:border-white/10">Provider</th>
+                      <th className="p-3 sm:p-3.5 border-b border-stone-200 dark:border-white/10">Purpose</th>
+                      <th className="p-3 sm:p-3.5 border-b border-stone-200 dark:border-white/10">Category</th>
+                      <th className="p-3 sm:p-3.5 border-b border-stone-200 dark:border-white/10">Duration</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200/80 dark:divide-white/10">
+                    {COOKIE_INVENTORY.map((row) => (
+                      <tr key={row.name} className="hover:bg-stone-50/70 dark:hover:bg-white/[0.02]">
+                        <td className="p-3 sm:p-3.5 font-mono text-xs text-stone-900 dark:text-white whitespace-nowrap">
+                          {row.name}
+                        </td>
+                        <td className="p-3 sm:p-3.5 text-stone-700 dark:text-stone-300">{row.provider}</td>
+                        <td className="p-3 sm:p-3.5 text-stone-600 dark:text-stone-300">{row.purpose}</td>
+                        <td className="p-3 sm:p-3.5 text-stone-700 dark:text-stone-300 whitespace-nowrap">
+                          {row.category}
+                        </td>
+                        <td className="p-3 sm:p-3.5 text-stone-600 dark:text-stone-300">{row.duration}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                Google Tag Manager, which we use to load Google Analytics, does not set cookies of
+                its own.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                7. How long cookies last
+              </h2>
+              <p>
+                &ldquo;Session&rdquo; cookies are deleted when you close your browser.
+                &ldquo;Persistent&rdquo; cookies stay on your device until they expire or you delete
+                them. Items stored in your browser&apos;s local storage do not expire on their own.
+                They remain until you clear your browser data or the website removes them.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                8. Managing your cookie preferences
+              </h2>
+              <p>
+                You can change your choices at any time by clicking the cookie settings link in the
+                footer of any page on our website (or the &ldquo;Manage Cookie Settings&rdquo;
+                button above). From there you can switch each optional category on or off.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                9. Withdrawing your consent
+              </h2>
+              <p>
+                If you previously accepted analytics cookies and want to withdraw your consent, open
+                the cookie settings and switch analytics off. We will stop collecting analytics data
+                from that point. To remove analytics cookies that are already on your device, delete
+                them in your browser settings as described below.
+              </p>
+              <p>
+                You can also install the Google Analytics Opt-out Browser Add-on from{" "}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
+                >
+                  tools.google.com/dlpage/gaoptout
+                </a>
+                . It stops Google Analytics from collecting data on any website you visit.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                10. Managing cookies in your browser
+              </h2>
+              <p>
+                Most browsers let you view, delete and block cookies. Clearing &ldquo;site
+                data&rdquo; for mbsadigital.com also removes the information our site keeps in local
+                storage. You can find instructions here:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>
+                  Google Chrome:{" "}
+                  <a
+                    href="https://support.google.com/chrome/answer/95647"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  >
+                    support.google.com/chrome/answer/95647
+                  </a>
+                </li>
+                <li>
+                  Safari:{" "}
+                  <a
+                    href="https://support.apple.com/guide/safari/manage-cookies-sfri11471"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  >
+                    support.apple.com/guide/safari/manage-cookies-sfri11471
+                  </a>
+                </li>
+                <li>
+                  Mozilla Firefox:{" "}
+                  <a
+                    href="https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  >
+                    support.mozilla.org/kb/clear-cookies-and-site-data-firefox
+                  </a>
+                </li>
+                <li>
+                  Microsoft Edge:{" "}
+                  <a
+                    href="https://support.microsoft.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                  >
+                    support.microsoft.com
+                  </a>{" "}
+                  (search for &ldquo;delete cookies in Microsoft Edge&rdquo;)
+                </li>
+              </ul>
+              <p>
+                If you block all cookies, some parts of our website may not work properly, and we
+                will not be able to remember your cookie choices.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                11. Changes to this policy
+              </h2>
+              <p>
+                We will update this policy if we add, remove or change the cookies we use, or if the
+                law changes. The date at the top of the page shows when it was last revised.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-bold text-stone-900 dark:text-white pt-2">
+                12. Contact us
+              </h2>
+              <p>
+                If you have any questions about our use of cookies, please email{" "}
+                <a
+                  href="mailto:mbsadigitalsolutions@gmail.com"
+                  className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline"
+                >
+                  mbsadigitalsolutions@gmail.com
+                </a>{" "}
+                or get in touch via our{" "}
+                <Link href="/contact" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+                  contact page
+                </Link>
+                . You can find more about how we handle personal data in our{" "}
+                <Link href="/privacy-policy" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+                  Privacy Policy
+                </Link>{" "}
+                and review our{" "}
+                <Link href="/terms-and-conditions" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+                  Terms and Conditions
+                </Link>
+                .
+              </p>
+            </section>
           </div>
         </div>
       </div>

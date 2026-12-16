@@ -13,6 +13,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+const REVIEWS_API_URL = (process.env.NEXT_PUBLIC_REVIEWS_API_URL || "/api/reviews").replace(/\/+$/, "");
+
 interface TestimonialCard {
   id: string;
   name: string;
@@ -60,11 +62,23 @@ export default function Testimonials() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/reviews", { cache: "no-store" })
+    fetch(REVIEWS_API_URL, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !Array.isArray(data?.reviews)) return;
-        const mapped: TestimonialCard[] = data.reviews.map(
+        const seenIds = new Set<string>();
+        const seenContent = new Set<string>();
+        const uniqueReviews = data.reviews.filter(
+          (r: { id?: string; name?: string; description?: string }) => {
+            if (!r?.id || seenIds.has(r.id)) return false;
+            const contentKey = `${(r.name || "").trim().toLowerCase()}::${(r.description || "").trim().toLowerCase()}`;
+            if (seenContent.has(contentKey)) return false;
+            seenIds.add(r.id);
+            seenContent.add(contentKey);
+            return true;
+          }
+        );
+        const mapped: TestimonialCard[] = uniqueReviews.map(
           (r: { id: string; name: string; rating?: number; description: string }) => {
             const stars = typeof r.rating === "number" ? Math.min(5, Math.max(1, r.rating)) : 5;
             return {
@@ -225,8 +239,8 @@ export default function Testimonials() {
           </div>
         ) : allTestimonials.length < 3 ? (
           <div className="flex flex-wrap items-start justify-center gap-6">
-            {allTestimonials.map((item) => {
-              const cardKey = item.id;
+            {allTestimonials.map((item, idx) => {
+              const cardKey = `${item.id}-${idx}`;
               const isExpanded = expandedCardKey === cardKey;
               return (
                 <div
@@ -324,8 +338,8 @@ export default function Testimonials() {
                   className="flex items-start gap-4 sm:gap-6 shrink-0"
                   aria-hidden={setIdx === 1}
                 >
-                  {allTestimonials.map((item) => {
-                    const cardKey = `${setIdx}-${item.id}`;
+                  {allTestimonials.map((item, idx) => {
+                    const cardKey = `${setIdx}-${item.id}-${idx}`;
                     const isExpanded = expandedCardKey === cardKey;
                     return (
                       <div

@@ -558,7 +558,11 @@ export default function ContactPage() {
                   {/* Row 9: Note under button */}
                   <div className="space-y-1.5 pt-2">
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Fields marked * are required. Your details are confidential and never shared with third parties.
+                      Fields marked * are required. We keep your details confidential and never sell them. See our{" "}
+                      <Link href="/privacy-policy" className="text-[#2563EB] dark:text-[#60A5FA] font-semibold hover:underline">
+                        Privacy Policy
+                      </Link>
+                      .
                     </p>
                     <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                       <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />

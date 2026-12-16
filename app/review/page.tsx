@@ -22,6 +22,8 @@ import {
   ZoomIn,
 } from "lucide-react";
 
+const REVIEWS_API_URL = (process.env.NEXT_PUBLIC_REVIEWS_API_URL || "/api/reviews").replace(/\/+$/, "");
+
 const PLATFORM_URLS = {
   gmb: "https://share.google/ZSlkW2BE9nfy9sBsn",
   instagram: "https://www.instagram.com/mbsadigitalsolutions?jplx=MXU3a2d5amlhYTc4cg%3D%3D",
@@ -104,7 +106,7 @@ export default function ReviewPage() {
     setSubmitting(true);
 
     try {
-      const res = await fetch("/api/reviews", {
+      const res = await fetch(REVIEWS_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
