@@ -45,11 +45,24 @@ function getKvConfig(): { url: string; token: string } | null {
 }
 
 function getMongoUri(): string | null {
-  const uri = process.env.MONGODB_URI?.trim();
-  if (!uri) return null;
-  const isLocalUri = /mongodb(\+srv)?:\/\/(localhost|127\.0\.0\.1)/i.test(uri);
-  if (process.env.VERCEL && isLocalUri) return null;
-  return uri;
+  const candidates = [
+    process.env.mbsa_reviews_v1_MONGODB_URI,
+    process.env.MBSA_REVIEWS_V1_MONGODB_URI,
+    process.env.MONGODB_URI,
+    ...Object.entries(process.env)
+      .filter(([key]) => key.endsWith("_MONGODB_URI"))
+      .map(([, val]) => val),
+  ];
+
+  for (const raw of candidates) {
+    const uri = raw?.trim();
+    if (!uri) continue;
+    const isLocalUri = /mongodb(\+srv)?:\/\/(localhost|127\.0\.0\.1)/i.test(uri);
+    if (process.env.VERCEL && isLocalUri) continue;
+    return uri;
+  }
+
+  return null;
 }
 
 interface ReviewDoc {
