@@ -28,7 +28,6 @@ import {
   LayoutDashboard,
   FileText,
   PlusCircle,
-  Menu,
   X,
   Globe,
   TrendingUp,
@@ -143,7 +142,6 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<
     "overview" | "blogs" | "seo" | "analytics" | "projects" | "reviews" | "create"
   >("overview");
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
   const [trafficRange, setTrafficRange] = useState<TrafficRange>("30D");
   const [hoveredChartIdx, setHoveredChartIdx] = useState<number>(5);
   const [rangeMenuOpen, setRangeMenuOpen] = useState<boolean>(false);
@@ -329,7 +327,6 @@ export default function AdminPage() {
   const handleLogout = () => {
     removeAdminToken();
     setIsAuthenticated(false);
-    setMobileSidebarOpen(false);
     showToast("Signed out of Admin Dashboard.", "success");
   };
 
@@ -503,7 +500,7 @@ export default function AdminPage() {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
-                className="w-full max-w-[480px] lg:max-w-[520px] rounded-[32px] bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 shadow-[0_24px_70px_rgba(37,99,235,0.14)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] p-8 sm:p-11"
+                className="w-full max-w-[480px] lg:max-w-[520px] rounded-2xl sm:rounded-[32px] bg-white dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 shadow-[0_24px_70px_rgba(37,99,235,0.14)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] p-5 sm:p-8 md:p-11"
               >
                 {/* Card Header */}
                 <div className="text-center mb-8">
@@ -607,18 +604,10 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-[#0B1220] text-stone-900 dark:text-white transition-colors duration-500 flex flex-col lg:flex-row">
       {/* =========================================================
-          LEFT-SIDE PANEL / DARK NAVY SIDEBAR (MATCHING MOCKUP)
+          LEFT-SIDE PANEL / DESKTOP SIDEBAR (HIDDEN ON MOBILE)
       ========================================================= */}
-      {mobileSidebarOpen && (
-        <div
-          onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
-        />
-      )}
-
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-64 shrink-0 bg-white dark:bg-[#0F1B33] text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 p-4 flex flex-col justify-between transition-all duration-300 ease-in-out ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-          }`}
+        className="hidden lg:flex lg:sticky top-0 left-0 z-30 h-screen w-64 shrink-0 bg-white dark:bg-[#0F1B33] text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 p-4 flex-col justify-between"
       >
         <div className="overflow-y-auto pr-0.5 space-y-5">
           {/* Sidebar Brand Logo (Light / Dark Mode Adaptive) */}
@@ -639,14 +628,6 @@ export default function AdminPage() {
                 className="service-img-dark h-8 w-auto object-contain"
               />
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileSidebarOpen(false)}
-              className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 lg:hidden"
-            >
-              <X className="w-5 h-5" />
-            </button>
           </div>
 
           {/* Navigation Items */}
@@ -667,7 +648,6 @@ export default function AdminPage() {
                   type="button"
                   onClick={() => {
                     setActiveTab(item.id);
-                    setMobileSidebarOpen(false);
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${isActive
                     ? "bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30"
@@ -755,23 +735,14 @@ export default function AdminPage() {
       {/* =========================================================
           MAIN DASHBOARD WORKSPACE
       ========================================================= */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
         {/* TOP HEADER BAR (SEARCH + NOTIFICATIONS + PROFILE) */}
         <header className="sticky top-0 z-20 border-b border-stone-200/80 dark:border-white/10 bg-white/95 dark:bg-[#0A1020]/95 backdrop-blur-xl">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 flex-1 max-w-xl">
-              <button
-                type="button"
-                onClick={() => setMobileSidebarOpen(true)}
-                className="p-2 rounded-xl bg-stone-100 dark:bg-white/10 text-stone-700 dark:text-stone-300 lg:hidden"
-                aria-label="Open menu"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
-
+          <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-xl">
               {/* Global Search Input */}
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -783,7 +754,7 @@ export default function AdminPage() {
                     }
                   }}
                   placeholder="Search anything... (Ctrl + K)"
-                  className="w-full pl-10 pr-20 py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 text-xs sm:text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
+                  className="w-full pl-9 sm:pl-10 pr-3 sm:pr-20 py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#111B2E] border border-stone-200/80 dark:border-white/10 text-xs sm:text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 transition-all"
                 />
                 <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-white dark:bg-white/10 border border-stone-200 dark:border-white/10 text-[10px] font-semibold text-stone-400 absolute right-2.5 top-1/2 -translate-y-1/2">
                   Ctrl + K
@@ -792,7 +763,7 @@ export default function AdminPage() {
             </div>
 
             {/* Right Controls */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <ThemeToggle />
               <button
                 type="button"
@@ -836,6 +807,47 @@ export default function AdminPage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Mobile/Tablet Compact Navigation Strip (Replaces Left Panel on < lg) */}
+          <div className="lg:hidden border-t border-stone-200/70 dark:border-white/10 px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]">
+            {[
+              { id: "overview" as const, label: "Dashboard" },
+              { id: "reviews" as const, label: `Reviews (${reviews.length})` },
+              { id: "blogs" as const, label: `Content (${blogs.length})` },
+              { id: "seo" as const, label: `SEO Tools (${SERVICES_DATA.length})` },
+              { id: "analytics" as const, label: `Analytics (${ALL_ANALYTICS_PROOFS.length})` },
+              { id: "projects" as const, label: `Case Studies (${visibleProjects.length})` },
+            ].map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#2563EB] text-white shadow-sm shadow-[#2563EB]/25"
+                      : "bg-stone-100 dark:bg-white/[0.06] text-stone-700 dark:text-stone-300 hover:text-[#2563EB]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+            <Link
+              href="/blog/create"
+              className="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2563EB]/10 text-[#2563EB] dark:text-[#60A5FA]"
+            >
+              + Write Article
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-red-500/10 text-red-600 dark:text-red-300 cursor-pointer"
+            >
+              Sign Out
+            </button>
           </div>
         </header>
 
@@ -1441,13 +1453,13 @@ export default function AdminPage() {
                   </div>
 
                   {/* Category Filter & Refresh */}
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                      <Filter className="w-3.5 h-3.5 text-stone-400" />
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+                    <div className="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
+                      <Filter className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                       <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="px-3 py-2 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 focus:outline-none focus:border-[#2563EB] cursor-pointer"
+                        className="w-full sm:w-auto px-3 py-2 rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-xs sm:text-sm font-medium text-stone-800 dark:text-stone-200 focus:outline-none focus:border-[#2563EB] cursor-pointer"
                       >
                         <option value="All">All Categories ({blogs.length})</option>
                         {CATEGORIES.map((cat) => (
@@ -1573,7 +1585,7 @@ export default function AdminPage() {
                         </div>
 
                         {/* Actions (View, Edit, Delete) */}
-                        <div className="flex items-center gap-2 shrink-0 self-end md:self-center pt-2 md:pt-0">
+                        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 self-stretch sm:self-end md:self-center pt-2 md:pt-0">
                           {/* Preview Live View */}
                           <Link
                             href={`/blog/${blog.slug || blog._id}`}
@@ -1816,7 +1828,7 @@ export default function AdminPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={loadReviews}
@@ -1837,7 +1849,7 @@ export default function AdminPage() {
               </div>
 
               {/* Reviews KPI Strip */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
                     Total Reviews
@@ -1886,14 +1898,14 @@ export default function AdminPage() {
                     return (
                       <div
                         key={rev.id}
-                        className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-xs"
+                        className="rounded-2xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#0A1020] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 shadow-xs"
                       >
                         <div className="space-y-2 min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2.5">
+                          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                             <span className="text-base font-extrabold text-stone-900 dark:text-white">
                               {rev.name}
                             </span>
-                            <span className="text-xs text-stone-500 dark:text-stone-400">
+                            <span className="text-xs text-stone-500 dark:text-stone-400 break-all">
                               {rev.email}
                             </span>
                             <span
@@ -1922,16 +1934,16 @@ export default function AdminPage() {
                             </span>
                           </div>
 
-                          <p className="text-sm text-stone-700 dark:text-slate-300 leading-relaxed">
+                          <p className="text-sm text-stone-700 dark:text-slate-300 leading-relaxed break-words">
                             &ldquo;{rev.description}&rdquo;
                           </p>
                         </div>
 
-                        <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                        <div className="flex sm:flex-col items-center sm:items-end gap-2 w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-stone-100 dark:border-white/10 shrink-0">
                           <button
                             type="button"
                             onClick={() => handleToggleReviewApproval(rev.id, isApproved)}
-                            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${isApproved
+                            className={`flex-1 sm:flex-initial text-center px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${isApproved
                               ? "border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-100"
                               : "border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100"
                               }`}
@@ -1941,7 +1953,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => handleDeleteReview(rev.id)}
-                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-xs font-bold border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
+                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1 px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             <span>Delete</span>
